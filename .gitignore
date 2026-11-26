@@ -18,4 +18,5 @@ scratch/
 .env.local
 .s3_mock_storage/
 
-
+# Personal
+/resume

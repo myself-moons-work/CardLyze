@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CardLyze - Column Addition</title>
+    <title>CardLyze - Add Column Headers</title>
     <link rel="stylesheet" href="/css/app.css">
 </head>
 
@@ -20,12 +20,12 @@
                     <li><a href="/" class="nav-link">Home</a></li>
                     <li><a href="/column-addition.html" class="nav-link active" aria-current="page">Column Addition</a>
                     </li>
-                    <li><a href="/task1.html" class="nav-link">TMS Dashboard</a></li>
+                    <li><a href="/task1.html" class="nav-link">Daily ATM Monitor</a></li>
                     <li><a href="/reports.html" class="nav-link">Reports &amp; Archive</a></li>
                     <li><a href="/analysis.html" class="nav-link">Analysis</a></li>
                 </ul>
             </nav>
-            <div class="session-indicator" title="Your session is isolated and purely in-memory">
+            <div class="session-indicator" title="Your data is private and processed in temporary memory only">
                 <span class="session-dot"></span>
                 <span class="session-text">Session Ready</span>
             </div>
@@ -34,18 +34,19 @@
 
     <main class="main-content">
         <section class="hero">
-            <h1 class="hero-title">Column Addition</h1>
-            <p class="hero-subtitle">Upload headerless Excel transaction workbooks to automatically append verified
-                standardized headers and export clean datasets.</p>
+            <h1 class="hero-title">Add Column Headers to Raw Card Files</h1>
+            <p class="hero-subtitle">Upload transaction spreadsheets that are missing column names. The system
+                automatically identifies the provider format, adds verified column titles, and lets you download clean
+                files.</p>
         </section>
 
         <!-- Step 1: Card Selection -->
         <section class="step-section" id="step-1-section">
             <div class="step-header">
                 <span class="step-badge">Step 1</span>
-                <h2 class="step-title">Select Card Type</h2>
+                <h2 class="step-title">Select Your Card Provider</h2>
             </div>
-            <p class="step-desc">Choose the network format matching your raw transaction file.</p>
+            <p class="step-desc">Choose the provider that matches your raw transaction spreadsheet.</p>
 
             <div class="card-select-grid" role="radiogroup" aria-label="Select Card Type">
                 <div class="card-option selected" data-card="visa" role="radio" aria-checked="true" tabindex="0">
@@ -53,7 +54,7 @@
                         <span class="card-option-title">VISA</span>
                         <span class="card-option-badge">29 columns</span>
                     </div>
-                    <p class="card-option-desc">Standard VISA scheme transaction export with fixed 29 columns.</p>
+                    <p class="card-option-desc">Standard VISA transaction spreadsheet (29 columns).</p>
                     <div class="card-option-check">✓ Selected</div>
                 </div>
 
@@ -62,7 +63,7 @@
                         <span class="card-option-title">PineLabs</span>
                         <span class="card-option-badge">68 columns</span>
                     </div>
-                    <p class="card-option-desc">PineLabs POS settlement export with detailed 68 columns.</p>
+                    <p class="card-option-desc">PineLabs transaction spreadsheet (68 columns).</p>
                     <div class="card-option-check">✓ Selected</div>
                 </div>
 
@@ -71,7 +72,7 @@
                         <span class="card-option-title">Vegapay</span>
                         <span class="card-option-badge">61 columns</span>
                     </div>
-                    <p class="card-option-desc">Vegapay issuer processing feed with 61 standardized columns.</p>
+                    <p class="card-option-desc">Vegapay transaction spreadsheet (61 columns).</p>
                     <div class="card-option-check">✓ Selected</div>
                 </div>
             </div>
@@ -81,9 +82,9 @@
         <section class="step-section" id="step-2-section">
             <div class="step-header">
                 <span class="step-badge">Step 2</span>
-                <h2 class="step-title">Upload Excel File</h2>
+                <h2 class="step-title">Upload Excel Spreadsheet</h2>
             </div>
-            <p class="step-desc">Select or drop your headerless Excel (.xlsx) file. Max size 50 MB.</p>
+            <p class="step-desc">Select or drop your headerless Excel (.xlsx) spreadsheet here (up to 50 MB).</p>
 
             <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload Excel File">
                 <input type="file" id="file-input" class="file-input hidden" accept=".xlsx">
@@ -91,8 +92,8 @@
                     <div class="dropzone-icon">📁</div>
                     <p class="dropzone-primary-text">Drag &amp; drop your Excel (.xlsx) file here, or <span
                             class="dropzone-browse">browse</span></p>
-                    <p class="dropzone-sub-text">Only .xlsx format accepted &bull; Max 50 MB &bull; Processed purely
-                        in-memory</p>
+                    <p class="dropzone-sub-text">Excel files only (.xlsx) &bull; Up to 50 MB &bull; Processed privately
+                        in memory</p>
                 </div>
             </div>
 
@@ -107,23 +108,23 @@
                 </div>
                 <div class="file-card-actions">
                     <button type="button" class="btn btn-outline btn-sm" id="btn-change-file">Change File</button>
-                    <button type="button" class="btn btn-primary" id="btn-process">Add Headers &amp; Process</button>
+                    <button type="button" class="btn btn-primary" id="btn-process">Add Headers &amp; Preview</button>
                 </div>
             </div>
 
             <!-- Processing / Indeterminate Progress Card -->
             <div class="processing-card hidden" id="processing-card">
                 <div class="processing-header">
-                    <span class="processing-title">Processing Workbook</span>
+                    <span class="processing-title">Adding Column Headers...</span>
                     <span class="processing-timer" id="processing-timer">0s elapsed</span>
                 </div>
                 <div class="processing-file-name" id="processing-file-name">filename.xlsx</div>
                 <div class="progress-bar-indeterminate"></div>
-                <p class="processing-subtext" id="processing-subtext">Validating column structure and mapping headers in
-                    memory...</p>
+                <p class="processing-subtext" id="processing-subtext">Checking column layout and applying standardized
+                    headers...</p>
                 <div class="processing-large-note hidden" id="processing-large-note">
                     <span class="note-icon">⏳</span>
-                    <span>Large file (&gt;30 MB): parsing may take up to a minute. Please keep this tab open.</span>
+                    <span>Large spreadsheet: processing may take up to a minute. Please keep this page open.</span>
                 </div>
             </div>
         </section>
@@ -132,14 +133,14 @@
         <section class="step-section hidden" id="step-3-section">
             <div class="step-header">
                 <span class="step-badge">Step 3</span>
-                <h2 class="step-title">Preview &amp; Download</h2>
+                <h2 class="step-title">Review &amp; Download</h2>
             </div>
 
             <!-- Banners -->
             <div class="banner banner-success hidden" id="banner-success" role="alert">
                 <div class="banner-icon">✓</div>
                 <div class="banner-content">
-                    <h3 class="banner-title" id="banner-success-title">Headers Mapped Successfully</h3>
+                    <h3 class="banner-title" id="banner-success-title">Headers Added Successfully</h3>
                     <p class="banner-desc" id="banner-success-desc">Mapped 29 columns across 150,000 rows in 1.2s.</p>
                 </div>
             </div>
@@ -147,8 +148,9 @@
             <div class="banner banner-error hidden" id="banner-error" role="alert">
                 <div class="banner-icon">✕</div>
                 <div class="banner-content">
-                    <h3 class="banner-title" id="banner-error-title">Processing Failed</h3>
-                    <p class="banner-desc" id="banner-error-desc">Column count mismatch.</p>
+                    <h3 class="banner-title" id="banner-error-title">Could Not Process File</h3>
+                    <p class="banner-desc" id="banner-error-desc">The number of columns in your file does not match the
+                        selected provider.</p>
                 </div>
                 <button type="button" class="btn btn-outline btn-sm" id="btn-error-retry">Try Again</button>
             </div>
@@ -159,30 +161,31 @@
                     <div class="export-button-wrapper">
                         <button type="button" class="btn btn-primary btn-lg" id="btn-download-csv">
                             <span class="btn-icon">⬇</span>
-                            <span>Download CSV (fast, recommended for large files)</span>
+                            <span>Download as CSV (fastest for large files)</span>
                         </button>
-                        <p class="export-hint" id="csv-export-note">Opening a CSV by double-clicking in Excel can drop
-                            leading zeros or treat text starting with = as a formula; import it with Data &gt; From
-                            Text/CSV and set columns to Text, or load it in pandas with dtype=str.</p>
+                        <p class="export-hint" id="csv-export-note">Tip: When opening large CSV files in Excel, use the
+                            "Data &gt; From Text/CSV" option so account numbers and leading zeros remain formatted
+                            correctly.</p>
                     </div>
 
                     <div class="export-button-wrapper">
                         <button type="button" class="btn btn-outline btn-lg" id="btn-download-excel">
                             <span class="btn-icon">📊</span>
-                            <span>Download Excel</span>
+                            <span>Download as Excel (.xlsx)</span>
                         </button>
-                        <p class="export-warning-note hidden" id="excel-large-note">Large file: Excel export can take
-                            several minutes on this computer.</p>
+                        <p class="export-warning-note hidden" id="excel-large-note">Note: For very large files, Excel
+                            export may take a few minutes.</p>
                     </div>
 
                     <button type="button" class="btn btn-outline btn-lg" id="btn-clear">
                         <span class="btn-icon">🗑</span>
-                        <span>Clear Data</span>
+                        <span>Clear &amp; Start Over</span>
                     </button>
                 </div>
                 <div class="preview-actions-right">
                     <span class="preview-safe-badge"
-                        title="No formulas or links evaluated; raw strings 100% preserved">Text Safety Verified</span>
+                        title="No formulas or links evaluated; raw strings 100% preserved">Data Protected &amp;
+                        Verified</span>
                 </div>
             </div>
 
@@ -202,7 +205,7 @@
     <footer class="footer">
         <div class="footer-container">
             <span>CardLyze &bull; Privacy-Preserving Card Transaction Processing</span>
-            <span>Zero Disk Persistence &bull; Strict CSP &bull; In-Memory Processing</span>
+            <span>Private &bull; In-Memory Processing &bull; Zero Disk Storage</span>
         </div>
     </footer>
 

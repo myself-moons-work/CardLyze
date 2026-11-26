@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CardLyze - TMS-ATM High-Risk Monitoring</title>
+    <title>CardLyze - Daily ATM Cash-Out Monitor</title>
     <link rel="stylesheet" href="/css/app.css">
 </head>
 
@@ -19,12 +19,12 @@
                 <ul class="nav-links">
                     <li><a href="/" class="nav-link">Home</a></li>
                     <li><a href="/column-addition.html" class="nav-link">Column Addition</a></li>
-                    <li><a href="/task1.html" class="nav-link active" aria-current="page">TMS Dashboard</a></li>
+                    <li><a href="/task1.html" class="nav-link active" aria-current="page">Daily ATM Monitor</a></li>
                     <li><a href="/reports.html" class="nav-link">Reports &amp; Archive</a></li>
                     <li><a href="/analysis.html" class="nav-link">Analysis</a></li>
                 </ul>
             </nav>
-            <div class="session-indicator" title="Your session is isolated and purely in-memory">
+            <div class="session-indicator" title="Your data is private and processed in temporary memory only">
                 <span class="session-dot"></span>
                 <span class="session-text">Session Ready</span>
             </div>
@@ -33,9 +33,8 @@
 
     <main class="main-content">
         <section class="hero">
-            <h1 class="hero-title">TMS-ATM High-Risk Transaction Report</h1>
-            <p class="hero-subtitle">Detect and report high-risk ATM transaction patterns: individuals with frequency
-                &gt; 3 and USD volume &gt; $1,500 on ATM MCCs (6011, 6010, 6050, 6051) for any single day.</p>
+            <h1 class="hero-title">Daily High Cash Withdrawal Monitor</h1>
+            <p class="hero-subtitle">Identify cardholders making unusually high ATM withdrawals: cardholders with more than 3 cash withdrawals totaling over $1,500 USD in a single day.</p>
         </section>
 
         <!-- Notification Banner -->
@@ -48,53 +47,52 @@
         <!-- TMS-ATM Executive Monitoring Dashboard (Metrics Only) -->
         <section class="step-section" id="section-automated-hub">
             <div class="step-header">
-                <span class="step-badge hub-badge">Live TMS Status</span>
-                <h2 class="step-title">Automated Monitoring &amp; Alert Dashboard</h2>
+                <span class="step-badge hub-badge">System Status</span>
+                <h2 class="step-title">Daily Activity Overview</h2>
             </div>
             <p class="step-desc">
-                High-level daily operational metrics. Scheduled automation executes daily after midnight (configured
-                delay: 12:15 AM).
-                Select a card provider below or click any metric to view full flagged transactions in an on-top overlay.
+                Daily cash withdrawal monitoring overview. The system automatically scans every morning after midnight (12:15 AM).
+                Select a card provider below or click any metric to see the flagged accounts.
             </p>
 
             <!-- Executive KPI Metric Cards Strip -->
             <div class="exec-kpi-grid">
                 <div class="exec-kpi-card" id="kpi-yesterday-window">
                     <div class="exec-kpi-label">
-                        <span>Yesterday's Window</span>
+                        <span>Latest Monitored Day</span>
                         <span>📅</span>
                     </div>
                     <div id="hub-yesterday-date" class="exec-kpi-num">--</div>
                     <div id="hub-yesterday-status" class="exec-kpi-sub hub-status-success">
-                        <span class="badge badge-success">Automated</span>
+                        <span class="badge badge-success">Auto-Scanned</span>
                     </div>
                 </div>
 
                 <div class="exec-kpi-card" id="kpi-yesterday-tx">
                     <div class="exec-kpi-label">
-                        <span>Yesterday Flagged Tx</span>
+                        <span>Flagged Withdrawals</span>
                         <span>⚠️</span>
                     </div>
                     <div id="hub-total-flagged-tx" class="exec-kpi-num">0</div>
-                    <div class="exec-kpi-sub hub-status-muted">Across all card schemes</div>
+                    <div class="exec-kpi-sub hub-status-muted">Across all card providers</div>
                 </div>
 
                 <div class="exec-kpi-card" id="kpi-yesterday-indiv">
                     <div class="exec-kpi-label">
-                        <span>Flagged Individuals</span>
+                        <span>Cardholders Flagged</span>
                         <span>👤</span>
                     </div>
                     <div id="hub-total-flagged-indiv" class="exec-kpi-num">0</div>
-                    <div class="exec-kpi-sub hub-status-muted">Freq &gt; 3 &amp; Vol &gt; $1.5k</div>
+                    <div class="exec-kpi-sub hub-status-muted">Over 3 withdrawals &amp; $1,500+</div>
                 </div>
 
                 <div class="exec-kpi-card" id="kpi-cumulative-breached">
                     <div class="exec-kpi-label">
-                        <span>Watchlist Breached</span>
+                        <span>Repeat Offenders (Watchlist)</span>
                         <span>🚨</span>
                     </div>
                     <div id="hub-cumulative-count" class="exec-kpi-num">0</div>
-                    <div class="exec-kpi-sub hub-status-warn">Threshold &ge; 3 Alert Days</div>
+                    <div class="exec-kpi-sub hub-status-warn">Flagged on 3 or more days</div>
                 </div>
 
                 <div class="exec-kpi-card" id="kpi-monthly-summary">
@@ -112,7 +110,7 @@
                 <div class="card-nav-header">
                     <div>
                         <h3 class="card-nav-title">Card Provider Activity Status</h3>
-                        <p class="step-desc">Switch between providers to view yesterday's alerts and export reports.</p>
+                        <p class="step-desc">Select a card provider to view recent alerts and download reports.</p>
                     </div>
                     <div class="card-nav-tabs" role="tablist" aria-label="Card Provider Tabs">
                         <button type="button" class="card-nav-tab active" role="tab" aria-selected="true" id="tab-visa"
@@ -138,33 +136,33 @@
 
                     <div class="provider-metrics-row">
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Flagged Transactions</div>
+                            <div class="provider-metric-title">Flagged Withdrawals</div>
                             <div class="provider-metric-val" id="val-visa-tx">0</div>
-                            <div class="provider-metric-hint">MCC 6011, 6010, 6050, 6051</div>
+                            <div class="provider-metric-hint">ATM &amp; cash withdrawals</div>
                         </div>
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Flagged Individuals</div>
+                            <div class="provider-metric-title">Cardholders Flagged</div>
                             <div class="provider-metric-val" id="val-visa-indiv">0</div>
-                            <div class="provider-metric-hint">Accounts breaching threshold</div>
+                            <div class="provider-metric-hint">Exceeded daily limits</div>
                         </div>
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Total Flagged Volume</div>
+                            <div class="provider-metric-title">Total Flagged Amount</div>
                             <div class="provider-metric-val" id="val-visa-usd">$0.00</div>
-                            <div class="provider-metric-hint">USD equivalent</div>
+                            <div class="provider-metric-hint">Converted to USD</div>
                         </div>
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Generated Report File</div>
+                            <div class="provider-metric-title">Daily Report File</div>
                             <div class="provider-metric-val" id="val-visa-file">--</div>
-                            <div class="provider-metric-hint">In /day_output_files</div>
+                            <div class="provider-metric-hint">In output folder</div>
                         </div>
                     </div>
 
                     <div class="provider-actions-row">
                         <button type="button" class="btn btn-primary" id="btn-view-visa">
-                            <span>🔍 View Yesterday Flagged Details</span>
+                            <span>🔍 View Flagged Accounts &amp; Withdrawals</span>
                         </button>
                         <button type="button" class="btn btn-outline" id="btn-download-visa">
-                            <span>⬇ Download Yesterday Report (.xlsx)</span>
+                            <span>⬇ Download Daily Report (.xlsx)</span>
                         </button>
                         <span class="step-desc" id="hint-visa"></span>
                     </div>
@@ -186,33 +184,33 @@
 
                     <div class="provider-metrics-row">
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Flagged Transactions</div>
+                            <div class="provider-metric-title">Flagged Withdrawals</div>
                             <div class="provider-metric-val" id="val-pinelabs-tx">0</div>
-                            <div class="provider-metric-hint">MCC 6011, 6010, 6050, 6051</div>
+                            <div class="provider-metric-hint">ATM &amp; cash withdrawals</div>
                         </div>
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Flagged Individuals</div>
+                            <div class="provider-metric-title">Cardholders Flagged</div>
                             <div class="provider-metric-val" id="val-pinelabs-indiv">0</div>
-                            <div class="provider-metric-hint">Accounts breaching threshold</div>
+                            <div class="provider-metric-hint">Exceeded daily limits</div>
                         </div>
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Total Flagged Volume</div>
+                            <div class="provider-metric-title">Total Flagged Amount</div>
                             <div class="provider-metric-val" id="val-pinelabs-usd">$0.00</div>
-                            <div class="provider-metric-hint">USD equivalent</div>
+                            <div class="provider-metric-hint">Converted to USD</div>
                         </div>
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Generated Report File</div>
+                            <div class="provider-metric-title">Daily Report File</div>
                             <div class="provider-metric-val" id="val-pinelabs-file">--</div>
-                            <div class="provider-metric-hint">In /day_output_files</div>
+                            <div class="provider-metric-hint">In output folder</div>
                         </div>
                     </div>
 
                     <div class="provider-actions-row">
                         <button type="button" class="btn btn-primary" id="btn-view-pinelabs">
-                            <span>🔍 View Yesterday Flagged Details</span>
+                            <span>🔍 View Flagged Accounts &amp; Withdrawals</span>
                         </button>
                         <button type="button" class="btn btn-outline" id="btn-download-pinelabs">
-                            <span>⬇ Download Yesterday Report (.xlsx)</span>
+                            <span>⬇ Download Daily Report (.xlsx)</span>
                         </button>
                         <span class="step-desc" id="hint-pinelabs"></span>
                     </div>
@@ -233,33 +231,33 @@
 
                     <div class="provider-metrics-row">
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Flagged Transactions</div>
+                            <div class="provider-metric-title">Flagged Withdrawals</div>
                             <div class="provider-metric-val" id="val-vegapay-tx">0</div>
-                            <div class="provider-metric-hint">MCC 6011, 6010, 6050, 6051</div>
+                            <div class="provider-metric-hint">ATM &amp; cash withdrawals</div>
                         </div>
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Flagged Individuals</div>
+                            <div class="provider-metric-title">Cardholders Flagged</div>
                             <div class="provider-metric-val" id="val-vegapay-indiv">0</div>
-                            <div class="provider-metric-hint">Accounts breaching threshold</div>
+                            <div class="provider-metric-hint">Exceeded daily limits</div>
                         </div>
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Total Flagged Volume</div>
+                            <div class="provider-metric-title">Total Flagged Amount</div>
                             <div class="provider-metric-val" id="val-vegapay-usd">$0.00</div>
-                            <div class="provider-metric-hint">USD equivalent</div>
+                            <div class="provider-metric-hint">Converted to USD</div>
                         </div>
                         <div class="provider-metric-box">
-                            <div class="provider-metric-title">Generated Report File</div>
+                            <div class="provider-metric-title">Daily Report File</div>
                             <div class="provider-metric-val" id="val-vegapay-file">--</div>
-                            <div class="provider-metric-hint">In /day_output_files</div>
+                            <div class="provider-metric-hint">In output folder</div>
                         </div>
                     </div>
 
                     <div class="provider-actions-row">
                         <button type="button" class="btn btn-primary" id="btn-view-vegapay">
-                            <span>🔍 View Yesterday Flagged Details</span>
+                            <span>🔍 View Flagged Accounts &amp; Withdrawals</span>
                         </button>
                         <button type="button" class="btn btn-outline" id="btn-download-vegapay">
-                            <span>⬇ Download Yesterday Report (.xlsx)</span>
+                            <span>⬇ Download Daily Report (.xlsx)</span>
                         </button>
                         <span class="step-desc" id="hint-vegapay"></span>
                     </div>
@@ -269,13 +267,12 @@
             <!-- Call-to-Action to Separate Reports Hub -->
             <div class="reports-hub-cta">
                 <div>
-                    <h3 class="reports-hub-cta-title">📑 Looking for Past Date Reports &amp; Cumulative Dossiers?</h3>
+                    <h3 class="reports-hub-cta-title">📑 Need Past Reports or Full Customer History?</h3>
                     <p class="reports-hub-cta-desc">
-                        Visit the dedicated Reports &amp; Archive Hub to simulate batches for any custom date, browse
-                        the previous daily reports archive, or download full-history dossiers.
+                        Visit the Reports &amp; Archive page to run checks for any past date, download previous daily reports, or see the complete account history for repeat offenders.
                     </p>
                 </div>
-                <a href="/reports.html" class="btn btn-primary">Open Reports &amp; Archive Hub →</a>
+                <a href="/reports.html" class="btn btn-primary">Open Reports &amp; Archive →</a>
             </div>
         </section>
 
@@ -309,10 +306,9 @@
         <section class="step-section" id="step-1-card-selection">
             <div class="step-header">
                 <span class="step-badge">Step 1</span>
-                <h2 class="step-title">Select Card Provider &amp; Ingest Data</h2>
+                <h2 class="step-title">Select Card Provider &amp; Upload Spreadsheet</h2>
             </div>
-            <p class="step-desc">Select the card scheme and load the workbook. Operates 100% in-memory with zero disk
-                exposure.</p>
+            <p class="step-desc">Choose your card provider and upload the daily transaction file. Your data is analyzed privately in temporary memory and never stored on disk.</p>
 
             <div class="card-select-grid" role="radiogroup" aria-label="Select Card Provider">
                 <div class="card-option selected" data-card="visa" role="radio" aria-checked="true" tabindex="0">
@@ -320,9 +316,7 @@
                         <span class="card-option-title">VISA</span>
                         <span class="card-option-badge">29 columns</span>
                     </div>
-                    <p class="card-option-desc">VISA Spend dataset (MCC: <code>spmcat</code>, Account:
-                        <code>spacct</code>, USD: <code>spmusa</code>).
-                    </p>
+                    <p class="card-option-desc">Standard VISA transaction spreadsheet (29 columns).</p>
                     <div class="card-option-check">✓ Selected</div>
                 </div>
 
@@ -331,9 +325,7 @@
                         <span class="card-option-title">PineLabs</span>
                         <span class="card-option-badge">68 columns</span>
                     </div>
-                    <p class="card-option-desc">PineLabs Spend dataset (MCC: <code>mcc</code>, Account:
-                        <code>Wallet Number</code>, USD: <code>Billing Amount</code>).
-                    </p>
+                    <p class="card-option-desc">PineLabs transaction spreadsheet (68 columns).</p>
                     <div class="card-option-check">✓ Selected</div>
                 </div>
 
@@ -342,9 +334,7 @@
                         <span class="card-option-title">Vegapay</span>
                         <span class="card-option-badge">61 columns</span>
                     </div>
-                    <p class="card-option-desc">Vegapay Spend dataset (MCC: <code>MCC</code>, Account:
-                        <code>Account Number</code>, USD: <code>Billing Amount</code>).
-                    </p>
+                    <p class="card-option-desc">Vegapay transaction spreadsheet (61 columns).</p>
                     <div class="card-option-check">✓ Selected</div>
                 </div>
             </div>
@@ -352,15 +342,15 @@
             <!-- Upload Area -->
             <div class="upload-dropzone" id="upload-dropzone" role="button" tabindex="0" aria-label="Upload workbook">
                 <div class="dropzone-icon">📁</div>
-                <h3 class="dropzone-title">Drag &amp; drop transaction workbook here</h3>
-                <p class="dropzone-subtitle">or click to browse from your device (.xlsx only, max 50 MB)</p>
+                <h3 class="dropzone-title">Drag &amp; drop transaction spreadsheet here</h3>
+                <p class="dropzone-subtitle">or click to choose an Excel file from your computer (.xlsx only, up to 50 MB)</p>
                 <input type="file" id="file-input" class="file-input-hidden" accept=".xlsx" aria-hidden="true">
             </div>
 
             <!-- Quick Load Sample Button -->
             <div class="task1-controls">
                 <button type="button" class="btn btn-secondary" id="btn-load-sample">
-                    ⚡ Quick Load Bundled Sample File
+                    ⚡ Test with Sample Data
                 </button>
                 <div class="data-quality-note" id="loaded-file-indicator">
                     Selected card: VISA. Load sample or upload file.
@@ -372,27 +362,26 @@
         <section class="step-section hidden" id="step-2-detection-section">
             <div class="step-header">
                 <span class="step-badge">Step 2</span>
-                <h2 class="step-title">Choose Target Date &amp; Run Detection</h2>
+                <h2 class="step-title">Pick Date &amp; Check for Alerts</h2>
             </div>
-            <p class="step-desc">Pick the 1-day monitoring window from dates found in the dataset to evaluate TMS-ATM
-                high-risk rules.</p>
+            <p class="step-desc">Select the day you want to check from the dates in your file to identify high-risk cash activity.</p>
 
             <div class="task1-controls">
                 <div class="task1-control-group">
-                    <label for="select-target-date" class="task1-control-label">Target Monitoring Date (1 Day)</label>
+                    <label for="select-target-date" class="task1-control-label">Select Date to Check (1 Day)</label>
                     <select id="select-target-date" class="task1-select">
                         <option value="">Loading dates...</option>
                     </select>
                 </div>
                 <div class="task1-control-group">
-                    <span class="task1-control-label">Date Column Filter</span>
+                    <span class="task1-control-label">Date Column:</span>
                     <div class="task1-date-badge" id="date-column-badge">
                         <span>📅</span>
                         <span id="date-col-name">spdate (Transaction Date)</span>
                     </div>
                 </div>
                 <button type="button" class="btn btn-primary" id="btn-run-detection">
-                    🔍 Run TMS-ATM Detection (Task 1)
+                    🔍 Check for High-Risk Withdrawals
                 </button>
             </div>
             <p class="task1-date-note" id="date-col-note">
@@ -400,44 +389,40 @@
             </p>
 
             <div class="task1-rules-box">
-                <strong>TMS Detection Criteria:</strong> Filter ATM MCCs (<code>6011</code>, <code>6010</code>,
-                <code>6050</code>, <code>6051</code>) → Group by Individual Account → Flag if
-                <code>Frequency &gt; 3</code> AND <code>Total USD &gt; $1,500.00</code> → Generate Alert &amp; Retrieve
-                full unmodified transactions.
+                <strong>Alert Criteria:</strong> Cardholders are flagged if they make more than <strong>3 cash/ATM withdrawals</strong> AND their total withdrawal amount exceeds <strong>$1,500.00 USD</strong> on the selected day.
             </div>
         </section>
 
         <!-- Loading Progress -->
         <section class="loading-container hidden" id="loading-container" aria-live="assertive">
             <div class="spinner"></div>
-            <h3 class="loading-title" id="loading-title">Processing Transactions...</h3>
-            <p class="loading-desc" id="loading-desc">Filtering high-risk ATM MCCs and calculating individual USD
-                aggregates.</p>
+            <h3 class="loading-title" id="loading-title">Analyzing Transactions...</h3>
+            <p class="loading-desc" id="loading-desc">Scanning for cash withdrawals and calculating daily cardholder totals...</p>
         </section>
 
         <!-- Step 3: Alert Results & Unmodified Transactions -->
         <section class="step-section hidden" id="step-3-results-section">
             <div class="step-header">
                 <span class="step-badge">Results</span>
-                <h2 class="step-title">TMS-ATM Detection Results</h2>
+                <h2 class="step-title">Alert Results &amp; Summary</h2>
             </div>
 
             <!-- KPI Tiles -->
             <div class="task1-metrics-grid">
                 <div class="task1-metric-tile">
-                    <span class="task1-metric-title">Target Date (<span id="kpi-date-col-label">spdate</span>)</span>
+                    <span class="task1-metric-title">Date Checked (<span id="kpi-date-col-label">spdate</span>)</span>
                     <span class="task1-metric-val" id="kpi-target-date">-</span>
                 </div>
                 <div class="task1-metric-tile">
-                    <span class="task1-metric-title">Total ATM Transactions</span>
+                    <span class="task1-metric-title">Total ATM Withdrawals</span>
                     <span class="task1-metric-val" id="kpi-total-atm">0</span>
                 </div>
                 <div class="task1-metric-tile">
-                    <span class="task1-metric-title">Flagged Individuals</span>
+                    <span class="task1-metric-title">Cardholders Flagged</span>
                     <span class="task1-metric-val alert-val" id="kpi-flagged-count">0</span>
                 </div>
                 <div class="task1-metric-tile">
-                    <span class="task1-metric-title">Flagged Transactions</span>
+                    <span class="task1-metric-title">Flagged Withdrawals</span>
                     <span class="task1-metric-val alert-val" id="kpi-flagged-rows">0</span>
                 </div>
             </div>
@@ -446,14 +431,12 @@
             <div class="preview-card">
                 <div class="preview-card-header">
                     <div>
-                        <h3 class="preview-title">Flagged Individuals Alert Summary</h3>
-                        <p class="preview-subtitle">Individuals receiving +1 Alert with date, transaction frequency
-                            (&gt;3), and USD total (&gt;$1500). Use buttons in each row to export an individual's
-                            report.</p>
+                        <h3 class="preview-title">Summary of Flagged Cardholders</h3>
+                        <p class="preview-subtitle">Cardholders flagged today for exceeding cash withdrawal limits (&gt; 3 withdrawals and &gt; $1,500 USD). Click the buttons in any row to view or download that person's records.</p>
                     </div>
                     <div>
                         <button type="button" class="btn btn-secondary" id="btn-export-alerts-csv">
-                            📥 Download Alerts Summary (CSV)
+                            📥 Download Summary List (CSV)
                         </button>
                     </div>
                 </div>
@@ -462,13 +445,13 @@
                     <table class="task1-table" id="alerts-summary-table">
                         <thead>
                             <tr>
-                                <th class="task1-th">Individual Export &amp; View</th>
+                                <th class="task1-th">Actions</th>
                                 <th class="task1-th">Alert Status</th>
-                                <th class="task1-th">Target Date (<span id="alert-table-date-col">spdate</span>)</th>
+                                <th class="task1-th">Date Checked (<span id="alert-table-date-col">spdate</span>)</th>
                                 <th class="task1-th">Account Number</th>
-                                <th class="task1-th">Individual Name / PAN</th>
-                                <th class="task1-th">Frequency (&gt;3)</th>
-                                <th class="task1-th">Total USD Equivalent (&gt;$1500)</th>
+                                <th class="task1-th">Cardholder Name / Identifier</th>
+                                <th class="task1-th">Withdrawal Count (&gt; 3)</th>
+                                <th class="task1-th">Total Amount USD (&gt; $1,500)</th>
                             </tr>
                         </thead>
                         <tbody id="alerts-summary-tbody">
@@ -483,29 +466,28 @@
                 <!-- Filter Banner when viewing specific individual -->
                 <div class="individual-filter-banner hidden" id="individual-filter-banner">
                     <div class="individual-filter-info">
-                        <span>Showing Transactions for Individual:</span>
+                        <span>Showing records for cardholder:</span>
                         <span class="individual-filter-name" id="filter-individual-name">-</span>
                         <span id="filter-individual-stats"></span>
                     </div>
                     <div class="preview-actions-left">
                         <button type="button" class="btn btn-secondary btn-action-sm" id="btn-reset-individual-filter">
-                            ✕ Show All Flagged Individuals
+                            ✕ Show All Cardholders
                         </button>
                     </div>
                 </div>
 
                 <div class="task1-export-bar">
                     <div>
-                        <h3 class="preview-title" id="flagged-transactions-title">Flagged Unmodified Transactions</h3>
-                        <p class="preview-subtitle" id="flagged-transactions-subtitle">Exact raw source records for
-                            flagged individuals (zero modifications, zero added columns).</p>
+                        <h3 class="preview-title" id="flagged-transactions-title">Detailed Withdrawal Records</h3>
+                        <p class="preview-subtitle" id="flagged-transactions-subtitle">Original transaction records exactly as provided in the uploaded file, filtered to the flagged cardholders.</p>
                     </div>
                     <div class="preview-actions-left">
                         <button type="button" class="btn btn-primary" id="btn-download-flagged-csv">
-                            📥 Download Flagged (CSV)
+                            📥 Download All Records (CSV)
                         </button>
                         <button type="button" class="btn btn-secondary" id="btn-download-flagged-excel">
-                            📥 Download Flagged (Excel)
+                            📥 Download All Records (Excel)
                         </button>
                     </div>
                 </div>
@@ -526,7 +508,7 @@
 
     <footer class="footer">
         <div class="footer-container">
-            <p>&copy; 2026 CardLyze Financial Intelligence. All rights reserved. Zero Disk Persistence.</p>
+            <p>&copy; 2026 CardLyze Financial Intelligence. All rights reserved. Private In-Memory Processing &bull; Zero Disk Storage.</p>
         </div>
     </footer>
 

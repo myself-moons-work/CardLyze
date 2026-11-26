@@ -521,8 +521,8 @@
     "total_usd_volume": 0,
     "is_clean": true,
     "alerts": [],
-    "size_bytes": 5612,
-    "generated_at": "2026-11-09 10:17:41"
+    "size_bytes": 5614,
+    "generated_at": "2026-11-09 14:01:56"
   },
   "daily_report_pinelabs_2026-11-08.xlsx": {
     "filename": "daily_report_pinelabs_2026-11-08.xlsx",
@@ -534,7 +534,7 @@
     "is_clean": true,
     "alerts": [],
     "size_bytes": 6148,
-    "generated_at": "2026-11-09 10:17:41"
+    "generated_at": "2026-11-09 14:01:56"
   },
   "daily_report_vegapay_2026-11-08.xlsx": {
     "filename": "daily_report_vegapay_2026-11-08.xlsx",
@@ -545,7 +545,79 @@
     "total_usd_volume": 0,
     "is_clean": true,
     "alerts": [],
+    "size_bytes": 6030,
+    "generated_at": "2026-11-09 14:01:57"
+  },
+  "daily_report_visa_2026-11-19.xlsx": {
+    "filename": "daily_report_visa_2026-11-19.xlsx",
+    "card": "VISA",
+    "date": "2026-11-19",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 5612,
+    "generated_at": "2026-11-20 13:15:42"
+  },
+  "daily_report_pinelabs_2026-11-19.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-19.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-19",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6148,
+    "generated_at": "2026-11-20 13:15:43"
+  },
+  "daily_report_vegapay_2026-11-19.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-19.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-19",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
     "size_bytes": 6028,
-    "generated_at": "2026-11-09 10:17:41"
+    "generated_at": "2026-11-20 13:15:43"
+  },
+  "daily_report_visa_2026-11-25.xlsx": {
+    "filename": "daily_report_visa_2026-11-25.xlsx",
+    "card": "VISA",
+    "date": "2026-11-25",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 5611,
+    "generated_at": "2026-11-26 11:39:15"
+  },
+  "daily_report_pinelabs_2026-11-25.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-25.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-25",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6147,
+    "generated_at": "2026-11-26 11:39:18"
+  },
+  "daily_report_vegapay_2026-11-25.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-25.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-25",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6027,
+    "generated_at": "2026-11-26 11:39:21"
   }
 }
