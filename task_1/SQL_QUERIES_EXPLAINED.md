@@ -368,3 +368,14 @@ GO
 | `MAX(name)` | Satisfies SQL's `GROUP BY` requirement to display the cardholder's name without grouping by it. | `'BHARGAVI SUDUGULA'` |
 | `HAVING ...` | Filters the summary groups **after** aggregating (`COUNT > 3 AND SUM > 1500`). | Flags accounts exceeding limits. |
 | `INNER JOIN` | Links the flagged account list back to the raw table to extract 100% unmodified transaction rows. | Extracts all 29 VISA, 68 PineLabs, or 61 Vegapay columns. |
+
+---
+
+## Backend Integration Notes (`SQLDatabaseProvider`)
+
+1. **Application Connector**: These table names (`[dbo].[visa_spend]`, `[dbo].[pinelabs_spend]`, `[dbo].[vegapay_spend]`) and `TRY_CONVERT` date expressions are mirrored in [`app/services/data_provider.py`](../app/services/data_provider.py) inside `SQLDatabaseProvider`. Setting `CARDLYZE_DATA_PROVIDER=sql` switches the automated Python engine from Excel simulation to live MS SQL Server queries.
+2. **PineLabs / Vegapay Timestamp Strings**: Note that Queries 2A/2B/3A/3B in `tms_atm_task1_queries.sql` wrap `[Transaction Date]` with `LEFT([Transaction Date], 10)` for style `103` (`DD/MM/YYYY`), while `SQLDatabaseProvider` passes `[Transaction Date]` directly to `TRY_CONVERT(DATE, ..., 103)` / `105`. Verify against your production column types (`DATETIME` vs `VARCHAR`) during RDS onboarding.
+3. **IMPORTANT — Non-USD Transactions for PineLabs & Vegapay (`Billing Amount` vs. `Billing Currency`)**:
+   - **VISA** provides an always-USD column (`spmusa`) regardless of original `sptrcc` / `SPTRN$`.
+   - **PineLabs** (`Billing Amount`, `Billing Currency`, `Transaction Amount`, `Transaction Currency`, `Settlement Amount`, `Settlement Currency`, `Conversion Rate`) and **Vegapay** (`Billing Amount`, `Billing Currency`, `Transaction Amount`, `Transaction Currency`, `Settlement Amount`, `Settlement Currency`, `Posted Transaction Wallet Amount`, `Posted Wallet Currency`) do not have a dedicated always-USD column.
+   - These T-SQL queries sum `ABS(TRY_CAST(REPLACE([Billing Amount], ',', '') AS DECIMAL(18, 2)))` directly without checking `[Billing Currency]`. Foreign-currency ATM withdrawals billed to a USD wallet (`Billing Currency = 'USD'`) are already converted into USD in `[Billing Amount]`, **but non-USD billing wallets (e.g., `GBP`, `EUR`) are NOT FX-converted to USD** and are compared raw against `1500.00`. Confirm with DBA/Ops whether non-USD billing wallets exist in ATM feeds and require an FX lookup/filter.

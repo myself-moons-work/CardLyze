@@ -215,5 +215,10 @@ Task 1 evaluates whether total volume on ATM transactions exceeds **$1,500 USD**
 * **PineLabs**: For 92% of ATM transactions, `Billing Currency == 'USD'` and `Billing Amount` is the exact USD debit. For non-USD billing (e.g. GBP cards), `Settlement Amount` or `Billing Amount * Conversion Rate` represents the normalized amount.
 * **Vegapay**: When `Billing Currency == 'USD'`, `Billing Amount` is used. When card is billed in GBP/EUR, `Billing Amount` represents the primary wallet currency.
 
+> **IMPORTANT — Current Implementation Note (Non-USD Transactions)**:
+> Both `app/services/task1.py` and `task_1/tms_atm_task1_queries.sql` aggregate `ABS(spmusa)` for VISA and `ABS(Billing Amount)` directly for PineLabs and Vegapay without inspecting `Billing Currency` (or applying `Conversion Rate`, `Settlement Amount`/`Settlement Currency`, or `Posted Transaction Wallet Amount`/`Posted Wallet Currency`).
+> - If the ATM withdrawal was in a foreign currency (`Transaction Amount` / `Transaction Currency`) on a **USD-billed wallet** (`Billing Currency == 'USD'`), `Billing Amount` is already in USD and is handled accurately.
+> - If the wallet itself is **non-USD** (`Billing Currency` is `GBP`, `EUR`, etc.), `Billing Amount` is **not FX-converted to USD** and is compared raw against `$1,500`. Confirm during production RDS integration whether non-USD `Billing Currency` wallets are in scope and require FX conversion.
+
 ---
 *Created automatically from 100% data read across VISA, PineLabs, and Vegapay source feeds.*
