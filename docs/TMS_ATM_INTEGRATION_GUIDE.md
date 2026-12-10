@@ -26,8 +26,8 @@ CardLyze implements the end-to-end **TMS-ATM Daily & Cumulative Monitoring Pipel
 | `+1 Alert` with date noted + unmodified full transaction export per flagged individual | **Complete** | `Alerts Summary` + `Flagged Transactions` sheets in `TMSReportEngine`; per-account CSV/XLSX endpoints in `app/routers/task1.py` | `tests/test_task1.py`, `tests/test_automated_reporting.py` |
 | Equivalent column mapping & data dictionaries across all 3 feeds | **Complete** | `data_dictionary/EQUIVALENT_COLUMNS_AND_MAPPINGS.md` + provider dictionaries (`VISA`, `PineLabs`, `Vegapay`) | Cross-checked in `app/cards.py` |
 | Daily scheduled execution + catch-up for missed runs | **Complete** | `ReportScheduler` (`app/services/scheduler.py`, default 12:15 AM IST + boot catch-up) & `app/report_runner.py` CLI | `tests/test_automated_reporting.py` |
-| Multi-day cumulative pattern detection & full history dossier | **Complete** | `AlertLedger` (`app/services/alert_ledger.py`, idempotent JSON tracking) + 3-sheet dossier when `cumulative_alerts >= 3` | `tests/test_automated_reporting.py` |
-| Executive dashboard & extractable reports UI | **Complete** | `/task1.html` (Daily ATM Monitor + Ad-hoc Workbench) & `/reports.html` (Watchlist + Archive + Batch Runner) | `tests/test_task1.py`, `tests/test_phase3.py` |
+| Multi-day cumulative pattern detection & full history dossier | **Complete** | `AlertLedger` (`app/services/alert_ledger.py`, idempotent JSON tracking + `compute_consecutive_streaks`) + 3-sheet dossier when `max_consecutive_streak >= 3` (back-to-back days) | `tests/test_automated_reporting.py` |
+| Executive dashboard & extractable reports UI | **Complete** | `/task1.html` (Daily ATM Monitor + Ad-hoc Workbench) & `/reports.html` (Monthly/Range `.xlsx` Batch Upload + Consecutive Watchlist + Full Archive + Batch Runner) | `tests/test_task1.py`, `tests/test_phase3.py` |
 
 ---
 
@@ -53,8 +53,8 @@ CardLyze implements the end-to-end **TMS-ATM Daily & Cumulative Monitoring Pipel
         ▼  record_daily_alerts() (Idempotent per card:account + date)
 [Persistent Alert Ledger: report_generation/alert_ledger.json]
         │
-        ├── If cumulative_alerts >= 3 (configurable):
-        │   ▼  get_individual_history(card, account_number)
+        ├── If max_consecutive_streak >= 3 back-to-back days (configurable):
+        │   ▼  get_individual_history(card, account_number)  # aggregates input_files/ first
         │   Cumulative Dossier: cumulative_{card}_{acct}_{YYYY-MM-DD}.xlsx
         │   • Sheet 1: Dossier Overview
         │   • Sheet 2: Alert Milestones (per-day frequency & USD totals)
@@ -104,7 +104,7 @@ CardLyze implements the end-to-end **TMS-ATM Daily & Cumulative Monitoring Pipel
 | 1 | **AWS RDS Access** | Provision OpenVPN access, RDS hostname/port, database name, and read-only SQL user credentials (`CARDLYZE_DB_*`). | `SQLDatabaseProvider` implemented; not yet live-tested against RDS. |
 | 2 | **MS SQL Table & Column Alignment** | Confirm production table names (`[dbo].[visa_spend]`, `[dbo].[pinelabs_spend]`, `[dbo].[vegapay_spend]`) and column data types match `task_1/tms_atm_task1_queries.sql`. | Tested in file simulation; T-SQL uses `COALESCE(TRY_CONVERT(...))` for safe date parsing. |
 | 3 | **IMPORTANT: Multi-Currency USD Normalization (PineLabs & Vegapay)** | **Foreign ATM spend on USD wallets (`Billing Currency == 'USD'`)** is already converted by the processor into `Billing Amount` from `Transaction Amount` (`Transaction Currency`). However, for **non-USD billing wallets** (`Billing Currency` = `GBP`, `EUR`, etc.), neither `task1.py` nor `tms_atm_task1_queries.sql` checks `Billing Currency`, `Conversion Rate`, `Settlement Amount`/`Settlement Currency`, or `Posted Transaction Wallet Amount`/`Posted Wallet Currency`—they sum `ABS(Billing Amount)` raw against `1500.00`. Confirm whether non-USD wallets are in ATM scope and require FX conversion before production cutover. | Unlike VISA (`spmusa`), PineLabs & Vegapay lack an always-USD column. Flagged in `README.md`, `SPEC.md`, `EQUIVALENT_COLUMNS_AND_MAPPINGS.md`, and `SQL_QUERIES_EXPLAINED.md`. |
-| 4 | **Cumulative Threshold Definition** | Confirm whether cumulative dossier should trigger at **3 or more** alert days (`>= 3`, current code & UI) or strictly **more than 3** (`> 3`). | `AlertLedger` triggers at `cumulative_alerts >= 3` (`CARDLYZE_CUMULATIVE_ALERT_THRESHOLD=3`). |
+| 4 | **Cumulative Threshold Definition** | Confirm whether cumulative dossier should trigger at **3 or more consecutive back-to-back** alert days (`>= 3`, current code & UI) or strictly **more than 3** (`> 3`). | `AlertLedger` triggers at `max_consecutive_streak >= 3` (`CARDLYZE_CUMULATIVE_ALERT_THRESHOLD=3`, evaluated via `datetime.date.fromisoformat`). |
 | 5 | **Docker SQL Driver Setup** | If deploying in Docker with `CARDLYZE_DATA_PROVIDER=sql`, add `unixodbc`, Microsoft ODBC Driver 17/18, and `pip install -r requirements-db.txt` to `Dockerfile`. | `requirements-db.txt` is separate so base image stays lightweight for `file` mode. |
 | 6 | **AWS S3 Provisioning & Ledger Sync** | Provide target S3 bucket & IAM role/keys if enabling `CARDLYZE_STORAGE_BACKEND=s3`. Note: on container replacement with ephemeral disk, wire `s3_storage.sync_ledger_from_s3()` on boot and update download endpoints if reading directly from S3 instead of local disk. | `sync_ledger_from_s3()` helper is implemented in `app/services/s3_storage.py`; UI downloads currently stream from local `DAY_OUTPUT_DIR` / `CUMULATIVE_OUTPUT_DIR`. |
 | 7 | **Enterprise Auth / Reverse Proxy** | Place CardLyze behind an authenticated internal HTTPS reverse proxy (application itself has no user login). | Loopback binding enforced by default unless `ALLOW_NON_LOOPBACK=1`. |

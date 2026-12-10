@@ -14,7 +14,7 @@ from fastapi.testclient import TestClient
 from app.cards import get_card_config
 from app.config import Settings, settings
 from app.main import app, check_host_binding
-from app.services.headers import iter_csv_chunks, to_xlsx_buffer, to_xlsx_bytes
+from app.services.excel_io import iter_csv_chunks, to_xlsx_buffer, to_xlsx_bytes
 from app.store import session_store
 
 VISA_EXPECTED_COLUMNS = list(get_card_config("visa").expected_columns)
@@ -30,8 +30,8 @@ def clean_sessions():
         session_store._sessions.clear()
 
 
-def make_raw_xlsx(rows: list) -> bytes:
-    """Create an in-memory .xlsx file without headers using xlsxwriter in text-safe mode."""
+def make_headered_visa_xlsx(rows: list) -> bytes:
+    """Create an in-memory .xlsx file with VISA headers using xlsxwriter in text-safe mode."""
     buf = io.BytesIO()
     wb = xlsxwriter.Workbook(
         buf,
@@ -43,7 +43,9 @@ def make_raw_xlsx(rows: list) -> bytes:
         },
     )
     ws = wb.add_worksheet("Sheet1")
-    for r_idx, row in enumerate(rows):
+    for c_idx, col_name in enumerate(VISA_EXPECTED_COLUMNS):
+        ws.write_string(0, c_idx, str(col_name))
+    for r_idx, row in enumerate(rows, start=1):
         for c_idx, val in enumerate(row):
             ws.write_string(r_idx, c_idx, str(val))
     wb.close()
@@ -135,34 +137,53 @@ def test_csv_export_streaming_chunked():
 
 # --- 2. CSV Export HTTP Endpoint Tests ---
 
+def _make_flagged_visa_rows(special_spcati="00000003", special_spstan="=1+1"):
+    """Build 4 flagged ATM VISA rows on 2026-09-30 so Task 1 detection triggers."""
+    rows = []
+    for i in range(4):
+        row = [""] * len(VISA_EXPECTED_COLUMNS)
+        row[VISA_EXPECTED_COLUMNS.index("spbusd")] = "2026-09-30"
+        row[VISA_EXPECTED_COLUMNS.index("spdate")] = "30092026"
+        row[VISA_EXPECTED_COLUMNS.index("spacct")] = "P_EXPORT_001"
+        row[VISA_EXPECTED_COLUMNS.index("spname")] = "EXPORT TEST USER"
+        row[VISA_EXPECTED_COLUMNS.index("spmcat")] = "6011"
+        row[VISA_EXPECTED_COLUMNS.index("spmusa")] = "500.00"
+        row[VISA_EXPECTED_COLUMNS.index("spcati")] = special_spcati if i == 0 else f"0000000{i+4}"
+        row[VISA_EXPECTED_COLUMNS.index("spstan")] = special_spstan if i == 0 else f"100{i}"
+        rows.append(row)
+    return rows
+
+
 def test_csv_export_endpoint_success():
-    """Verify GET /api/column-addition/export-csv returns 200 StreamingResponse with correct headers."""
-    rows = [
-        ["00000003", "=1+1", "Normal"] + [f"c_{i}" for i in range(26)]
-    ]
-    raw_bytes = make_raw_xlsx(rows)
+    """Verify GET /api/task1/export-csv returns 200 StreamingResponse with correct headers."""
+    xlsx_bytes = make_headered_visa_xlsx(_make_flagged_visa_rows())
 
     with TestClient(app) as client:
         s_res = client.post("/api/session")
         session_id = s_res.json()["session_id"]
 
-        # Upload
+        # Upload & Detect
         up_res = client.post(
-            "/api/column-addition/visa/upload",
-            content=raw_bytes,
+            "/api/task1/visa/upload",
+            content=xlsx_bytes,
             headers={"X-Session-Id": session_id, "X-Filename": "tx.xlsx"},
         )
         assert up_res.status_code == 200
+        det_res = client.post(
+            "/api/task1/visa/detect",
+            json={"target_date": "2026-09-30"},
+            headers={"X-Session-Id": session_id},
+        )
+        assert det_res.status_code == 200
 
         # Export CSV
         csv_res = client.get(
-            "/api/column-addition/export-csv",
+            "/api/task1/export-csv",
             headers={"X-Session-Id": session_id},
         )
         assert csv_res.status_code == 200
         assert "text/csv" in csv_res.headers.get("content-type", "")
-        assert "visa_with_headers_" in csv_res.headers.get("content-disposition", "")
-        assert csv_res.headers.get("content-disposition", "").endswith('.csv"')
+        assert "visa_tms_atm_flagged_2026-09-30.csv" in csv_res.headers.get("content-disposition", "")
 
         # Verify body starts with BOM
         assert csv_res.content.startswith(b"\xef\xbb\xbf")
@@ -175,30 +196,29 @@ def test_csv_export_session_and_401_rules():
     """Verify 401 on missing session, 401 on expired/invalid session, 404 on no dataset."""
     with TestClient(app) as client:
         # 1. Missing session
-        res = client.get("/api/column-addition/export-csv")
+        res = client.get("/api/task1/export-csv")
         assert res.status_code == 401
 
         # 2. Invalid session
         res = client.get(
-            "/api/column-addition/export-csv",
+            "/api/task1/export-csv",
             headers={"X-Session-Id": "invalid-session-token"},
         )
         assert res.status_code == 401
 
-        # 3. Valid session with no upload
+        # 3. Valid session with no detection run
         s_res = client.post("/api/session")
         s_id = s_res.json()["session_id"]
         res = client.get(
-            "/api/column-addition/export-csv",
+            "/api/task1/export-csv",
             headers={"X-Session-Id": s_id},
         )
         assert res.status_code == 404
 
 
 def test_no_disk_during_csv_export():
-    """Verify that uploading and streaming CSV export writes 0 files to disk."""
-    rows = [[f"cell_{r}_{c}" for c in range(29)] for r in range(100)]
-    xlsx_bytes = make_raw_xlsx(rows)
+    """Verify that uploading, detecting, and streaming CSV export writes 0 files to temp dir."""
+    xlsx_bytes = make_headered_visa_xlsx(_make_flagged_visa_rows())
 
     temp_dir = tempfile.gettempdir()
     initial_files = set(os.listdir(temp_dir))
@@ -207,12 +227,17 @@ def test_no_disk_during_csv_export():
         s_id = client.post("/api/session").json()["session_id"]
 
         client.post(
-            "/api/column-addition/visa/upload",
+            "/api/task1/visa/upload",
             content=xlsx_bytes,
             headers={"X-Session-Id": s_id, "X-Filename": "sample.xlsx"},
         )
+        client.post(
+            "/api/task1/visa/detect",
+            json={"target_date": "2026-09-30"},
+            headers={"X-Session-Id": s_id},
+        )
 
-        res = client.get("/api/column-addition/export-csv", headers={"X-Session-Id": s_id})
+        res = client.get("/api/task1/export-csv", headers={"X-Session-Id": s_id})
         assert res.status_code == 200
         assert len(res.content) > 0
 

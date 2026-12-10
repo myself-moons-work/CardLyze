@@ -83,7 +83,11 @@ class Settings:
     # Timezone & Scheduling
     REPORT_TIMEZONE: str = os.getenv("CARDLYZE_REPORT_TIMEZONE", "Asia/Kolkata")
     DAILY_RUN_DELAY_MINUTES: int = int(os.getenv("CARDLYZE_DAILY_RUN_DELAY_MINUTES", "15"))
-    # Optional simulation date override for testing historical data without altering system clock
+    # Optional simulated "current day" (YYYY-MM-DD, or empty/"present" for real wall clock)
+    SIMULATE_CURRENT_DATE: str = os.getenv("CARDLYZE_SIMULATE_CURRENT_DATE", "").strip()
+    # Optional real-date anchor (YYYY-MM-DD) so simulated current day advances +1 per elapsed calendar day
+    SIMULATE_ANCHOR_DATE: str = os.getenv("CARDLYZE_SIMULATE_ANCHOR_DATE", "").strip()
+    # Legacy optional direct yesterday override
     SIMULATE_DATE: str = os.getenv("CARDLYZE_SIMULATE_DATE", "").strip()
 
     # Alert Thresholds

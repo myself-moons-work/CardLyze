@@ -4,10 +4,9 @@
 **CardLyze** is a secure, internal web application and automated reporting engine for processing and monitoring credit and debit card transaction datasets across **VISA**, **PineLabs**, and **Vegapay**.
 
 The platform provides the following modules sharing a common top navigation bar:
-1. **Daily ATM Monitor (`/task1.html` — TMS-ATM)**: Executive monitoring dashboard for automated daily ATM cash-out detection, plus an interactive in-memory workbench where analysts can upload a `.xlsx` file (or load a sample), pick a date, detect high-risk accounts (`frequency > 3` and `total USD > $1,500` across ATM MCCs `6011`, `6010`, `6050`, `6051`), inspect results, and export unmodified records in CSV or Excel.
-2. **Reports & Archive Hub (`/reports.html` — TMS-ATM)**: On-demand daily batch execution across all three card providers, cumulative high-risk watchlist tracking (accounts flagged on `>= 3` distinct days), daily report library with provider/date filters, modal previews, and `.xlsx` downloads for daily reports and full-history investigation dossiers.
-3. **Column Addition (`/column-addition.html`)**: Zero-disk-persistence header mapping tool. Users select a card source (VISA 29, PineLabs 68, Vegapay 61), upload a raw header-less `.xlsx` file, preview it with verified headers in a paginated `DataTable`, and download the standardized `.xlsx` workbook.
-4. **Analysis (`/analysis.html`)**: Currently a placeholder page (*"Module Scheduled for Next Release"*); interactive filtering/exploration routes are not yet exposed in the active router set.
+1. **Daily ATM Monitor (`/task1.html` — TMS-ATM)**: Executive monitoring dashboard for automated daily ATM cash-out detection, plus an interactive in-memory workbench where analysts can upload a headered `.xlsx` file (or load a sample), pick a date, detect high-risk accounts (`frequency > 3` and `total USD > $1,500` across ATM MCCs `6011`, `6010`, `6050`, `6051`), inspect results, and export unmodified records in CSV or Excel.
+2. **Reports & Archive Hub (`/reports.html` — TMS-ATM)**: Monthly/date-range `.xlsx` batch ingestion (`POST /api/task1/automated/{card_key}/upload-batch`), on-demand daily batch execution across all three card providers, cumulative high-risk watchlist tracking (accounts flagged on `>= 3` consecutive back-to-back days), full daily report library with provider/date filters, modal previews, and `.xlsx` downloads for daily reports and full-history investigation dossiers.
+3. **Analysis (`/analysis.html`)**: Currently a placeholder page (*"Module Scheduled for Next Release"*); interactive filtering/exploration routes are not yet exposed in the active router set.
 
 ---
 
@@ -35,8 +34,8 @@ The platform provides the following modules sharing a common top navigation bar:
 
 Card transaction datasets contain sensitive financial and personal details. CardLyze enforces two distinct data-handling scopes:
 
-### 3.1 Zero Disk Persistence (Interactive Sessions & Column Addition)
-- Interactive uploads (`/api/column-addition/*` and `/api/task1/{card_key}/upload`) are processed strictly in RAM using `io.BytesIO` buffers and Pandas DataFrames.
+### 3.1 Zero Disk Persistence (Interactive Sessions)
+- Interactive uploads (`/api/task1/{card_key}/upload`) are processed strictly in RAM using `io.BytesIO` buffers and Pandas DataFrames.
 - **No multipart form spooling**: Multipart parsers (`python-multipart` / `SpooledTemporaryFile`) are not used. Files are streamed as raw binary request bodies via `request.stream()` (`read_limited_body`), with filename passed in `X-Filename`.
 - Uploads exceeding `MAX_UPLOAD_SIZE_BYTES` (default 50 MB) abort immediately with HTTP 413.
 
@@ -44,13 +43,13 @@ Card transaction datasets contain sensitive financial and personal details. Card
 - Automated and on-demand batch execution (`TMSReportEngine`) writes structured output workbooks and ledger state strictly to designated report directories (`report_generation/day_output_files/`, `report_generation/cumulative_output_files/`, `report_generation/alert_ledger.json`) or optionally archives them to AWS S3 (`CARDLYZE_STORAGE_BACKEND=s3`).
 
 ### 3.3 Ephemeral In-Memory Session Store
-- Interactive session data (`coladd`, `analysis`, `task1` dicts) is held in `SessionStore` (`app/store.py`) keyed by `secrets.token_urlsafe(32)`.
+- Interactive session data (`task1`, `analysis` dicts) is held in `SessionStore` (`app/store.py`) keyed by `secrets.token_urlsafe(32)`.
 - **Client Storage Constraint**: The browser retains the session token only in a JavaScript runtime variable (`app/static/js/common.js`), never in `localStorage`, `sessionStorage`, cookies, or `IndexedDB`.
 - Tokens are sent via the `X-Session-Id` HTTP header.
 - **Session Limits**:
   - **Idle TTL**: 30 minutes (`1800` seconds, configurable via `CARDLYZE_SESSION_TTL_SECONDS`).
   - **Concurrency Cap**: Default `2` concurrent sessions in `app/config.py` (`MAX_SESSIONS` / `CARDLYZE_MAX_CONCURRENT_SESSIONS`), returning HTTP 503 when full, plus semaphore limits (`1` parallel parse, `1` parallel export) for local 6 GB RAM safety.
-  - **Wipe & Sweeper**: Explicit `DELETE /api/session` and `DELETE /api/column-addition` drop DataFrame references; an async background sweeper purges expired sessions every 60 seconds.
+  - **Wipe & Sweeper**: Explicit `DELETE /api/session` drops DataFrame references; an async background sweeper purges expired sessions every 60 seconds.
 
 ### 3.4 Zero Data Leakage in Logs and URLs
 - Error messages and logs report metadata (card key, byte count, row count, duration, column names, or structural date shapes) and never echo raw cell values or account numbers.
@@ -95,14 +94,8 @@ Core schemas are defined in [`app/cards.py`](app/cards.py) (single source of tru
 - `POST /api/session`: Initializes an in-memory session (`201`, or `503` if capacity reached).
 - `DELETE /api/session`: Wipes session datasets and invalidates the session token.
 
-### Column Addition Endpoints (`app/routers/column_addition.py`)
-- `POST /api/column-addition/{card_key}/upload`: Streams raw `.xlsx` bytes, validates column count (`29` / `68` / `61`), detects if headers already exist, stores DataFrame in session, and returns first preview page.
-- `GET /api/column-addition/preview`: Server-side paginated preview (`page`, `page_size` in `{25, 50, 100}`).
-- `GET /api/column-addition/export`: Streams in-memory `.xlsx` with headers applied.
-- `DELETE /api/column-addition`: Wipes the column addition dataset for the session.
-
 ### Task 1: Interactive TMS-ATM Workbench (`app/routers/task1.py`)
-- `POST /api/task1/{card_key}/upload`: Streams raw `.xlsx` (headered or headerless—auto-applies schema headers if needed) into session and extracts distinct available monitoring dates.
+- `POST /api/task1/{card_key}/upload`: Streams raw headered `.xlsx` bytes into session, validates row-1 column headers, and extracts distinct available monitoring dates.
 - `POST /api/task1/{card_key}/load-sample`: Loads bundled local dataset (when present) for single-user verification.
 - `GET /api/task1/dates`: Lists distinct monitoring dates in the active session dataset.
 - `POST /api/task1/{card_key}/detect`: Executes `run_task1_tms_atm` for `target_date` (ATM MCCs `6011`, `6010`, `6050`, `6051`; `frequency > 3` and `total USD > $1,500`) and returns alert summaries + unmodified preview rows.
@@ -111,12 +104,16 @@ Core schemas are defined in [`app/cards.py`](app/cards.py) (single source of tru
 - `GET /api/task1/export-alerts-csv`: Streams the alert summary list as CSV.
 
 ### Task 1: Automated Reporting & Watchlist Hub (`app/routers/task1.py`)
-- `GET /api/task1/automated/overview`: Returns latest monitored day status, per-provider metrics, monthly summary, recent daily/cumulative report lists, and `AlertLedger` summary.
+- `GET /api/task1/automated/overview`: Returns active monitored day status (optional `?target_date=`, else `SIMULATE_DATE`, else yesterday with fallback to the latest active report date/month), per-provider metrics, monthly summary, all daily/cumulative report lists, and full `AlertLedger` summary.
+- `POST /api/task1/automated/{card_key}/upload-batch`: Streams a monthly/date-range `.xlsx` workbook (headered or exact-column headerless) with `X-Session-Id`, `X-Filename`, and optional `from_date` / `to_date` query params; splits rows by Transaction Date into `report_generation/input_files/{card}_{YYYY-MM-DD}.xlsx` and executes `report_engine.run_daily_batch()` chronologically across all dates found.
 - `GET /api/task1/automated/report-details/{filename}`: Returns structured alert rows and up to 50 sample flagged transactions for modal preview.
 - `POST /api/task1/automated/run-batch`: Executes `report_engine.run_daily_batch` on demand for a given `target_date` and optional `cards` list.
 - `GET /api/task1/automated/download/daily/{filename}`: Streams generated daily `.xlsx` workbook from `DAY_OUTPUT_DIR`.
 - `GET /api/task1/automated/download/cumulative/{filename}`: Streams generated cumulative investigation dossier `.xlsx` from `CUMULATIVE_OUTPUT_DIR`.
 - `GET /api/task1/automated/ledger`: Returns full `alert_ledger.json` state.
+- `GET /api/task1/automated/clock`: Returns effective system clock mode (`present` vs `simulated`), `effective_current_date`, and `target_yesterday_date`.
+- `POST /api/task1/automated/clock`: Sets `CARDLYZE_SIMULATE_CURRENT_DATE` (with optional `auto_advance` anchor) or resets to `present`, optionally running catch-up.
+- `GET /api/task1/automated/s3-status`: Checks AWS S3 / LocalStack / Mock S3 bucket connectivity and object count.
 
 ---
 

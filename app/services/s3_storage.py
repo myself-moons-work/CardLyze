@@ -10,7 +10,7 @@ Supports both AWS S3 (production) and LocalStack (local $0 simulation via endpoi
 
 import logging
 import os
-from typing import Optional
+from typing import Any, Dict, List, Optional
 
 from app.config import settings
 
@@ -53,9 +53,18 @@ class S3StorageManager:
                 import boto3
                 from botocore.client import Config
 
+                config_kwargs: Dict[str, Any] = {
+                    "connect_timeout": 3,
+                    "read_timeout": 5,
+                    "retries": {"max_attempts": 1},
+                }
+                # LocalStack and local Mock S3 require path-style addressing when endpoint_url is set
+                if self.endpoint_url:
+                    config_kwargs["s3"] = {"addressing_style": "path"}
+
                 kwargs = {
                     "region_name": self.region_name,
-                    "config": Config(connect_timeout=3, read_timeout=5, retries={"max_attempts": 1}),
+                    "config": Config(**config_kwargs),
                 }
                 # LocalStack endpoint override (e.g. http://localhost:4566)
                 if self.endpoint_url:
@@ -190,6 +199,54 @@ class S3StorageManager:
 
         s3_key = "metadata/alert_ledger.json"
         return self.download_file(s3_key, local_ledger_path)
+
+    def list_objects(self, prefix: str = "") -> List[Dict[str, Any]]:
+        """List objects stored in the target S3 / LocalStack bucket."""
+        if not self.is_enabled:
+            return []
+
+        client = self._get_client()
+        try:
+            kwargs: Dict[str, Any] = {"Bucket": self.bucket_name}
+            if prefix:
+                kwargs["Prefix"] = prefix
+            resp = client.list_objects_v2(**kwargs)
+            contents = resp.get("Contents", []) or []
+            return [
+                {
+                    "key": obj.get("Key", ""),
+                    "size_bytes": int(obj.get("Size", 0) or 0),
+                    "last_modified": str(obj.get("LastModified", "")),
+                }
+                for obj in contents
+            ]
+        except Exception as exc:
+            logger.warning("Failed to list S3 objects in %s: %s", self.bucket_name, exc)
+            return []
+
+    def check_connection(self) -> Dict[str, Any]:
+        """Verify S3 / LocalStack connectivity and return bucket summary."""
+        if not self.is_enabled:
+            return {
+                "enabled": False,
+                "storage_backend": self.storage_backend,
+                "reachable": False,
+                "bucket": self.bucket_name,
+                "endpoint_url": self.endpoint_url,
+                "object_count": 0,
+            }
+
+        reachable = self.ensure_bucket_exists()
+        objects = self.list_objects() if reachable else []
+        return {
+            "enabled": True,
+            "storage_backend": self.storage_backend,
+            "reachable": reachable,
+            "bucket": self.bucket_name,
+            "endpoint_url": self.endpoint_url or "AWS Default",
+            "object_count": len(objects),
+            "sample_keys": [o["key"] for o in objects[:20]],
+        }
 
 
 s3_storage = S3StorageManager()

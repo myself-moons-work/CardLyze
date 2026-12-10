@@ -12,6 +12,7 @@ import zoneinfo
 
 from app.config import settings
 from app.services.report_engine import report_engine
+from app.services.s3_storage import s3_storage
 
 logger = logging.getLogger(__name__)
 
@@ -61,7 +62,7 @@ class ReportScheduler:
 
                 logger.info("Scheduled execution trigger fired! Running daily TMS batch...")
                 # Run batch in thread pool to prevent blocking async event loop
-                await asyncio.to_thread(report_engine.run_daily_batch)
+                await asyncio.to_thread(report_engine.run_daily_batch, None, None, None, True)
 
             except asyncio.CancelledError:
                 logger.info("Scheduler task cancelled.")
@@ -72,22 +73,42 @@ class ReportScheduler:
 
     def check_and_run_startup_catchup(self):
         """Check if yesterday's report exists; if missing, run catch-up immediately."""
+        if s3_storage.is_enabled:
+            s3_storage.ensure_bucket_exists()
+            s3_storage.sync_ledger_from_s3(settings.ALERT_LEDGER_PATH)
+
         if not settings.STARTUP_CATCHUP_ENABLED:
             return
 
+        current_day = report_engine.get_current_date()
         yesterday = report_engine.get_yesterday_date()
-        logger.info("Checking startup catch-up status for target date: %s", yesterday)
+        logger.info(
+            "Checking startup catch-up status (System Current Day: %s -> Target Previous Day: %s)",
+            current_day,
+            yesterday,
+        )
 
         import os
-        # Check if at least one daily report for yesterday exists
+        # Check if daily reports for yesterday exist
         day_dir = settings.DAY_OUTPUT_DIR
         cards = ["visa", "pinelabs", "vegapay"]
         missing_cards = []
+        is_file_mode = settings.DATA_SOURCE_PROVIDER.lower().strip() == "file"
 
         for card in cards:
             fname = f"daily_report_{card}_{yesterday}.xlsx"
             fpath = os.path.join(day_dir, fname)
             if not os.path.exists(fpath):
+                if is_file_mode:
+                    input_fpath = os.path.join(settings.INPUT_FILES_DIR, f"{card}_{yesterday}.xlsx")
+                    if not os.path.exists(input_fpath):
+                        logger.info(
+                            "Startup catch-up: Skipping %s for %s in file mode (no input file at %s).",
+                            card,
+                            yesterday,
+                            input_fpath,
+                        )
+                        continue
                 missing_cards.append(card)
 
         if missing_cards:
@@ -96,9 +117,13 @@ class ReportScheduler:
                 missing_cards,
                 yesterday,
             )
-            report_engine.run_daily_batch(target_date=yesterday, cards=missing_cards)
+            report_engine.run_daily_batch(
+                target_date=yesterday,
+                cards=missing_cards,
+                skip_missing_inputs=is_file_mode,
+            )
         else:
-            logger.info("Startup catch-up: All daily reports for %s are up to date.", yesterday)
+            logger.info("Startup catch-up: Daily reports for %s are up to date.", yesterday)
 
     def start(self):
         """Start the background scheduler."""

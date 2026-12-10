@@ -1,5 +1,6 @@
 """Persistent Alert Ledger for tracking multi-day high-risk pattern accumulation."""
 
+from datetime import date
 import json
 import logging
 import os
@@ -8,6 +9,37 @@ from typing import Any, Dict, List, Optional, Tuple
 from app.config import settings
 
 logger = logging.getLogger(__name__)
+
+
+def compute_consecutive_streaks(flagged_dates: List[str]) -> Tuple[int, int]:
+    """Compute (consecutive_streak, max_consecutive_streak) from ISO YYYY-MM-DD date strings.
+
+    Uses datetime.date.fromisoformat so month/year boundaries (e.g. 2026-11-30 -> 2026-12-01)
+    are evaluated accurately as 1-day back-to-back differences.
+    """
+    parsed_dates: List[date] = []
+    for d_str in flagged_dates or []:
+        try:
+            parsed_dates.append(date.fromisoformat(str(d_str).strip()[:10]))
+        except ValueError:
+            continue
+
+    if not parsed_dates:
+        return 0, 0
+
+    unique_sorted = sorted(set(parsed_dates))
+    max_streak = 1
+    current_streak = 1
+
+    for idx in range(1, len(unique_sorted)):
+        if (unique_sorted[idx] - unique_sorted[idx - 1]).days == 1:
+            current_streak += 1
+            if current_streak > max_streak:
+                max_streak = current_streak
+        else:
+            current_streak = 1
+
+    return current_streak, max_streak
 
 
 class AlertLedger:
@@ -70,13 +102,17 @@ class AlertLedger:
             freq = alert.get("transaction_frequency", 0)
             usd = alert.get("total_usd_equivalent", 0.0)
 
+            is_new_date = False
             if ledger_key not in ledger:
+                is_new_date = True
                 ledger[ledger_key] = {
                     "card_key": card,
                     "account_number": acct,
                     "individual_name": name,
                     "flagged_dates": [target_date],
                     "cumulative_alerts": 1,
+                    "consecutive_streak": 1,
+                    "max_consecutive_streak": 1,
                     "last_flagged_date": target_date,
                     "daily_history": [
                         {
@@ -96,22 +132,28 @@ class AlertLedger:
 
                 # Idempotency check: only append if date not already recorded
                 if target_date not in entry["flagged_dates"]:
+                    is_new_date = True
                     entry["flagged_dates"].append(target_date)
                     entry["flagged_dates"].sort()
                     entry["cumulative_alerts"] = len(entry["flagged_dates"])
-                    entry["last_flagged_date"] = target_date
-                    entry.setdefault("daily_history", []).append({
+                    entry["last_flagged_date"] = entry["flagged_dates"][-1]
+                    history = entry.setdefault("daily_history", [])
+                    history.append({
                         "date": target_date,
                         "frequency": freq,
                         "total_usd_equivalent": usd,
                     })
+                    history.sort(key=lambda h: h.get("date", ""))
 
             entry = ledger[ledger_key]
-            # Check if threshold is met/exceeded
-            if entry["cumulative_alerts"] >= thresh:
-                # If no report generated yet, or if flagged again since last report
+            current_streak, max_streak = compute_consecutive_streaks(entry.get("flagged_dates", []))
+            entry["consecutive_streak"] = current_streak
+            entry["max_consecutive_streak"] = max_streak
+
+            # Trigger cumulative dossier only when consecutive back-to-back streak >= threshold
+            if max_streak >= thresh:
                 last_rep_date = entry.get("last_cumulative_report_date")
-                if not entry.get("cumulative_report_generated") or last_rep_date != target_date:
+                if not entry.get("cumulative_report_generated") or (is_new_date and last_rep_date != target_date):
                     breached_accounts.append(entry)
 
         self.save(ledger)
@@ -141,14 +183,27 @@ class AlertLedger:
         ledger = self.load()
         thresh = settings.CUMULATIVE_ALERT_THRESHOLD
         total_accounts = len(ledger)
+
+        enriched_accounts: List[Dict[str, Any]] = []
+        for entry in ledger.values():
+            acct_copy = dict(entry)
+            current_streak, max_streak = compute_consecutive_streaks(acct_copy.get("flagged_dates", []))
+            acct_copy["consecutive_streak"] = current_streak
+            acct_copy["max_consecutive_streak"] = max_streak
+            enriched_accounts.append(acct_copy)
+
         cumulative_breached = [
-            e for e in ledger.values() if e.get("cumulative_alerts", 0) >= thresh
+            e for e in enriched_accounts if e.get("max_consecutive_streak", 0) >= thresh
         ]
 
-        # Sort accounts by cumulative_alerts descending
+        # Sort accounts by max_consecutive_streak, cumulative_alerts, last_flagged_date descending
         sorted_accounts = sorted(
-            ledger.values(),
-            key=lambda x: (x.get("cumulative_alerts", 0), x.get("last_flagged_date", "")),
+            enriched_accounts,
+            key=lambda x: (
+                x.get("max_consecutive_streak", 0),
+                x.get("cumulative_alerts", 0),
+                x.get("last_flagged_date", ""),
+            ),
             reverse=True,
         )
 
@@ -156,7 +211,7 @@ class AlertLedger:
             "total_tracked_accounts": total_accounts,
             "threshold": thresh,
             "cumulative_breached_count": len(cumulative_breached),
-            "top_flagged_accounts": sorted_accounts[:20],
+            "top_flagged_accounts": sorted_accounts,
         }
 
 

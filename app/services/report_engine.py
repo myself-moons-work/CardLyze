@@ -7,10 +7,12 @@ Handles:
 4. Generating Cumulative Investigation Reports (Entire transaction history for individuals >= threshold).
 """
 
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
+import glob
 import json
 import logging
 import os
+import re
 import time
 from typing import Any, Dict, List, Optional, Tuple
 import zoneinfo
@@ -20,10 +22,80 @@ import pandas as pd
 from app.config import settings
 from app.services.alert_ledger import AlertLedger, alert_ledger
 from app.services.data_provider import TransactionDataProvider, get_data_provider
+from app.services.excel_io import to_xlsx_buffer
 from app.services.s3_storage import s3_storage
-from app.services.task1 import run_task1_tms_atm
+from app.services.task1 import normalize_date_series, run_task1_tms_atm
 
 logger = logging.getLogger(__name__)
+
+
+class _BatchCachedProvider(TransactionDataProvider):
+    """In-memory read-through cache over input_files during multi-day upload-batch execution."""
+
+    def __init__(self, base_provider: TransactionDataProvider, card_key: str, input_dir: str):
+        self.base_provider = base_provider
+        self.card = card_key.lower().strip()
+        self.input_dir = input_dir
+        self._daily_cache: Dict[str, pd.DataFrame] = {}
+        self._existing_loaded = False
+
+    def set_day_df(self, date_str: str, df_day: pd.DataFrame) -> None:
+        self._daily_cache[date_str] = df_day
+
+    def _ensure_existing_loaded(self) -> None:
+        if self._existing_loaded:
+            return
+        self._existing_loaded = True
+        pattern = os.path.join(self.input_dir, f"{self.card}_*.xlsx")
+        prefix = f"{self.card}_"
+        for fpath in sorted(glob.glob(pattern)):
+            basename = os.path.basename(fpath)
+            if basename.lower().startswith(prefix) and basename.lower().endswith(".xlsx"):
+                dt_part = basename[len(prefix):-5]
+                if dt_part in self._daily_cache:
+                    continue
+                try:
+                    df = pd.read_excel(fpath, dtype=str, engine="calamine")
+                    df.columns = [str(c).strip() for c in df.columns]
+                    self._daily_cache[dt_part] = df
+                except Exception as exc:
+                    logger.warning("Error preloading %s for batch cache: %s", fpath, exc)
+
+    def get_daily_transactions(self, card_key: str, target_date: str) -> pd.DataFrame:
+        if card_key.lower().strip() == self.card and target_date in self._daily_cache:
+            return self._daily_cache[target_date]
+        return self.base_provider.get_daily_transactions(card_key, target_date)
+
+    def get_individual_history(self, card_key: str, account_number: str) -> pd.DataFrame:
+        card = card_key.lower().strip()
+        if card != self.card:
+            return self.base_provider.get_individual_history(card_key, account_number)
+
+        self._ensure_existing_loaded()
+        acct_clean = str(account_number).strip()
+        if card == "visa":
+            acct_col = "spacct"
+        elif card == "pinelabs":
+            acct_col = "Wallet Number"
+        elif card == "vegapay":
+            acct_col = "Account Number"
+        else:
+            raise ValueError(f"Unknown card provider: {card_key}")
+
+        frames = []
+        for dt_key in sorted(self._daily_cache.keys()):
+            df = self._daily_cache[dt_key]
+            if acct_col in df.columns:
+                mask = df[acct_col].fillna("").astype(str).str.strip() == acct_clean
+                sub = df.loc[mask]
+                if len(sub) > 0:
+                    frames.append(sub)
+        if frames:
+            return pd.concat(frames, ignore_index=True)
+        return self.base_provider.get_individual_history(card_key, account_number)
+
+    def get_available_dates(self, card_key: str) -> List[str]:
+        return self.base_provider.get_available_dates(card_key)
 
 
 class TMSReportEngine:
@@ -144,19 +216,145 @@ class TMSReportEngine:
         self._save_metadata(meta)
         return info
 
+    _clock_override: Optional[Tuple[str, str]] = None
+
     @staticmethod
-    def get_yesterday_date(timezone_name: Optional[str] = None) -> str:
-        """Compute yesterday's calendar date string (YYYY-MM-DD) in configured timezone."""
-        if settings.SIMULATE_DATE:
-            return settings.SIMULATE_DATE
+    def _real_today(timezone_name: Optional[str] = None) -> date:
+        """Return actual calendar today in configured timezone."""
         tz_name = timezone_name or settings.REPORT_TIMEZONE
         try:
             tz = zoneinfo.ZoneInfo(tz_name)
-            now = datetime.now(tz)
+            return datetime.now(tz).date()
         except Exception:
-            now = datetime.now()
-        yesterday = now - timedelta(days=1)
-        return yesterday.strftime("%Y-%m-%d")
+            return datetime.now().date()
+
+    @classmethod
+    def get_current_date(cls, timezone_name: Optional[str] = None) -> str:
+        """Return effective system 'current day' (YYYY-MM-DD).
+
+        - Default: live present day in REPORT_TIMEZONE.
+        - If simulated current date is configured (runtime override or CARDLYZE_SIMULATE_CURRENT_DATE):
+          - With an anchor date (CARDLYZE_SIMULATE_ANCHOR_DATE), advances +1 day per real calendar day elapsed.
+          - Without an anchor date, remains pinned to the configured simulated current date.
+        """
+        real_today = cls._real_today(timezone_name)
+        if cls._clock_override is not None:
+            sim_curr, sim_anchor = cls._clock_override
+        else:
+            sim_curr = (settings.SIMULATE_CURRENT_DATE or "").strip()
+            sim_anchor = (settings.SIMULATE_ANCHOR_DATE or "").strip()
+
+        if not sim_curr or sim_curr.lower() == "present":
+            return real_today.strftime("%Y-%m-%d")
+
+        sim_date = date.fromisoformat(sim_curr[:10])
+        if sim_anchor:
+            anchor_date = date.fromisoformat(sim_anchor[:10])
+            elapsed_days = (real_today - anchor_date).days
+            return (sim_date + timedelta(days=elapsed_days)).strftime("%Y-%m-%d")
+        return sim_date.strftime("%Y-%m-%d")
+
+    @classmethod
+    def get_yesterday_date(cls, timezone_name: Optional[str] = None) -> str:
+        """Compute previous day's calendar date string (YYYY-MM-DD) relative to system current day."""
+        if (
+            cls._clock_override is None
+            and not (settings.SIMULATE_CURRENT_DATE or "").strip()
+            and (settings.SIMULATE_DATE or "").strip()
+        ):
+            return settings.SIMULATE_DATE.strip()
+
+        curr = date.fromisoformat(cls.get_current_date(timezone_name))
+        return (curr - timedelta(days=1)).strftime("%Y-%m-%d")
+
+    @classmethod
+    def get_clock_status(cls, timezone_name: Optional[str] = None) -> Dict[str, Any]:
+        """Return diagnostic status of the system clock (present vs simulated)."""
+        real_today = cls._real_today(timezone_name).strftime("%Y-%m-%d")
+        if cls._clock_override is not None:
+            sim_curr, sim_anchor = cls._clock_override
+        else:
+            sim_curr = (settings.SIMULATE_CURRENT_DATE or "").strip()
+            sim_anchor = (settings.SIMULATE_ANCHOR_DATE or "").strip()
+
+        is_simulated = bool(sim_curr and sim_curr.lower() != "present")
+        return {
+            "mode": "simulated" if is_simulated else "present",
+            "effective_current_date": cls.get_current_date(timezone_name),
+            "target_yesterday_date": cls.get_yesterday_date(timezone_name),
+            "real_today": real_today,
+            "simulate_current_date": sim_curr if is_simulated else None,
+            "simulate_anchor_date": sim_anchor if (is_simulated and sim_anchor) else None,
+            "auto_advance": bool(is_simulated and sim_anchor),
+        }
+
+    @staticmethod
+    def _persist_clock_to_env(sim_curr: str, sim_anchor: str) -> None:
+        """Update CARDLYZE_SIMULATE_CURRENT_DATE and CARDLYZE_SIMULATE_ANCHOR_DATE in .env if present."""
+        repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        env_path = os.path.join(repo_root, ".env")
+        if not os.path.exists(env_path):
+            return
+
+        try:
+            with open(env_path, "r", encoding="utf-8") as f:
+                lines = f.readlines()
+
+            updates = {
+                "CARDLYZE_SIMULATE_CURRENT_DATE": sim_curr,
+                "CARDLYZE_SIMULATE_ANCHOR_DATE": sim_anchor,
+            }
+            seen = set()
+            new_lines = []
+            for line in lines:
+                stripped = line.strip()
+                matched_key = None
+                for key in updates:
+                    if stripped.startswith(f"{key}=") or stripped.startswith(f"# {key}="):
+                        matched_key = key
+                        break
+                if matched_key:
+                    new_lines.append(f"{matched_key}={updates[matched_key]}\n")
+                    seen.add(matched_key)
+                else:
+                    new_lines.append(line)
+
+            for key, val in updates.items():
+                if key not in seen:
+                    new_lines.append(f"{key}={val}\n")
+
+            with open(env_path, "w", encoding="utf-8") as f:
+                f.writelines(new_lines)
+        except Exception as exc:
+            logger.warning("Could not persist clock settings to .env: %s", exc)
+
+    @classmethod
+    def set_clock_mode(
+        cls,
+        current_date: Optional[str] = None,
+        auto_advance: bool = True,
+        persist_env: bool = True,
+        timezone_name: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Set virtual system current day (YYYY-MM-DD) or reset to live 'present' day."""
+        clean = (current_date or "").strip()
+        if not clean or clean.lower() == "present":
+            cls._clock_override = ("", "")
+            os.environ["CARDLYZE_SIMULATE_CURRENT_DATE"] = ""
+            os.environ["CARDLYZE_SIMULATE_ANCHOR_DATE"] = ""
+            if persist_env:
+                cls._persist_clock_to_env("", "")
+        else:
+            parsed = date.fromisoformat(clean)
+            sim_str = parsed.strftime("%Y-%m-%d")
+            anchor_str = cls._real_today(timezone_name).strftime("%Y-%m-%d") if auto_advance else ""
+            cls._clock_override = (sim_str, anchor_str)
+            os.environ["CARDLYZE_SIMULATE_CURRENT_DATE"] = sim_str
+            os.environ["CARDLYZE_SIMULATE_ANCHOR_DATE"] = anchor_str
+            if persist_env:
+                cls._persist_clock_to_env(sim_str, anchor_str)
+
+        return cls.get_clock_status(timezone_name)
 
     def generate_daily_report(
         self,
@@ -165,8 +363,10 @@ class TMSReportEngine:
         frequency_threshold: Optional[int] = None,
         usd_threshold: Optional[float] = None,
         cumulative_threshold: Optional[int] = None,
+        data_provider: Optional[TransactionDataProvider] = None,
     ) -> Dict[str, Any]:
         """Execute daily detection rule for a card provider and generate output reports."""
+        active_provider = data_provider or self.data_provider
         card = card_key.lower().strip()
         freq_thresh = (
             frequency_threshold
@@ -183,7 +383,7 @@ class TMSReportEngine:
         )
 
         logger.info("Executing daily report for %s on %s...", card, target_date)
-        df_daily = self.data_provider.get_daily_transactions(card, target_date)
+        df_daily = active_provider.get_daily_transactions(card, target_date)
 
         result = run_task1_tms_atm(
             df=df_daily,
@@ -201,7 +401,14 @@ class TMSReportEngine:
         daily_filename = f"daily_report_{card}_{target_date}.xlsx"
         daily_filepath = os.path.join(self.day_output_dir, daily_filename)
 
-        with pd.ExcelWriter(daily_filepath, engine="openpyxl") as writer:
+        xlsx_kwargs = {
+            "options": {
+                "strings_to_formulas": False,
+                "strings_to_urls": False,
+                "strings_to_numbers": False,
+            }
+        }
+        with pd.ExcelWriter(daily_filepath, engine="xlsxwriter", engine_kwargs=xlsx_kwargs) as writer:
             # Sheet 1: Alert Summary
             if alerts:
                 summary_df = pd.DataFrame(alerts)
@@ -252,11 +459,14 @@ class TMSReportEngine:
                 account_number=acct,
                 target_date=target_date,
                 account_info=account_info,
+                data_provider=active_provider,
             )
             cumulative_reports_created.append({
                 "account_number": acct,
                 "individual_name": account_info.get("individual_name", ""),
                 "cumulative_alerts": account_info.get("cumulative_alerts", 0),
+                "consecutive_streak": account_info.get("consecutive_streak", 0),
+                "max_consecutive_streak": account_info.get("max_consecutive_streak", 0),
                 "report_filename": cum_file,
                 "report_filepath": cum_path,
             })
@@ -288,7 +498,7 @@ class TMSReportEngine:
                 date_str=target_date,
                 is_clean=(flagged_count == 0),
             )
-            s3_storage.sync_ledger_to_s3(settings.ALERT_LEDGER_PATH)
+            s3_storage.sync_ledger_to_s3(self.ledger.ledger_path)
 
         return {
             "card_key": card,
@@ -313,18 +523,27 @@ class TMSReportEngine:
         account_number: str,
         target_date: str,
         account_info: Optional[Dict[str, Any]] = None,
+        data_provider: Optional[TransactionDataProvider] = None,
     ) -> (str, str):
         """Fetch entire transaction history and generate Cumulative Investigation Report."""
+        active_provider = data_provider or self.data_provider
         card = card_key.lower().strip()
         acct = str(account_number).strip()
 
         logger.info("Generating cumulative report for %s account %s...", card, acct)
-        df_history = self.data_provider.get_individual_history(card, acct)
+        df_history = active_provider.get_individual_history(card, acct)
 
         cum_filename = f"cumulative_{card}_{acct}_{target_date}.xlsx"
         cum_filepath = os.path.join(self.cumulative_output_dir, cum_filename)
 
-        with pd.ExcelWriter(cum_filepath, engine="openpyxl") as writer:
+        xlsx_kwargs = {
+            "options": {
+                "strings_to_formulas": False,
+                "strings_to_urls": False,
+                "strings_to_numbers": False,
+            }
+        }
+        with pd.ExcelWriter(cum_filepath, engine="xlsxwriter", engine_kwargs=xlsx_kwargs) as writer:
             # Sheet 1: Dossier Summary
             info = account_info or {}
             flagged_dates_str = ", ".join(info.get("flagged_dates", [target_date]))
@@ -333,7 +552,9 @@ class TMSReportEngine:
                 {"Field": "Account Number", "Value": acct},
                 {"Field": "Individual Name", "Value": info.get("individual_name", "")},
                 {"Field": "Cumulative Alert Count", "Value": info.get("cumulative_alerts", 0)},
-                {"Field": "Cumulative Threshold", "Value": settings.CUMULATIVE_ALERT_THRESHOLD},
+                {"Field": "Max Consecutive Alert Days", "Value": info.get("max_consecutive_streak", 0)},
+                {"Field": "Current Consecutive Streak", "Value": info.get("consecutive_streak", 0)},
+                {"Field": "Cumulative Threshold (Consecutive Days)", "Value": settings.CUMULATIVE_ALERT_THRESHOLD},
                 {"Field": "All Flagged Dates", "Value": flagged_dates_str},
                 {"Field": "Trigger Date", "Value": target_date},
                 {"Field": "Total Historical Transactions on File", "Value": len(df_history)},
@@ -409,20 +630,45 @@ class TMSReportEngine:
         self,
         target_date: Optional[str] = None,
         cards: Optional[List[str]] = None,
+        data_provider: Optional[TransactionDataProvider] = None,
+        skip_missing_inputs: bool = False,
     ) -> Dict[str, Any]:
         """Execute automated batch for yesterday or specified target date across all cards."""
         date_str = target_date or self.get_yesterday_date()
         target_cards = cards or ["visa", "pinelabs", "vegapay"]
+        is_file_mode = settings.DATA_SOURCE_PROVIDER.lower().strip() == "file"
+        input_dir = getattr(self.data_provider, "input_files_dir", None) or settings.INPUT_FILES_DIR
 
-        logger.info("=== Starting TMS-ATM Batch Run for Target Date: %s ===", date_str)
+        logger.info(
+            "=== Starting TMS-ATM Batch Run (Current Day: %s -> Target Date: %s) ===",
+            self.get_current_date(),
+            date_str,
+        )
         t0 = datetime.now()
 
         card_results = {}
+        skipped_cards: List[str] = []
         total_flagged = 0
         total_cumulative = 0
 
         for card in target_cards:
-            res = self.generate_daily_report(card_key=card, target_date=date_str)
+            if skip_missing_inputs and is_file_mode and data_provider is None:
+                input_fpath = os.path.join(input_dir, f"{card}_{date_str}.xlsx")
+                if not os.path.exists(input_fpath):
+                    logger.info(
+                        "Batch skip: No input file found for %s on %s (%s).",
+                        card,
+                        date_str,
+                        input_fpath,
+                    )
+                    skipped_cards.append(card)
+                    continue
+
+            res = self.generate_daily_report(
+                card_key=card,
+                target_date=date_str,
+                data_provider=data_provider,
+            )
             card_results[card] = res
             total_flagged += res.get("flagged_individuals_count", 0)
             total_cumulative += res.get("cumulative_breached_count", 0)
@@ -431,20 +677,172 @@ class TMSReportEngine:
         duration_sec = (t1 - t0).total_seconds()
 
         logger.info(
-            "=== Batch Run Completed in %.2fs: %d flagged individuals, %d cumulative dossiers ===",
+            "=== Batch Run Completed in %.2fs: %d flagged individuals, %d cumulative dossiers (skipped: %s) ===",
             duration_sec,
             total_flagged,
             total_cumulative,
+            skipped_cards or "none",
         )
 
         return {
             "status": "success",
+            "effective_current_date": self.get_current_date(),
             "target_date": date_str,
             "execution_timestamp": t1.isoformat(),
             "duration_seconds": round(duration_sec, 2),
             "total_flagged_individuals": total_flagged,
             "total_cumulative_reports": total_cumulative,
+            "skipped_cards": skipped_cards,
             "cards": card_results,
+        }
+
+    def run_upload_batch(
+        self,
+        card_key: str,
+        df: pd.DataFrame,
+        from_date: Optional[str] = None,
+        to_date: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        """Split an uploaded monthly/date-range DataFrame by Transaction Date, persist daily inputs,
+        and execute daily batch monitoring in chronological order.
+        """
+        card = card_key.lower().strip()
+        if card == "visa":
+            date_col = "spdate"
+        elif card in ("pinelabs", "vegapay"):
+            date_col = "Transaction Date"
+        else:
+            raise ValueError(f"Unknown card key: {card_key}")
+
+        if date_col not in df.columns:
+            raise ValueError(
+                f"Missing required Transaction Date column '{date_col}' for card '{card}'."
+            )
+
+        t0 = datetime.now()
+        input_dir = getattr(self.data_provider, "input_files_dir", None) or settings.INPUT_FILES_DIR
+        os.makedirs(input_dir, exist_ok=True)
+
+        norm_dates = normalize_date_series(df[date_col], card)
+        valid_mask = norm_dates != ""
+        skipped_invalid = int((~valid_mask).sum())
+
+        if from_date:
+            valid_mask = valid_mask & (norm_dates >= from_date)
+        if to_date:
+            valid_mask = valid_mask & (norm_dates <= to_date)
+
+        df_valid = df.loc[valid_mask]
+        dates_valid = norm_dates.loc[valid_mask]
+
+        unique_dates = sorted(d for d in dates_valid.unique() if d)
+        if not unique_dates:
+            duration_sec = (datetime.now() - t0).total_seconds()
+            return {
+                "status": "success",
+                "card_key": card,
+                "dates_processed": [],
+                "total_dates_processed": 0,
+                "total_rows_ingested": 0,
+                "skipped_invalid_date_rows": skipped_invalid,
+                "total_flagged_individuals": 0,
+                "unique_flagged_accounts": 0,
+                "total_flagged_transactions": 0,
+                "total_usd_volume": 0.0,
+                "total_cumulative_reports": 0,
+                "cumulative_reports": [],
+                "daily_results": [],
+                "duration_seconds": round(duration_sec, 2),
+            }
+
+        # Group indices by normalized date without altering original DataFrame columns
+        grouped_indices = df_valid.groupby(dates_valid, sort=True).groups
+        batch_provider = _BatchCachedProvider(self.data_provider, card, input_dir)
+
+        processed_dates: List[str] = []
+        daily_results: List[Dict[str, Any]] = []
+        all_cumulative_reports: List[Dict[str, Any]] = []
+        unique_flagged_set = set()
+        total_rows_ingested = 0
+        total_flagged_indiv = 0
+        total_flagged_tx = 0
+        total_usd_volume = 0.0
+
+        for date_str in unique_dates:
+            idx_list = grouped_indices[date_str]
+            df_day = df_valid.loc[idx_list]
+            total_rows_ingested += len(df_day)
+            batch_provider.set_day_df(date_str, df_day)
+
+            # Atomically replace {card}_{YYYY-MM-DD}.xlsx for this date while preserving other dates/months
+            target_path = os.path.join(input_dir, f"{card}_{date_str}.xlsx")
+            tmp_path = f"{target_path}.tmp"
+            xlsx_buf = to_xlsx_buffer(df_day)
+            try:
+                with open(tmp_path, "wb") as f:
+                    f.write(xlsx_buf.getvalue())
+                os.replace(tmp_path, target_path)
+            except Exception:
+                if os.path.exists(tmp_path):
+                    try:
+                        os.remove(tmp_path)
+                    except OSError:
+                        pass
+                raise
+
+            batch_res = self.run_daily_batch(
+                target_date=date_str,
+                cards=[card],
+                data_provider=batch_provider,
+            )
+            card_res = batch_res.get("cards", {}).get(card, {})
+
+            processed_dates.append(date_str)
+            flagged_indiv = int(card_res.get("flagged_individuals_count", 0) or 0)
+            flagged_tx = int(card_res.get("flagged_transactions_count", 0) or 0)
+            usd_vol = float(card_res.get("total_usd_volume", 0.0) or 0.0)
+            cum_reports = card_res.get("cumulative_reports", []) or []
+
+            total_flagged_indiv += flagged_indiv
+            total_flagged_tx += flagged_tx
+            total_usd_volume += usd_vol
+            all_cumulative_reports.extend(cum_reports)
+
+            for alert in card_res.get("alerts", []) or []:
+                acct = str(alert.get("account_number", "")).strip()
+                if acct:
+                    unique_flagged_set.add(acct)
+
+            daily_results.append({
+                "date": date_str,
+                "rows_ingested": len(df_day),
+                "total_atm_transactions": card_res.get("total_atm_transactions", 0),
+                "flagged_individuals_count": flagged_indiv,
+                "flagged_transactions_count": flagged_tx,
+                "total_usd_volume": round(usd_vol, 2),
+                "is_clean": card_res.get("is_clean", True),
+                "daily_report_filename": card_res.get("daily_report_filename", ""),
+                "cumulative_breached_count": len(cum_reports),
+            })
+
+        t1 = datetime.now()
+        duration_sec = (t1 - t0).total_seconds()
+
+        return {
+            "status": "success",
+            "card_key": card,
+            "dates_processed": processed_dates,
+            "total_dates_processed": len(processed_dates),
+            "total_rows_ingested": total_rows_ingested,
+            "skipped_invalid_date_rows": skipped_invalid,
+            "total_flagged_individuals": total_flagged_indiv,
+            "unique_flagged_accounts": len(unique_flagged_set),
+            "total_flagged_transactions": total_flagged_tx,
+            "total_usd_volume": round(total_usd_volume, 2),
+            "total_cumulative_reports": len(all_cumulative_reports),
+            "cumulative_reports": all_cumulative_reports,
+            "daily_results": daily_results,
+            "duration_seconds": round(duration_sec, 2),
         }
 
 

@@ -1,4 +1,4 @@
-"""Tests for Phase 2: Card schemas, column addition, ISO country derivation, typing, padding, and engine parity."""
+"""Tests for Phase 2: Card schemas, ISO country derivation, typing, padding, and Excel I/O parity."""
 
 import datetime
 import io
@@ -20,7 +20,7 @@ from app.cards import (
     pad_column,
     validate_iso_country,
 )
-from app.services.headers import add_headers, read_excel_bytes, to_xlsx_bytes
+from app.services.excel_io import read_excel_bytes, to_xlsx_bytes
 from app.services.typing import apply_card_typing
 
 
@@ -79,113 +79,11 @@ def test_cards_config_sanity_and_literal_counts():
     assert CARDS["pinelabs"].pad_mcc_to_4 is True
     assert CARDS["visa"].pad_mcc_to_4 is False
     assert CARDS["vegapay"].pad_mcc_to_4 is False
-@pytest.mark.parametrize("card_key", ["visa", "pinelabs", "vegapay"])
-def test_add_headers_correct_column_count_succeeds_per_card(card_key):
-    """Verify that headerless synthetic files with exact expected column count succeed and map headers properly."""
-    card_cfg = get_card_config(card_key)
-    col_count = len(card_cfg.expected_columns)
-    rows = [[f"r{r}_c{c}" for c in range(col_count)] for r in range(3)]
-    excel_bytes = create_in_memory_xlsx(rows)
-
-    result = add_headers(excel_bytes, card_key)
-    assert result["ok"] is True
-    assert result["rows"] == 3
-    assert result["found_columns"] == col_count
-    assert result["expected_columns"] == col_count
-    assert result["df"].columns.tolist() == card_cfg.expected_columns
-
-
-# 2. Extra column fails
-def test_add_headers_extra_column_fails():
-    """Verify that uploading a file with more columns than expected fails with clear count mismatch message."""
-    # VISA expects 29 columns; provide 30
-    too_many_rows = [["val"] * 30]
-    excel_bytes = create_in_memory_xlsx(too_many_rows)
-    result = add_headers(excel_bytes, "visa")
-    assert result["ok"] is False
-    assert result["df"] is None
-    assert "found 30 columns, expected 29 for VISA" in result["message"]
-
-
-# 3. Missing column fails
-def test_add_headers_missing_column_fails():
-    """Verify that uploading a file with fewer columns than expected fails with clear count mismatch message."""
-    # VISA expects 29 columns; provide 28
-    too_few_rows = [["val"] * 28]
-    excel_bytes = create_in_memory_xlsx(too_few_rows)
-    result = add_headers(excel_bytes, "visa")
-    assert result["ok"] is False
-    assert result["df"] is None
-    assert "found 28 columns, expected 29 for VISA" in result["message"]
-
-
-# 4. All-empty rows dropped
-def test_add_headers_drops_all_empty_rows():
-    """Verify that completely empty or whitespace-only rows are dropped and index is normalized."""
-    col_count = len(VISA_EXPECTED_COLUMNS)
-    rows = [
-        ["val"] * col_count,               # Row 0: valid
-        [None] * col_count,                # Row 1: all None
-        ["val2"] * col_count,              # Row 2: valid
-        ["   "] * col_count,              # Row 3: all whitespace
-        ["val3"] * col_count,              # Row 4: valid
-    ]
-    excel_bytes = create_in_memory_xlsx(rows)
-
-    result = add_headers(excel_bytes, "visa")
-    assert result["ok"] is True
-    assert result["rows"] == 3
-    assert result["df"].shape[0] == 3
-    assert result["df"].index.tolist() == [0, 1, 2]
-
-
-# 5. Leading zeros preserved & Column Addition export equals input
-def test_add_headers_preserves_leading_zeros():
-    """Verify leading zeros remain untouched as text and Column Addition export equals input without padding."""
-    col_count = len(VISA_EXPECTED_COLUMNS)
-    row = ["val"] * col_count
-    row[0] = "00000003"
-    row[1] = "012345"
-    # Column spcati is a padded column in Analysis; in Column Addition it MUST NOT be padded
-    spcati_idx = VISA_EXPECTED_COLUMNS.index("spcati")
-    row[spcati_idx] = "3"
-
-    excel_bytes = create_in_memory_xlsx([row])
-    result = add_headers(excel_bytes, "visa")
-    assert result["ok"] is True
-    df = result["df"]
-    assert df.iloc[0, 0] == "00000003"
-    assert df.iloc[0, 1] == "012345"
-    # PADDING MUST NOT ALTER COLUMN ADDITION EXPORT: '3' remains '3'
-    assert df["spcati"].iloc[0] == "3"
-
-    # Export round-trip check
-    out_xlsx = to_xlsx_bytes(df)
-    df_exported = read_excel_bytes(out_xlsx, header=0)
-    assert df_exported["spcati"].iloc[0] == "3"
-    assert df_exported.iloc[0, 0] == "00000003"
-
-
-# 6. Already-has-headers detected
-def test_add_headers_detects_already_has_headers():
-    """Verify that uploading a file that already has headers is detected and rejected with a helpful message."""
-    rows = [
-        VISA_EXPECTED_COLUMNS,
-        ["val"] * len(VISA_EXPECTED_COLUMNS),
-    ]
-    excel_bytes = create_in_memory_xlsx(rows)
-
-    result = add_headers(excel_bytes, "visa")
-    assert result["ok"] is False
-    assert result["df"] is None
-    assert "File already contains VISA column headers" in result["message"]
-
-
-# 7. Exact headers applied in order
-def test_add_headers_exact_headers_applied_in_order():
-    """Verify headers are applied in exact schema order and round-trip export preserves ordering and values."""
+# Excel I/O round-trip preserving exact headers and leading zeros
+def test_excel_io_preserves_headers_and_leading_zeros():
+    """Verify to_xlsx_bytes and read_excel_bytes preserve ordering, headers, and leading zeros."""
     df_orig = pd.DataFrame({
-        "col_a": ["001", "002"],
+        "col_a": ["00000003", "012345"],
         "col_b": ["alpha", "beta"],
         "col_c": ["100.50", "200.75"],
     })
@@ -195,7 +93,7 @@ def test_add_headers_exact_headers_applied_in_order():
 
     df_read = read_excel_bytes(xlsx_bytes, header=0)
     assert df_read.columns.tolist() == ["col_a", "col_b", "col_c"]
-    assert df_read["col_a"].tolist() == ["001", "002"]
+    assert df_read["col_a"].tolist() == ["00000003", "012345"]
     assert df_read["col_b"].tolist() == ["alpha", "beta"]
 
 

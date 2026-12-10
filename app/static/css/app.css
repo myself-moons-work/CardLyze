@@ -460,7 +460,7 @@ body {
 
 
 /* ==========================================================================
-   Phase 3: Column Addition & Reusable DataTable Component Styles
+   Reusable Layout, Step Sections & DataTable Component Styles
    Strict CSP: 100% External CSS, No Inline Styles
    ========================================================================== */
 
@@ -2119,6 +2119,7 @@ body {
         opacity: 0;
         transform: scale(0.96);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
@@ -2387,3 +2388,34 @@ body {
     border: 1px solid var(--border-subtle);
 }
 
+/* Monthly / Date-Range Batch Upload Card */
+.batch-upload-dropzone {
+    margin-top: 1rem;
+    padding: 1.75rem 1.25rem;
+}
+
+.batch-upload-actions {
+    margin-top: 1rem;
+}
+
+.batch-upload-progress {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.batch-upload-summary {
+    margin-top: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(34, 197, 94, 0.08);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.batch-upload-summary-title {
+    margin: 0 0 0.75rem 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #22c55e;
+}

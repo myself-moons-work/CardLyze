@@ -99,21 +99,7 @@ class FileSimulationProvider(TransactionDataProvider):
         else:
             raise ValueError(f"Unknown card provider: {card_key}")
 
-        # Try fast lookup from monthly file if present
-        monthly_path = self._get_monthly_file_path(card)
-        if monthly_path and os.path.exists(monthly_path):
-            try:
-                df = pd.read_excel(monthly_path, dtype=str, engine="calamine")
-                df.columns = [str(c).strip() for c in df.columns]
-                if acct_col in df.columns:
-                    mask = df[acct_col].fillna("").astype(str).str.strip() == acct_clean
-                    sub = df[mask].copy()
-                    if len(sub) > 0:
-                        return sub
-            except Exception as e:
-                logger.warning("Could not read monthly file %s for history: %s", monthly_path, e)
-
-        # Fallback: Scan through all daily files for this card
+        # Primary source: Aggregate across all uploaded/daily files in input_files_dir
         pattern = os.path.join(self.input_files_dir, f"{card}_*.xlsx")
         daily_files = sorted(glob.glob(pattern))
         history_frames = []
@@ -131,6 +117,20 @@ class FileSimulationProvider(TransactionDataProvider):
 
         if history_frames:
             return pd.concat(history_frames, ignore_index=True)
+
+        # Fallback: Lookup from legacy monthly file if no input_files matched
+        monthly_path = self._get_monthly_file_path(card)
+        if monthly_path and os.path.exists(monthly_path):
+            try:
+                df = pd.read_excel(monthly_path, dtype=str, engine="calamine")
+                df.columns = [str(c).strip() for c in df.columns]
+                if acct_col in df.columns:
+                    mask = df[acct_col].fillna("").astype(str).str.strip() == acct_clean
+                    sub = df[mask].copy()
+                    if len(sub) > 0:
+                        return sub
+            except Exception as e:
+                logger.warning("Could not read monthly file %s for history: %s", monthly_path, e)
 
         expected = CARDS.get(card)
         cols = expected.expected_columns if expected else []
@@ -191,53 +191,66 @@ class SQLDatabaseProvider(TransactionDataProvider):
                 )
         return self._engine
 
+    @staticmethod
+    def _pine_date_expr(col_ref: str = "[Transaction Date]") -> str:
+        return (
+            "COALESCE("
+            f"TRY_CONVERT(DATE, {col_ref}, 103), "
+            f"TRY_CONVERT(DATE, TRY_CONVERT(DATETIME, {col_ref}, 103)), "
+            f"TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(CAST({col_ref} AS VARCHAR(30)))), 10), 103), "
+            f"TRY_CONVERT(DATE, {col_ref}, 120), "
+            f"TRY_CONVERT(DATE, {col_ref})"
+            ")"
+        )
+
+    @staticmethod
+    def _vega_date_expr(col_ref: str = "[Transaction Date]") -> str:
+        return (
+            "COALESCE("
+            f"TRY_CONVERT(DATE, {col_ref}, 105), "
+            f"TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(CAST({col_ref} AS VARCHAR(30)))), 10), 105), "
+            f"TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(CAST({col_ref} AS VARCHAR(30)))), 10), 103), "
+            f"TRY_CONVERT(DATE, {col_ref}, 120), "
+            f"TRY_CONVERT(DATE, {col_ref})"
+            ")"
+        )
+
+    @staticmethod
+    def _visa_date_expr(col_ref: str = "spdate") -> str:
+        padded = f"RIGHT('00000000' + LTRIM(RTRIM(CAST({col_ref} AS VARCHAR(8)))), 8)"
+        return (
+            "COALESCE("
+            f"TRY_CONVERT(DATE, LEFT({padded}, 2) + '/' + SUBSTRING({padded}, 3, 2) + '/' + RIGHT({padded}, 4), 103), "
+            f"TRY_CONVERT(DATE, {col_ref}, 120), "
+            f"TRY_CONVERT(DATE, {col_ref})"
+            ")"
+        )
+
     def get_daily_transactions(self, card_key: str, target_date: str) -> pd.DataFrame:
+        from sqlalchemy import text
+
         card = card_key.lower().strip()
         engine = self._get_engine()
 
         # Table names & column mapping aligned with task_1/tms_atm_task1_queries.sql
         if card == "visa":
             table = "[dbo].[visa_spend]"
-            date_col = "spdate"
-            query = f"""
-            SELECT * FROM {table}
-            WHERE COALESCE(
-                TRY_CONVERT(DATE, 
-                    LEFT(RIGHT('00000000' + LTRIM(RTRIM(CAST({date_col} AS VARCHAR(8)))), 8), 2) + '/' +
-                    SUBSTRING(RIGHT('00000000' + LTRIM(RTRIM(CAST({date_col} AS VARCHAR(8)))), 8), 3, 2) + '/' +
-                    RIGHT(RIGHT('00000000' + LTRIM(RTRIM(CAST({date_col} AS VARCHAR(8)))), 8), 4), 103),
-                TRY_CONVERT(DATE, {date_col}, 120),
-                TRY_CONVERT(DATE, {date_col})
-            ) = :target_date
-            """
+            expr = self._visa_date_expr("spdate")
         elif card == "pinelabs":
             table = "[dbo].[pinelabs_spend]"
-            date_col = "[Transaction Date]"
-            query = f"""
-            SELECT * FROM {table}
-            WHERE COALESCE(
-                TRY_CONVERT(DATE, {date_col}, 103),
-                TRY_CONVERT(DATE, {date_col}, 120),
-                TRY_CONVERT(DATE, {date_col})
-            ) = :target_date
-            """
+            expr = self._pine_date_expr("[Transaction Date]")
         elif card == "vegapay":
             table = "[dbo].[vegapay_spend]"
-            date_col = "[Transaction Date]"
-            query = f"""
-            SELECT * FROM {table}
-            WHERE COALESCE(
-                TRY_CONVERT(DATE, {date_col}, 105),
-                TRY_CONVERT(DATE, {date_col}, 120),
-                TRY_CONVERT(DATE, {date_col})
-            ) = :target_date
-            """
+            expr = self._vega_date_expr("[Transaction Date]")
         else:
             raise ValueError(f"Unknown card key: {card_key}")
 
-        return pd.read_sql(query, engine, params={"target_date": target_date})
+        query = f"SELECT * FROM {table} WHERE {expr} = :target_date"
+        return pd.read_sql(text(query), engine, params={"target_date": target_date})
 
     def get_individual_history(self, card_key: str, account_number: str) -> pd.DataFrame:
+        from sqlalchemy import text
+
         card = card_key.lower().strip()
         engine = self._get_engine()
 
@@ -253,33 +266,28 @@ class SQLDatabaseProvider(TransactionDataProvider):
         else:
             raise ValueError(f"Unknown card key: {card_key}")
 
-        query = f"SELECT * FROM {table} WHERE {acct_col} = :account_number"
-        return pd.read_sql(query, engine, params={"account_number": str(account_number).strip()})
+        query = f"SELECT * FROM {table} WHERE LTRIM(RTRIM(CAST({acct_col} AS VARCHAR(100)))) = :account_number"
+        return pd.read_sql(text(query), engine, params={"account_number": str(account_number).strip()})
 
     def get_available_dates(self, card_key: str) -> List[str]:
+        from sqlalchemy import text
+
         card = card_key.lower().strip()
         engine = self._get_engine()
         if card == "visa":
             table = "[dbo].[visa_spend]"
-            expr = """COALESCE(
-                TRY_CONVERT(DATE, 
-                    LEFT(RIGHT('00000000' + LTRIM(RTRIM(CAST(spdate AS VARCHAR(8)))), 8), 2) + '/' +
-                    SUBSTRING(RIGHT('00000000' + LTRIM(RTRIM(CAST(spdate AS VARCHAR(8)))), 8), 3, 2) + '/' +
-                    RIGHT(RIGHT('00000000' + LTRIM(RTRIM(CAST(spdate AS VARCHAR(8)))), 8), 4), 103),
-                TRY_CONVERT(DATE, spdate, 120),
-                TRY_CONVERT(DATE, spdate)
-            )"""
+            expr = self._visa_date_expr("spdate")
         elif card == "pinelabs":
             table = "[dbo].[pinelabs_spend]"
-            expr = "COALESCE(TRY_CONVERT(DATE, [Transaction Date], 103), TRY_CONVERT(DATE, [Transaction Date]))"
+            expr = self._pine_date_expr("[Transaction Date]")
         elif card == "vegapay":
             table = "[dbo].[vegapay_spend]"
-            expr = "COALESCE(TRY_CONVERT(DATE, [Transaction Date], 105), TRY_CONVERT(DATE, [Transaction Date]))"
+            expr = self._vega_date_expr("[Transaction Date]")
         else:
             raise ValueError(f"Unknown card key: {card_key}")
 
         query = f"SELECT DISTINCT CONVERT(VARCHAR(10), {expr}, 23) AS tx_date FROM {table} WHERE {expr} IS NOT NULL ORDER BY tx_date DESC"
-        df = pd.read_sql(query, engine)
+        df = pd.read_sql(text(query), engine)
         return [str(d).strip() for d in df["tx_date"].tolist() if d]
 
 

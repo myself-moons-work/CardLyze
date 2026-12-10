@@ -1,11 +1,21 @@
 """Comprehensive Pytest Suite for Task 1: TMS-ATM High-Risk Transaction Monitoring."""
 
+from dataclasses import replace
 import io
+import os
+import shutil
+import tempfile
 import pytest
 import pandas as pd
 from fastapi.testclient import TestClient
 
+from app.cards import VISA_EXPECTED_COLUMNS
+from app.config import settings
 from app.main import app
+import app.routers.task1 as task1_router
+from app.services.alert_ledger import AlertLedger
+from app.services.data_provider import FileSimulationProvider
+from app.services.report_engine import TMSReportEngine
 from app.services.task1 import (
     ATM_HIGH_RISK_MCCS,
     get_available_dates,
@@ -292,3 +302,132 @@ def test_task1_dates_and_sample_loading(client):
     dates_resp = client.get("/api/task1/dates", headers=headers)
     assert dates_resp.status_code == 200
     assert len(dates_resp.json()["available_dates"]) > 0
+
+
+def test_task1_rejects_headerless_upload(client):
+    """Headerless workbooks must be rejected cleanly with 422 now that headers come from source."""
+    s_id = client.post("/api/session").json()["session_id"]
+    df_headerless = pd.DataFrame([["val_0", "val_1", "val_2", "val_3"]])
+    buf = io.BytesIO()
+    with pd.ExcelWriter(buf, engine="xlsxwriter") as writer:
+        df_headerless.to_excel(writer, index=False, header=False)
+
+    resp = client.post(
+        "/api/task1/visa/upload",
+        headers={"X-Session-Id": s_id, "X-Filename": "raw_no_headers.xlsx"},
+        content=buf.getvalue(),
+    )
+    assert resp.status_code == 422
+    assert "column headers in row 1" in resp.json()["detail"]
+
+
+def test_task1_automated_upload_batch(client, monkeypatch):
+    """Test POST /api/task1/automated/{card_key}/upload-batch splits by Transaction Date,
+    processes chronologically, enforces 3-day consecutive rule, and supports date filtering."""
+    temp_dir = tempfile.mkdtemp(prefix="cardlyze_batch_test_")
+    try:
+        input_dir = os.path.join(temp_dir, "input_files")
+        day_out_dir = os.path.join(temp_dir, "day_output")
+        cum_out_dir = os.path.join(temp_dir, "cum_output")
+        ledger_path = os.path.join(temp_dir, "alert_ledger.json")
+        os.makedirs(input_dir, exist_ok=True)
+        os.makedirs(day_out_dir, exist_ok=True)
+        os.makedirs(cum_out_dir, exist_ok=True)
+
+        test_settings = replace(
+            settings,
+            INPUT_FILES_DIR=input_dir,
+            DAY_OUTPUT_DIR=day_out_dir,
+            CUMULATIVE_OUTPUT_DIR=cum_out_dir,
+            ALERT_LEDGER_PATH=ledger_path,
+            SIMULATE_DATE="",
+            SIMULATE_CURRENT_DATE="",
+            SIMULATE_ANCHOR_DATE="",
+        )
+        ledger = AlertLedger(ledger_path=ledger_path)
+        provider = FileSimulationProvider(input_files_dir=input_dir, monthly_files_dir=temp_dir)
+        engine = TMSReportEngine(
+            data_provider=provider,
+            ledger=ledger,
+            day_output_dir=day_out_dir,
+            cumulative_output_dir=cum_out_dir,
+        )
+        monkeypatch.setattr(task1_router, "settings", test_settings)
+        monkeypatch.setattr(task1_router, "report_engine", engine)
+        monkeypatch.setattr(task1_router, "alert_ledger", ledger)
+        monkeypatch.setattr(task1_router, "get_data_provider", lambda: provider)
+
+        # Build multi-day VISA dataset:
+        # - ACCT_STREAK flagged on 2026-11-01, 2026-11-02, 2026-11-03 (3 consecutive -> cumulative dossier)
+        # - ACCT_GAP flagged on 2026-11-01, 2026-11-03, 2026-11-06 (3 non-consecutive -> NO dossier)
+        rows = []
+        for dt_ddmmyyyy in ("01112026", "02112026", "03112026"):
+            for _ in range(4):
+                row = {col: "" for col in VISA_EXPECTED_COLUMNS}
+                row.update({
+                    "spbusd": "2026-11-10",
+                    "spdate": dt_ddmmyyyy,
+                    "spacct": "ACCT_STREAK",
+                    "spname": "STREAK USER",
+                    "spmcat": "6011",
+                    "spmusa": "500.00",
+                    "source_file": "nov_batch",
+                })
+                rows.append(row)
+
+        for dt_ddmmyyyy in ("01112026", "03112026", "06112026"):
+            for _ in range(4):
+                row = {col: "" for col in VISA_EXPECTED_COLUMNS}
+                row.update({
+                    "spbusd": "2026-11-10",
+                    "spdate": dt_ddmmyyyy,
+                    "spacct": "ACCT_GAP",
+                    "spname": "GAP USER",
+                    "spmcat": "6011",
+                    "spmusa": "500.00",
+                    "source_file": "nov_batch",
+                })
+                rows.append(row)
+
+        df = pd.DataFrame(rows, columns=VISA_EXPECTED_COLUMNS)
+        buf = io.BytesIO()
+        with pd.ExcelWriter(buf, engine="xlsxwriter") as writer:
+            df.to_excel(writer, index=False)
+
+        s_id = client.post("/api/session").json()["session_id"]
+        resp = client.post(
+            "/api/task1/automated/visa/upload-batch",
+            headers={"X-Session-Id": s_id, "X-Filename": "nov_visa_batch.xlsx"},
+            content=buf.getvalue(),
+        )
+        assert resp.status_code == 200
+        body = resp.json()
+        assert body["ok"] is True
+        assert body["dates_processed"] == ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-06"]
+        assert body["total_dates_processed"] == 4
+        assert body["total_flagged_individuals"] == 6
+        assert body["total_flagged_transactions"] == 24
+        assert body["total_cumulative_reports"] == 1
+        assert body["cumulative_reports"][0]["account_number"] == "ACCT_STREAK"
+
+        # Verify daily input split files and output reports were created
+        for dt in ("2026-11-01", "2026-11-02", "2026-11-03", "2026-11-06"):
+            assert os.path.exists(os.path.join(input_dir, f"visa_{dt}.xlsx"))
+            assert os.path.exists(os.path.join(day_out_dir, f"daily_report_visa_{dt}.xlsx"))
+        assert os.path.exists(os.path.join(cum_out_dir, "cumulative_visa_ACCT_STREAK_2026-11-03.xlsx"))
+
+        # Also verify headerless exact-29-col file + from_date/to_date filtering works
+        buf_headless = io.BytesIO()
+        with pd.ExcelWriter(buf_headless, engine="xlsxwriter") as writer:
+            df.to_excel(writer, index=False, header=False)
+
+        resp_filtered = client.post(
+            "/api/task1/automated/visa/upload-batch?from_date=2026-11-02&to_date=2026-11-03",
+            headers={"X-Session-Id": s_id, "X-Filename": "nov_visa_headless.xlsx"},
+            content=buf_headless.getvalue(),
+        )
+        assert resp_filtered.status_code == 200
+        f_body = resp_filtered.json()
+        assert f_body["dates_processed"] == ["2026-11-02", "2026-11-03"]
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)

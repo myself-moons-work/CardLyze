@@ -1,10 +1,13 @@
 """CLI Entrypoint for TMS-ATM Automated Daily Report Generation.
 
 Usage:
-    # Run automated batch for yesterday (default for Linux Crontab):
+    # Run automated batch for yesterday (configured timezone or simulated current day)
     python -m app.report_runner --yesterday
 
-    # Run for a specific date:
+    # Simulate a specific "current day" (e.g. 2026-12-02 -> processes 2026-12-01):
+    python -m app.report_runner --current-date 2026-12-02
+
+    # Run for a specific target date directly:
     python -m app.report_runner --date 2026-10-26
 
     # Backfill/simulate a date range:
@@ -40,6 +43,11 @@ def parse_args() -> argparse.Namespace:
         "--yesterday",
         action="store_true",
         help="Run for yesterday's date in configured timezone (default).",
+    )
+    group.add_argument(
+        "--current-date",
+        type=str,
+        help="Simulate system current day (YYYY-MM-DD); automatically processes previous day (current_date - 1).",
     )
     group.add_argument(
         "--date",
@@ -108,23 +116,45 @@ def main() -> int:
                 "runs": batch_results,
             }
         else:
+            skip_missing = False
             if args.date:
                 target_date = args.date
+            elif args.current_date:
+                curr_dt = datetime.strptime(args.current_date.strip(), "%Y-%m-%d")
+                target_date = (curr_dt - timedelta(days=1)).strftime("%Y-%m-%d")
+                skip_missing = True
+                logger.info(
+                    "Simulated current day %s -> processing previous day: %s",
+                    args.current_date.strip(),
+                    target_date,
+                )
             else:
-                # Default: yesterday
+                # Default: yesterday relative to effective current day
                 target_date = report_engine.get_yesterday_date()
+                skip_missing = True
 
-            logger.info("Executing TMS-ATM daily batch for target date: %s", target_date)
-            output = report_engine.run_daily_batch(target_date=target_date, cards=args.cards)
+            logger.info(
+                "Executing TMS-ATM daily batch (Current Day: %s -> Target Date: %s)",
+                args.current_date.strip() if args.current_date else report_engine.get_current_date(),
+                target_date,
+            )
+            output = report_engine.run_daily_batch(
+                target_date=target_date,
+                cards=args.cards,
+                skip_missing_inputs=skip_missing,
+            )
 
         if args.json:
             print(json.dumps(output, indent=2))
         else:
             print("\n================ BATCH EXECUTION SUMMARY ================")
-            print(f"Target Date: {output.get('target_date', 'N/A')}")
+            print(f"System Current Day: {args.current_date.strip() if args.current_date else output.get('effective_current_date', report_engine.get_current_date())}")
+            print(f"Target Date (Previous Day): {output.get('target_date', 'N/A')}")
             print(f"Status: {output.get('status', 'N/A')}")
             print(f"Total Flagged Individuals: {output.get('total_flagged_individuals', 0)}")
             print(f"Cumulative Reports Triggered: {output.get('total_cumulative_reports', 0)}")
+            if output.get("skipped_cards"):
+                print(f"Skipped (No Input File): {', '.join(c.upper() for c in output['skipped_cards'])}")
             cards_summary = output.get("cards", {})
             for c_name, c_res in cards_summary.items():
                 print(

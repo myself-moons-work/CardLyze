@@ -5,9 +5,11 @@
 -- ATM MCCs: 6011 (Automated Cash), 6010 (Manual Cash), 6050 (Quasi-Cash), 6051 (Foreign Currency / Money Orders)
 -- Primary Monitoring Date: Cardholder Transaction Date (spdate, Transaction Date, Transaction Date)
 -- Alert Rule: Transaction Frequency > 3 AND Total USD Equivalent > $1500 per individual per day.
+-- Cumulative Watchlist Rule: >= 3 Consecutive Back-to-Back Flagged Days (handles month/year boundaries).
 -- Output: 
 --   1. Flagged individuals (+1 Alert with Date, Frequency, Total USD Equivalent)
 --   2. Unmodified raw source records for all flagged individuals (or a selected individual).
+--   3. 3-Day Consecutive Back-to-Back Watchlist & Full Transaction History Dossiers (Section 4).
 -- ==============================================================================
 
 -- ==============================================================================
@@ -15,8 +17,12 @@
 -- ==============================================================================
 -- Assumed Table: [dbo].[visa_spend]
 -- Primary Date: spdate (Format: DDMMYYYY / YYYY-MM-DD)
--- Target Date Parameter (ISO YYYY-MM-DD):
-DECLARE @VisaTargetDate DATE = '2026-10-26';
+-- Target Date Parameter (Leave NULL to automatically run for yesterday in IST, or set 'YYYY-MM-DD'):
+DECLARE @VisaTargetDate DATE = NULL; -- e.g. '2026-12-01'
+SET @VisaTargetDate = COALESCE(
+    @VisaTargetDate,
+    CAST(DATEADD(DAY, -1, SYSDATETIMEOFFSET() AT TIME ZONE 'India Standard Time') AS DATE)
+);
 -- Optional Filter: Set to a specific Account Number for an individual report, or NULL for all flagged individuals:
 DECLARE @VisaIndividualAccount VARCHAR(50) = NULL; -- e.g. 'P00000000002496445'
 
@@ -47,7 +53,7 @@ DECLARE @VisaIndividualAccount VARCHAR(50) = NULL; -- e.g. 'P00000000002496445'
             TRY_CONVERT(DATE, spdate, 120),
             TRY_CONVERT(DATE, spdate)
           ) = @VisaTargetDate
-      AND LTRIM(RTRIM(spmcat)) IN ('6011', '6010', '6050', '6051')
+      AND LTRIM(RTRIM(CAST(spmcat AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
 ),
 VisaFlaggedIndividuals AS (
     SELECT 
@@ -79,7 +85,7 @@ ORDER BY total_usd_equivalent DESC;
             TRY_CONVERT(DATE, spdate, 120),
             TRY_CONVERT(DATE, spdate)
           ) = @VisaTargetDate
-      AND LTRIM(RTRIM(spmcat)) IN ('6011', '6010', '6050', '6051')
+      AND LTRIM(RTRIM(CAST(spmcat AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
     GROUP BY spacct
     HAVING COUNT(*) > 3 
        AND SUM(ABS(TRY_CAST(REPLACE(CAST(spmusa AS VARCHAR(50)), ',', '') AS DECIMAL(18, 2)))) > 1500.00
@@ -97,7 +103,7 @@ WHERE COALESCE(
         TRY_CONVERT(DATE, v.spdate, 120),
         TRY_CONVERT(DATE, v.spdate)
       ) = @VisaTargetDate
-  AND LTRIM(RTRIM(v.spmcat)) IN ('6011', '6010', '6050', '6051')
+  AND LTRIM(RTRIM(CAST(v.spmcat AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
   AND (@VisaIndividualAccount IS NULL OR v.spacct = @VisaIndividualAccount)
 ORDER BY v.spacct, v.sptime;
 GO
@@ -107,7 +113,11 @@ GO
 -- ==============================================================================
 -- Assumed Table: [dbo].[pinelabs_spend]
 -- Primary Date: [Transaction Date] (Format: 'DD/MM/YYYY HH:MM:SS', 'DD/MM/YYYY', or native DATETIME)
-DECLARE @PineLabsTargetDate DATE = '2026-09-30';
+DECLARE @PineLabsTargetDate DATE = NULL; -- Leave NULL for yesterday (IST), or set 'YYYY-MM-DD'
+SET @PineLabsTargetDate = COALESCE(
+    @PineLabsTargetDate,
+    CAST(DATEADD(DAY, -1, SYSDATETIMEOFFSET() AT TIME ZONE 'India Standard Time') AS DATE)
+);
 -- Optional Filter: Set to a specific Wallet Number for an individual report, or NULL for all flagged individuals:
 DECLARE @PineLabsIndividualWallet VARCHAR(50) = NULL; -- e.g. '250602XXXXXX9022'
 
@@ -178,7 +188,11 @@ GO
 -- ==============================================================================
 -- Assumed Table: [dbo].[vegapay_spend]
 -- Primary Date: [Transaction Date] (Format: 'DD-MM-YYYY', 'DD/MM/YYYY', or 'YYYY-MM-DD')
-DECLARE @VegapayTargetDate DATE = '2026-09-30';
+DECLARE @VegapayTargetDate DATE = NULL; -- Leave NULL for yesterday (IST), or set 'YYYY-MM-DD'
+SET @VegapayTargetDate = COALESCE(
+    @VegapayTargetDate,
+    CAST(DATEADD(DAY, -1, SYSDATETIMEOFFSET() AT TIME ZONE 'India Standard Time') AS DATE)
+);
 -- Optional Filter: Set to a specific Account Number for an individual report, or NULL for all flagged individuals:
 DECLARE @VegapayIndividualAccount VARCHAR(50) = NULL;
 
@@ -248,4 +262,204 @@ WHERE COALESCE(
   AND LTRIM(RTRIM(CAST(vg.[MCC] AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
   AND (@VegapayIndividualAccount IS NULL OR vg.[Account Number] = @VegapayIndividualAccount)
 ORDER BY vg.[Account Number], vg.[Transaction Date];
+GO
+
+-- ==============================================================================
+-- 4. CUMULATIVE WATCHLIST: 3+ CONSECUTIVE BACK-TO-BACK FLAGGED DAYS
+-- ==============================================================================
+-- Mirrors AlertLedger.compute_consecutive_streaks() in Python:
+-- An account enters the High-Risk Watchlist ONLY when it has >= @ConsecutiveThreshold
+-- (default 3) consecutive back-to-back calendar days flagged (naturally spans
+-- month/year boundaries such as 2026-11-29, 2026-11-30, 2026-12-01).
+-- Non-consecutive gap days (e.g. Nov 02, Nov 04, Nov 06) remain under observation
+-- with max_consecutive_streak = 1 and do NOT trigger a Full History Dossier.
+-- ==============================================================================
+
+DECLARE @ConsecutiveThreshold INT = 3;
+
+-- 4A. VISA Watchlist Summary & Full History Extraction
+;WITH VisaDailyAlerts AS (
+    SELECT
+        LTRIM(RTRIM(CAST(spacct AS VARCHAR(100)))) AS account_number,
+        MAX(spname) AS individual_name,
+        COALESCE(
+            TRY_CONVERT(DATE,
+                LEFT(RIGHT('00000000' + LTRIM(RTRIM(CAST(spdate AS VARCHAR(8)))), 8), 2) + '/' +
+                SUBSTRING(RIGHT('00000000' + LTRIM(RTRIM(CAST(spdate AS VARCHAR(8)))), 8), 3, 2) + '/' +
+                RIGHT(RIGHT('00000000' + LTRIM(RTRIM(CAST(spdate AS VARCHAR(8)))), 8), 4),
+                103
+            ),
+            TRY_CONVERT(DATE, spdate, 120),
+            TRY_CONVERT(DATE, spdate)
+        ) AS alert_date
+    FROM [dbo].[visa_spend]
+    WHERE LTRIM(RTRIM(CAST(spmcat AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
+    GROUP BY
+        LTRIM(RTRIM(CAST(spacct AS VARCHAR(100)))),
+        COALESCE(
+            TRY_CONVERT(DATE,
+                LEFT(RIGHT('00000000' + LTRIM(RTRIM(CAST(spdate AS VARCHAR(8)))), 8), 2) + '/' +
+                SUBSTRING(RIGHT('00000000' + LTRIM(RTRIM(CAST(spdate AS VARCHAR(8)))), 8), 3, 2) + '/' +
+                RIGHT(RIGHT('00000000' + LTRIM(RTRIM(CAST(spdate AS VARCHAR(8)))), 8), 4),
+                103
+            ),
+            TRY_CONVERT(DATE, spdate, 120),
+            TRY_CONVERT(DATE, spdate)
+        )
+    HAVING COUNT(*) > 3
+       AND SUM(ABS(TRY_CAST(REPLACE(CAST(spmusa AS VARCHAR(50)), ',', '') AS DECIMAL(18, 2)))) > 1500.00
+),
+VisaStreaks AS (
+    SELECT
+        account_number,
+        individual_name,
+        alert_date,
+        DATEADD(DAY, -ROW_NUMBER() OVER (PARTITION BY account_number ORDER BY alert_date), alert_date) AS streak_group
+    FROM VisaDailyAlerts
+    WHERE alert_date IS NOT NULL
+),
+VisaStreakLengths AS (
+    SELECT
+        account_number,
+        MAX(individual_name) AS individual_name,
+        streak_group,
+        COUNT(*) AS streak_length,
+        MIN(alert_date) AS streak_start,
+        MAX(alert_date) AS streak_end
+    FROM VisaStreaks
+    GROUP BY account_number, streak_group
+),
+VisaWatchlist AS (
+    SELECT
+        a.account_number,
+        MAX(a.individual_name) AS individual_name,
+        COUNT(DISTINCT a.alert_date) AS cumulative_alerts,
+        MAX(s.streak_length) AS max_consecutive_streak,
+        MIN(a.alert_date) AS first_flagged_date,
+        MAX(a.alert_date) AS last_flagged_date
+    FROM VisaDailyAlerts a
+    INNER JOIN VisaStreakLengths s ON a.account_number = s.account_number
+    GROUP BY a.account_number
+    HAVING MAX(s.streak_length) >= @ConsecutiveThreshold
+)
+SELECT * FROM VisaWatchlist
+ORDER BY max_consecutive_streak DESC, cumulative_alerts DESC;
+
+-- 4B. PineLabs Watchlist Summary (3+ Consecutive Back-to-Back Days)
+;WITH PineDailyAlerts AS (
+    SELECT
+        LTRIM(RTRIM(CAST([Wallet Number] AS VARCHAR(100)))) AS account_number,
+        MAX([Device Number]) AS individual_name,
+        COALESCE(
+            TRY_CONVERT(DATE, [Transaction Date], 103),
+            TRY_CONVERT(DATE, TRY_CONVERT(DATETIME, [Transaction Date], 103)),
+            TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(CAST([Transaction Date] AS VARCHAR(30)))), 10), 103),
+            TRY_CONVERT(DATE, [Transaction Date], 120),
+            TRY_CONVERT(DATE, [Transaction Date])
+        ) AS alert_date
+    FROM [dbo].[pinelabs_spend]
+    WHERE LEFT(LTRIM(RTRIM([mcc])), 4) IN ('6011', '6010', '6050', '6051')
+    GROUP BY
+        LTRIM(RTRIM(CAST([Wallet Number] AS VARCHAR(100)))),
+        COALESCE(
+            TRY_CONVERT(DATE, [Transaction Date], 103),
+            TRY_CONVERT(DATE, TRY_CONVERT(DATETIME, [Transaction Date], 103)),
+            TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(CAST([Transaction Date] AS VARCHAR(30)))), 10), 103),
+            TRY_CONVERT(DATE, [Transaction Date], 120),
+            TRY_CONVERT(DATE, [Transaction Date])
+        )
+    HAVING COUNT(*) > 3
+       AND SUM(ABS(TRY_CAST(REPLACE([Billing Amount], ',', '') AS DECIMAL(18, 2)))) > 1500.00
+),
+PineStreaks AS (
+    SELECT
+        account_number,
+        individual_name,
+        alert_date,
+        DATEADD(DAY, -ROW_NUMBER() OVER (PARTITION BY account_number ORDER BY alert_date), alert_date) AS streak_group
+    FROM PineDailyAlerts
+    WHERE alert_date IS NOT NULL
+),
+PineStreakLengths AS (
+    SELECT
+        account_number,
+        streak_group,
+        COUNT(*) AS streak_length
+    FROM PineStreaks
+    GROUP BY account_number, streak_group
+),
+PineWatchlist AS (
+    SELECT
+        a.account_number,
+        MAX(a.individual_name) AS individual_name,
+        COUNT(DISTINCT a.alert_date) AS cumulative_alerts,
+        MAX(s.streak_length) AS max_consecutive_streak,
+        MIN(a.alert_date) AS first_flagged_date,
+        MAX(a.alert_date) AS last_flagged_date
+    FROM PineDailyAlerts a
+    INNER JOIN PineStreakLengths s ON a.account_number = s.account_number
+    GROUP BY a.account_number
+    HAVING MAX(s.streak_length) >= @ConsecutiveThreshold
+)
+SELECT * FROM PineWatchlist
+ORDER BY max_consecutive_streak DESC, cumulative_alerts DESC;
+
+-- 4C. Vegapay Watchlist Summary (3+ Consecutive Back-to-Back Days)
+;WITH VegaDailyAlerts AS (
+    SELECT
+        LTRIM(RTRIM(CAST([Account Number] AS VARCHAR(100)))) AS account_number,
+        MAX([Card Holder Name]) AS individual_name,
+        COALESCE(
+            TRY_CONVERT(DATE, [Transaction Date], 105),
+            TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(CAST([Transaction Date] AS VARCHAR(30)))), 10), 105),
+            TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(CAST([Transaction Date] AS VARCHAR(30)))), 10), 103),
+            TRY_CONVERT(DATE, [Transaction Date], 120),
+            TRY_CONVERT(DATE, [Transaction Date])
+        ) AS alert_date
+    FROM [dbo].[vegapay_spend]
+    WHERE LTRIM(RTRIM(CAST([MCC] AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
+    GROUP BY
+        LTRIM(RTRIM(CAST([Account Number] AS VARCHAR(100)))),
+        COALESCE(
+            TRY_CONVERT(DATE, [Transaction Date], 105),
+            TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(CAST([Transaction Date] AS VARCHAR(30)))), 10), 105),
+            TRY_CONVERT(DATE, LEFT(LTRIM(RTRIM(CAST([Transaction Date] AS VARCHAR(30)))), 10), 103),
+            TRY_CONVERT(DATE, [Transaction Date], 120),
+            TRY_CONVERT(DATE, [Transaction Date])
+        )
+    HAVING COUNT(*) > 3
+       AND SUM(ABS(TRY_CAST(REPLACE([Billing Amount], ',', '') AS DECIMAL(18, 2)))) > 1500.00
+),
+VegaStreaks AS (
+    SELECT
+        account_number,
+        individual_name,
+        alert_date,
+        DATEADD(DAY, -ROW_NUMBER() OVER (PARTITION BY account_number ORDER BY alert_date), alert_date) AS streak_group
+    FROM VegaDailyAlerts
+    WHERE alert_date IS NOT NULL
+),
+VegaStreakLengths AS (
+    SELECT
+        account_number,
+        streak_group,
+        COUNT(*) AS streak_length
+    FROM VegaStreaks
+    GROUP BY account_number, streak_group
+),
+VegaWatchlist AS (
+    SELECT
+        a.account_number,
+        MAX(a.individual_name) AS individual_name,
+        COUNT(DISTINCT a.alert_date) AS cumulative_alerts,
+        MAX(s.streak_length) AS max_consecutive_streak,
+        MIN(a.alert_date) AS first_flagged_date,
+        MAX(a.alert_date) AS last_flagged_date
+    FROM VegaDailyAlerts a
+    INNER JOIN VegaStreakLengths s ON a.account_number = s.account_number
+    GROUP BY a.account_number
+    HAVING MAX(s.streak_length) >= @ConsecutiveThreshold
+)
+SELECT * FROM VegaWatchlist
+ORDER BY max_consecutive_streak DESC, cumulative_alerts DESC;
 GO

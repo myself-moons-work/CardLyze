@@ -778,7 +778,7 @@
         const dateStr = globalOverviewData.yesterday_date || '--';
 
         if (modalTitle) {
-            modalTitle.textContent = `${cardUpper} - Yesterday's Report Details (${dateStr})`;
+            modalTitle.textContent = `${cardUpper} - Daily Report Details (${dateStr})`;
         }
 
         if (modalSubtitle) {
@@ -958,6 +958,30 @@
 
             // 1. Executive Top KPI Metrics
             if (hubYesterdayDate) hubYesterdayDate.textContent = data.yesterday_date || '--';
+            if (hubYesterdayStatus) {
+                while (hubYesterdayStatus.firstChild) {
+                    hubYesterdayStatus.removeChild(hubYesterdayStatus.firstChild);
+                }
+                const statusBadge = document.createElement('span');
+                const clk = data.clock_status || {};
+                if (clk.mode === 'simulated') {
+                    statusBadge.className = 'badge badge-info';
+                    statusBadge.textContent = `Simulated Clock (Today: ${clk.effective_current_date})`;
+                } else if (data.simulate_date) {
+                    statusBadge.className = 'badge badge-info';
+                    statusBadge.textContent = `Simulated (${data.simulate_date})`;
+                } else if (data.is_fallback_date) {
+                    statusBadge.className = 'badge badge-info';
+                    statusBadge.textContent = 'Latest Active Report';
+                } else if ((data.daily_reports_count || 0) === 0) {
+                    statusBadge.className = 'badge badge-muted';
+                    statusBadge.textContent = 'Awaiting Upload';
+                } else {
+                    statusBadge.className = 'badge badge-success';
+                    statusBadge.textContent = 'Auto-Scanned';
+                }
+                hubYesterdayStatus.appendChild(statusBadge);
+            }
 
             const totals = data.yesterday_totals || {};
             if (hubTotalFlaggedTx) hubTotalFlaggedTx.textContent = totals.total_flagged_transactions || 0;
@@ -976,9 +1000,13 @@
                 hubMonthlyTx.textContent = `${monthly.flagged_transactions_count || 0} Tx`;
             }
             if (hubMonthlySub) {
-                hubMonthlySub.textContent = monthly.historical_query_ready
-                    ? 'Queried from AWS RDS'
-                    : 'Awaiting Database Access';
+                if (monthly.historical_query_ready) {
+                    hubMonthlySub.textContent = `${monthly.flagged_individuals_count || 0} cardholder(s) • AWS RDS`;
+                } else if ((data.daily_reports_count || 0) > 0) {
+                    hubMonthlySub.textContent = `${monthly.flagged_individuals_count || 0} cardholder(s) flagged`;
+                } else {
+                    hubMonthlySub.textContent = 'Awaiting Uploaded Data';
+                }
             }
 
             // 2. Populate Each Card Provider Panel
@@ -1005,7 +1033,27 @@
                 }
                 if (valFile) valFile.textContent = st.expected_file || '--';
 
-                if (st.is_clean) {
+                if (!st.generated) {
+                    if (strip) {
+                        strip.className = 'provider-status-strip is-clean';
+                    }
+                    if (badge) {
+                        badge.className = 'badge badge-muted';
+                        badge.textContent = 'No Report';
+                    }
+                    if (heading) {
+                        heading.textContent = `No Report for ${c.toUpperCase()} on ${data.yesterday_date}`;
+                    }
+                    if (sub) {
+                        sub.textContent = `No daily report generated for ${data.yesterday_date}. Upload data in Reports & Archive.`;
+                    }
+                    if (downBtn) {
+                        downBtn.className = 'btn btn-outline btn-sm';
+                    }
+                    if (hint) {
+                        hint.textContent = 'No report generated for this date';
+                    }
+                } else if (st.is_clean) {
                     if (strip) {
                         strip.className = 'provider-status-strip is-clean';
                     }

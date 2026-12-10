@@ -1,15 +1,168 @@
 {
-  "daily_report_visa_2026-11-30.xlsx": {
-    "filename": "daily_report_visa_2026-11-30.xlsx",
+  "daily_report_visa_2026-11-01.xlsx": {
+    "filename": "daily_report_visa_2026-11-01.xlsx",
     "card": "VISA",
-    "date": "2026-11-30",
+    "date": "2026-11-01",
     "flagged_individuals_count": 0,
     "flagged_transactions_count": 0,
     "total_usd_volume": 0,
     "is_clean": true,
     "alerts": [],
-    "size_bytes": 5615,
-    "generated_at": "2026-11-06 12:39:26"
+    "size_bytes": 6153,
+    "generated_at": "2026-12-10 15:16:23"
+  },
+  "daily_report_visa_2026-11-02.xlsx": {
+    "filename": "daily_report_visa_2026-11-02.xlsx",
+    "card": "VISA",
+    "date": "2026-11-02",
+    "flagged_individuals_count": 2,
+    "flagged_transactions_count": 8,
+    "total_usd_volume": 9766.8,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001412348",
+        "individual_name": "DEBASISH SARKAR",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4883.4,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002524504",
+        "individual_name": "RAJEEV GUPTA",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4883.4,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7283,
+    "generated_at": "2026-12-10 16:08:02"
+  },
+  "daily_report_visa_2026-11-03.xlsx": {
+    "filename": "daily_report_visa_2026-11-03.xlsx",
+    "card": "VISA",
+    "date": "2026-11-03",
+    "flagged_individuals_count": 4,
+    "flagged_transactions_count": 24,
+    "total_usd_volume": 10150.6,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000002524504",
+        "individual_name": "RAJEEV GUPTA",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4883.4,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000001398379",
+        "individual_name": "VIJAY DHAKA",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2000.0,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000001421467",
+        "individual_name": "RAMALINGAM GOVINDARAJ",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 1633.6,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000001842716",
+        "individual_name": "MVENKATESWARAN VENKATESWARAN",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 1633.6,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 9192,
+    "generated_at": "2026-12-10 15:16:30"
+  },
+  "daily_report_visa_2026-11-04.xlsx": {
+    "filename": "daily_report_visa_2026-11-04.xlsx",
+    "card": "VISA",
+    "date": "2026-11-04",
+    "flagged_individuals_count": 2,
+    "flagged_transactions_count": 10,
+    "total_usd_volume": 9874.52,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001801985",
+        "individual_name": "YUVABHARATHI RAMESH",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 4991.12,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000001412348",
+        "individual_name": "DEBASISH SARKAR",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4883.4,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7638,
+    "generated_at": "2026-12-10 15:16:32"
+  },
+  "daily_report_visa_2026-11-05.xlsx": {
+    "filename": "daily_report_visa_2026-11-05.xlsx",
+    "card": "VISA",
+    "date": "2026-11-05",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 4,
+    "total_usd_volume": 1579.48,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000002527368",
+        "individual_name": "RIYA PATEL",
+        "alert_date": "2026-11-05",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1579.48,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 6961,
+    "generated_at": "2026-12-10 15:16:36"
+  },
+  "daily_report_visa_2026-11-06.xlsx": {
+    "filename": "daily_report_visa_2026-11-06.xlsx",
+    "card": "VISA",
+    "date": "2026-11-06",
+    "flagged_individuals_count": 2,
+    "flagged_transactions_count": 8,
+    "total_usd_volume": 9818.32,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001412348",
+        "individual_name": "DEBASISH SARKAR",
+        "alert_date": "2026-11-06",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4909.16,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000001805763",
+        "individual_name": "PRATIK AMBRE",
+        "alert_date": "2026-11-06",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4909.16,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7304,
+    "generated_at": "2026-12-10 15:16:38"
   },
   "daily_report_visa_2026-11-07.xlsx": {
     "filename": "daily_report_visa_2026-11-07.xlsx",
@@ -20,569 +173,350 @@
     "total_usd_volume": 0,
     "is_clean": true,
     "alerts": [],
-    "size_bytes": 5611,
-    "generated_at": "2026-11-06 12:36:21"
-  },
-  "daily_report_visa_2026-11-05.xlsx": {
-    "filename": "daily_report_visa_2026-11-05.xlsx",
-    "card": "VISA",
-    "date": "2026-11-05",
-    "flagged_individuals_count": 1,
-    "flagged_transactions_count": 4,
-    "total_usd_volume": 3000.0,
-    "is_clean": false,
-    "alerts": [
-      {
-        "account_number": "P000000000002496445",
-        "individual_name": "BHARGAVI SUDUGULA",
-        "alert_date": "2026-11-05",
-        "transaction_frequency": 4,
-        "total_usd_equivalent": 3000.0,
-        "alert_count": 1
-      }
-    ],
-    "size_bytes": 6370,
-    "generated_at": "2026-11-06 13:31:22"
-  },
-  "daily_report_visa_2026-11-04.xlsx": {
-    "filename": "daily_report_visa_2026-11-04.xlsx",
-    "card": "VISA",
-    "date": "2026-11-04",
-    "flagged_individuals_count": 1,
-    "flagged_transactions_count": 4,
-    "total_usd_volume": 2400.0,
-    "is_clean": false,
-    "alerts": [
-      {
-        "account_number": "P000000000002496445",
-        "individual_name": "BHARGAVI SUDUGULA",
-        "alert_date": "2026-11-04",
-        "transaction_frequency": 4,
-        "total_usd_equivalent": 2400.0,
-        "alert_count": 1
-      }
-    ],
-    "size_bytes": 6371,
-    "generated_at": "2026-11-06 13:57:19"
-  },
-  "daily_report_visa_2026-11-03.xlsx": {
-    "filename": "daily_report_visa_2026-11-03.xlsx",
-    "card": "VISA",
-    "date": "2026-11-03",
-    "flagged_individuals_count": 1,
-    "flagged_transactions_count": 4,
-    "total_usd_volume": 2000.0,
-    "is_clean": false,
-    "alerts": [
-      {
-        "account_number": "P000000000002496445",
-        "individual_name": "BHARGAVI SUDUGULA",
-        "alert_date": "2026-11-03",
-        "transaction_frequency": 4,
-        "total_usd_equivalent": 2000.0,
-        "alert_count": 1
-      }
-    ],
-    "size_bytes": 6369,
-    "generated_at": "2026-11-06 13:30:23"
-  },
-  "daily_report_visa_2026-11-01.xlsx": {
-    "filename": "daily_report_visa_2026-11-01.xlsx",
-    "card": "VISA",
-    "date": "2026-11-01",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 5611,
-    "generated_at": "2026-11-06 12:36:28"
-  },
-  "daily_report_visa_2026-10-26.xlsx": {
-    "filename": "daily_report_visa_2026-10-26.xlsx",
-    "card": "VISA",
-    "date": "2026-10-26",
-    "flagged_individuals_count": 2,
-    "flagged_transactions_count": 9,
-    "total_usd_volume": 3898.39,
-    "is_clean": false,
-    "alerts": [
-      {
-        "account_number": "P000000000002496445",
-        "individual_name": "BHARGAVI SUDUGULA",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 5,
-        "total_usd_equivalent": 1998.39,
-        "alert_count": 1
-      },
-      {
-        "account_number": "P000000000001398086",
-        "individual_name": "ANUJA SHINDE",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 4,
-        "total_usd_equivalent": 1900.0,
-        "alert_count": 1
-      }
-    ],
-    "size_bytes": 7193,
-    "generated_at": "2026-11-06 12:02:14"
-  },
-  "daily_report_visa_2026-10-02.xlsx": {
-    "filename": "daily_report_visa_2026-10-02.xlsx",
-    "card": "VISA",
-    "date": "2026-10-02",
-    "flagged_individuals_count": 4,
-    "flagged_transactions_count": 23,
-    "total_usd_volume": 10110.87,
-    "is_clean": false,
-    "alerts": [
-      {
-        "account_number": "P000000000001449799",
-        "individual_name": "ASHISH KHALADKAR",
-        "alert_date": "2026-10-02",
-        "transaction_frequency": 4,
-        "total_usd_equivalent": 4816.36,
-        "alert_count": 1
-      },
-      {
-        "account_number": "P000000000001756709",
-        "individual_name": "LOVELESH PATI",
-        "alert_date": "2026-10-02",
-        "transaction_frequency": 5,
-        "total_usd_equivalent": 1957.85,
-        "alert_count": 1
-      },
-      {
-        "account_number": "P000000000001416347",
-        "individual_name": "POOJA GAJJELA",
-        "alert_date": "2026-10-02",
-        "transaction_frequency": 6,
-        "total_usd_equivalent": 1724.74,
-        "alert_count": 1
-      },
-      {
-        "account_number": "P000000000001421467",
-        "individual_name": "RAMALINGAM GOVINDARAJ",
-        "alert_date": "2026-10-02",
-        "transaction_frequency": 8,
-        "total_usd_equivalent": 1611.92,
-        "alert_count": 1
-      }
-    ],
-    "size_bytes": 9154,
-    "generated_at": "2026-11-06 12:02:51"
-  },
-  "daily_report_visa_2026-10-01.xlsx": {
-    "filename": "daily_report_visa_2026-10-01.xlsx",
-    "card": "VISA",
-    "date": "2026-10-01",
-    "flagged_individuals_count": 3,
-    "flagged_transactions_count": 27,
-    "total_usd_volume": 8585.33,
-    "is_clean": false,
-    "alerts": [
-      {
-        "account_number": "P000000000001449799",
-        "individual_name": "ASHISH KHALADKAR",
-        "alert_date": "2026-10-01",
-        "transaction_frequency": 4,
-        "total_usd_equivalent": 4834.4,
-        "alert_count": 1
-      },
-      {
-        "account_number": "P000000000000881317",
-        "individual_name": "ANCHAL DUGGAL",
-        "alert_date": "2026-10-01",
-        "transaction_frequency": 7,
-        "total_usd_equivalent": 1999.06,
-        "alert_count": 1
-      },
-      {
-        "account_number": "P000000000001845556",
-        "individual_name": "DIPANJAN GHOSH",
-        "alert_date": "2026-10-01",
-        "transaction_frequency": 16,
-        "total_usd_equivalent": 1751.87,
-        "alert_count": 1
-      }
-    ],
-    "size_bytes": 9427,
-    "generated_at": "2026-11-06 12:02:48"
-  },
-  "daily_report_visa_2026-09-30.xlsx": {
-    "filename": "daily_report_visa_2026-09-30.xlsx",
-    "card": "VISA",
-    "date": "2026-09-30",
-    "flagged_individuals_count": 4,
-    "flagged_transactions_count": 19,
-    "total_usd_volume": 12221.08,
-    "is_clean": false,
-    "alerts": [
-      {
-        "account_number": "P000000000001449799",
-        "individual_name": "ASHISH KHALADKAR",
-        "alert_date": "2026-09-30",
-        "transaction_frequency": 4,
-        "total_usd_equivalent": 4842.6,
-        "alert_count": 1
-      },
-      {
-        "account_number": "P000000000001777898",
-        "individual_name": "KEYA ANGOLKAR",
-        "alert_date": "2026-09-30",
-        "transaction_frequency": 5,
-        "total_usd_equivalent": 3838.16,
-        "alert_count": 1
-      },
-      {
-        "account_number": "P000000000002524031",
-        "individual_name": "INDRANIL GUPTA",
-        "alert_date": "2026-09-30",
-        "transaction_frequency": 5,
-        "total_usd_equivalent": 1948.16,
-        "alert_count": 1
-      },
-      {
-        "account_number": "P000000000001759509",
-        "individual_name": "AJAY BALAGA",
-        "alert_date": "2026-09-30",
-        "transaction_frequency": 5,
-        "total_usd_equivalent": 1592.16,
-        "alert_count": 1
-      }
-    ],
-    "size_bytes": 8716,
-    "generated_at": "2026-11-06 12:02:47"
-  },
-  "daily_report_vegapay_2026-11-30.xlsx": {
-    "filename": "daily_report_vegapay_2026-11-30.xlsx",
-    "card": "VEGAPAY",
-    "date": "2026-11-30",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6027,
-    "generated_at": "2026-11-06 12:39:27"
-  },
-  "daily_report_vegapay_2026-11-07.xlsx": {
-    "filename": "daily_report_vegapay_2026-11-07.xlsx",
-    "card": "VEGAPAY",
-    "date": "2026-11-07",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6027,
-    "generated_at": "2026-11-06 12:36:21"
-  },
-  "daily_report_vegapay_2026-11-05.xlsx": {
-    "filename": "daily_report_vegapay_2026-11-05.xlsx",
-    "card": "VEGAPAY",
-    "date": "2026-11-05",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6027,
-    "generated_at": "2026-11-06 13:32:09"
-  },
-  "daily_report_vegapay_2026-11-04.xlsx": {
-    "filename": "daily_report_vegapay_2026-11-04.xlsx",
-    "card": "VEGAPAY",
-    "date": "2026-11-04",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6027,
-    "generated_at": "2026-11-06 13:58:19"
-  },
-  "daily_report_vegapay_2026-11-03.xlsx": {
-    "filename": "daily_report_vegapay_2026-11-03.xlsx",
-    "card": "VEGAPAY",
-    "date": "2026-11-03",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6027,
-    "generated_at": "2026-11-06 13:30:25"
-  },
-  "daily_report_vegapay_2026-11-01.xlsx": {
-    "filename": "daily_report_vegapay_2026-11-01.xlsx",
-    "card": "VEGAPAY",
-    "date": "2026-11-01",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6027,
-    "generated_at": "2026-11-06 12:36:28"
-  },
-  "daily_report_vegapay_2026-10-26.xlsx": {
-    "filename": "daily_report_vegapay_2026-10-26.xlsx",
-    "card": "VEGAPAY",
-    "date": "2026-10-26",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6027,
-    "generated_at": "2026-11-06 12:02:17"
-  },
-  "daily_report_pinelabs_2026-11-30.xlsx": {
-    "filename": "daily_report_pinelabs_2026-11-30.xlsx",
-    "card": "PINELABS",
-    "date": "2026-11-30",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6147,
-    "generated_at": "2026-11-06 12:39:27"
-  },
-  "daily_report_pinelabs_2026-11-07.xlsx": {
-    "filename": "daily_report_pinelabs_2026-11-07.xlsx",
-    "card": "PINELABS",
-    "date": "2026-11-07",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6147,
-    "generated_at": "2026-11-06 12:36:21"
-  },
-  "daily_report_pinelabs_2026-11-05.xlsx": {
-    "filename": "daily_report_pinelabs_2026-11-05.xlsx",
-    "card": "PINELABS",
-    "date": "2026-11-05",
-    "flagged_individuals_count": 1,
-    "flagged_transactions_count": 4,
-    "total_usd_volume": 1800.0,
-    "is_clean": false,
-    "alerts": [
-      {
-        "account_number": "250602XXXXXX7022",
-        "individual_name": "541778XXXXXX1974",
-        "alert_date": "2026-11-05",
-        "transaction_frequency": 4,
-        "total_usd_equivalent": 1800.0,
-        "alert_count": 1
-      }
-    ],
-    "size_bytes": 7551,
-    "generated_at": "2026-11-06 13:32:09"
-  },
-  "daily_report_pinelabs_2026-11-04.xlsx": {
-    "filename": "daily_report_pinelabs_2026-11-04.xlsx",
-    "card": "PINELABS",
-    "date": "2026-11-04",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6147,
-    "generated_at": "2026-11-06 13:58:01"
-  },
-  "daily_report_pinelabs_2026-11-03.xlsx": {
-    "filename": "daily_report_pinelabs_2026-11-03.xlsx",
-    "card": "PINELABS",
-    "date": "2026-11-03",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6147,
-    "generated_at": "2026-11-06 13:30:24"
-  },
-  "daily_report_pinelabs_2026-11-01.xlsx": {
-    "filename": "daily_report_pinelabs_2026-11-01.xlsx",
-    "card": "PINELABS",
-    "date": "2026-11-01",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6147,
-    "generated_at": "2026-11-06 12:36:28"
-  },
-  "daily_report_pinelabs_2026-10-26.xlsx": {
-    "filename": "daily_report_pinelabs_2026-10-26.xlsx",
-    "card": "PINELABS",
-    "date": "2026-10-26",
-    "flagged_individuals_count": 10,
-    "flagged_transactions_count": 66,
-    "total_usd_volume": 24921.87,
-    "is_clean": false,
-    "alerts": [
-      {
-        "account_number": "250602XXXXXX7022",
-        "individual_name": "541778XXXXXX5094",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 5,
-        "total_usd_equivalent": 3610.0,
-        "alert_count": 1
-      },
-      {
-        "account_number": "250602XXXXXX9022",
-        "individual_name": "541778XXXXXX9908",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 7,
-        "total_usd_equivalent": 3231.48,
-        "alert_count": 1
-      },
-      {
-        "account_number": "250602XXXXXX3022",
-        "individual_name": "541778XXXXXX7421",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 5,
-        "total_usd_equivalent": 2892.26,
-        "alert_count": 1
-      },
-      {
-        "account_number": "210415XXXXXX1022",
-        "individual_name": "541778XXXXXX0552",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 11,
-        "total_usd_equivalent": 2802.36,
-        "alert_count": 1
-      },
-      {
-        "account_number": "250602XXXXXX1022",
-        "individual_name": "541778XXXXXX2762",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 7,
-        "total_usd_equivalent": 2446.56,
-        "alert_count": 1
-      },
-      {
-        "account_number": "230510XXXXXX1022",
-        "individual_name": "541778XXXXXX1517",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 7,
-        "total_usd_equivalent": 2185.86,
-        "alert_count": 1
-      },
-      {
-        "account_number": "230510XXXXXX7022",
-        "individual_name": "541778XXXXXX0542",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 4,
-        "total_usd_equivalent": 2135.12,
-        "alert_count": 1
-      },
-      {
-        "account_number": "201202XXXXXX2022",
-        "individual_name": "541778XXXXXX5230",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 7,
-        "total_usd_equivalent": 1986.4,
-        "alert_count": 1
-      },
-      {
-        "account_number": "230510XXXXXX9022",
-        "individual_name": "541778XXXXXX2059",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 7,
-        "total_usd_equivalent": 1947.3,
-        "alert_count": 1
-      },
-      {
-        "account_number": "201202XXXXXX6022",
-        "individual_name": "541778XXXXXX4837",
-        "alert_date": "2026-10-26",
-        "transaction_frequency": 6,
-        "total_usd_equivalent": 1684.53,
-        "alert_count": 1
-      }
-    ],
-    "size_bytes": 26514,
-    "generated_at": "2026-11-06 12:02:16"
+    "size_bytes": 6153,
+    "generated_at": "2026-12-10 15:16:39"
   },
   "daily_report_visa_2026-11-08.xlsx": {
     "filename": "daily_report_visa_2026-11-08.xlsx",
     "card": "VISA",
     "date": "2026-11-08",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 5614,
-    "generated_at": "2026-11-09 14:01:56"
+    "flagged_individuals_count": 4,
+    "flagged_transactions_count": 18,
+    "total_usd_volume": 8203.35,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001842449",
+        "individual_name": "SANJEEV MISHRA",
+        "alert_date": "2026-11-08",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 3054.4,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002495470",
+        "individual_name": "AISHWARYA DWIVEDI",
+        "alert_date": "2026-11-08",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1847.05,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002523714",
+        "individual_name": "RAMESH YERRABALLI",
+        "alert_date": "2026-11-08",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1688.9,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000001774508",
+        "individual_name": "CHANDINI DUGAR",
+        "alert_date": "2026-11-08",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1613.0,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 8944,
+    "generated_at": "2026-12-10 15:16:44"
   },
-  "daily_report_pinelabs_2026-11-08.xlsx": {
-    "filename": "daily_report_pinelabs_2026-11-08.xlsx",
-    "card": "PINELABS",
-    "date": "2026-11-08",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6148,
-    "generated_at": "2026-11-09 14:01:56"
+  "daily_report_visa_2026-11-09.xlsx": {
+    "filename": "daily_report_visa_2026-11-09.xlsx",
+    "card": "VISA",
+    "date": "2026-11-09",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 4,
+    "total_usd_volume": 1940.47,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000000899205",
+        "individual_name": "VANESSA DSOUZA",
+        "alert_date": "2026-11-09",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1940.47,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 6958,
+    "generated_at": "2026-12-10 15:16:48"
   },
-  "daily_report_vegapay_2026-11-08.xlsx": {
-    "filename": "daily_report_vegapay_2026-11-08.xlsx",
-    "card": "VEGAPAY",
-    "date": "2026-11-08",
+  "daily_report_visa_2026-11-10.xlsx": {
+    "filename": "daily_report_visa_2026-11-10.xlsx",
+    "card": "VISA",
+    "date": "2026-11-10",
     "flagged_individuals_count": 0,
     "flagged_transactions_count": 0,
     "total_usd_volume": 0,
     "is_clean": true,
     "alerts": [],
-    "size_bytes": 6030,
-    "generated_at": "2026-11-09 14:01:57"
+    "size_bytes": 6153,
+    "generated_at": "2026-12-10 15:16:50"
+  },
+  "daily_report_visa_2026-11-11.xlsx": {
+    "filename": "daily_report_visa_2026-11-11.xlsx",
+    "card": "VISA",
+    "date": "2026-11-11",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6153,
+    "generated_at": "2026-12-10 15:16:52"
+  },
+  "daily_report_visa_2026-11-12.xlsx": {
+    "filename": "daily_report_visa_2026-11-12.xlsx",
+    "card": "VISA",
+    "date": "2026-11-12",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6154,
+    "generated_at": "2026-12-10 15:16:55"
+  },
+  "daily_report_visa_2026-11-13.xlsx": {
+    "filename": "daily_report_visa_2026-11-13.xlsx",
+    "card": "VISA",
+    "date": "2026-11-13",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6154,
+    "generated_at": "2026-12-10 15:16:56"
+  },
+  "daily_report_visa_2026-11-14.xlsx": {
+    "filename": "daily_report_visa_2026-11-14.xlsx",
+    "card": "VISA",
+    "date": "2026-11-14",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6154,
+    "generated_at": "2026-12-10 15:16:58"
+  },
+  "daily_report_visa_2026-11-15.xlsx": {
+    "filename": "daily_report_visa_2026-11-15.xlsx",
+    "card": "VISA",
+    "date": "2026-11-15",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6153,
+    "generated_at": "2026-12-10 15:17:01"
+  },
+  "daily_report_visa_2026-11-16.xlsx": {
+    "filename": "daily_report_visa_2026-11-16.xlsx",
+    "card": "VISA",
+    "date": "2026-11-16",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 5,
+    "total_usd_volume": 1673.65,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001804775",
+        "individual_name": "SEVAK SINGH",
+        "alert_date": "2026-11-16",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1673.65,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 6950,
+    "generated_at": "2026-12-10 15:17:03"
+  },
+  "daily_report_visa_2026-11-17.xlsx": {
+    "filename": "daily_report_visa_2026-11-17.xlsx",
+    "card": "VISA",
+    "date": "2026-11-17",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 7,
+    "total_usd_volume": 1988.56,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000002528035",
+        "individual_name": "VARSHA PANDEY",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 1988.56,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7159,
+    "generated_at": "2026-12-10 15:17:05"
+  },
+  "daily_report_visa_2026-11-18.xlsx": {
+    "filename": "daily_report_visa_2026-11-18.xlsx",
+    "card": "VISA",
+    "date": "2026-11-18",
+    "flagged_individuals_count": 2,
+    "flagged_transactions_count": 10,
+    "total_usd_volume": 3399.2,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001413274",
+        "individual_name": "JAGAN GUPTA",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1699.6,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000001413280",
+        "individual_name": "MUKTA GUPTA",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1699.6,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7476,
+    "generated_at": "2026-12-10 15:17:08"
   },
   "daily_report_visa_2026-11-19.xlsx": {
     "filename": "daily_report_visa_2026-11-19.xlsx",
     "card": "VISA",
     "date": "2026-11-19",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 5612,
-    "generated_at": "2026-11-20 13:15:42"
+    "flagged_individuals_count": 2,
+    "flagged_transactions_count": 12,
+    "total_usd_volume": 3646.2,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000002496395",
+        "individual_name": "HARI NAMPALLI",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1985.1,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000001805552",
+        "individual_name": "SMITHAS SMITHAS",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1661.1,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7877,
+    "generated_at": "2026-12-10 15:17:10"
   },
-  "daily_report_pinelabs_2026-11-19.xlsx": {
-    "filename": "daily_report_pinelabs_2026-11-19.xlsx",
-    "card": "PINELABS",
-    "date": "2026-11-19",
+  "daily_report_visa_2026-11-20.xlsx": {
+    "filename": "daily_report_visa_2026-11-20.xlsx",
+    "card": "VISA",
+    "date": "2026-11-20",
     "flagged_individuals_count": 0,
     "flagged_transactions_count": 0,
     "total_usd_volume": 0,
     "is_clean": true,
     "alerts": [],
-    "size_bytes": 6148,
-    "generated_at": "2026-11-20 13:15:43"
+    "size_bytes": 6153,
+    "generated_at": "2026-12-10 15:17:12"
   },
-  "daily_report_vegapay_2026-11-19.xlsx": {
-    "filename": "daily_report_vegapay_2026-11-19.xlsx",
-    "card": "VEGAPAY",
-    "date": "2026-11-19",
-    "flagged_individuals_count": 0,
-    "flagged_transactions_count": 0,
-    "total_usd_volume": 0,
-    "is_clean": true,
-    "alerts": [],
-    "size_bytes": 6028,
-    "generated_at": "2026-11-20 13:15:43"
+  "daily_report_visa_2026-11-21.xlsx": {
+    "filename": "daily_report_visa_2026-11-21.xlsx",
+    "card": "VISA",
+    "date": "2026-11-21",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 4,
+    "total_usd_volume": 1703.26,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001448970",
+        "individual_name": "SUPRATIK CHAKRABORTY",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1703.26,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 6987,
+    "generated_at": "2026-12-10 15:17:16"
+  },
+  "daily_report_visa_2026-11-22.xlsx": {
+    "filename": "daily_report_visa_2026-11-22.xlsx",
+    "card": "VISA",
+    "date": "2026-11-22",
+    "flagged_individuals_count": 2,
+    "flagged_transactions_count": 11,
+    "total_usd_volume": 5935.65,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000002499236",
+        "individual_name": "SINDHU DHANAPPANAVAR",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3975.68,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002535554",
+        "individual_name": "JYOTSNA THAKUR",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1959.97,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7997,
+    "generated_at": "2026-12-10 15:17:18"
+  },
+  "daily_report_visa_2026-11-23.xlsx": {
+    "filename": "daily_report_visa_2026-11-23.xlsx",
+    "card": "VISA",
+    "date": "2026-11-23",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 8,
+    "total_usd_volume": 1970.28,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000002525375",
+        "individual_name": "BHAWNA BHAWNA",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 1970.28,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7298,
+    "generated_at": "2026-12-10 15:17:22"
+  },
+  "daily_report_visa_2026-11-24.xlsx": {
+    "filename": "daily_report_visa_2026-11-24.xlsx",
+    "card": "VISA",
+    "date": "2026-11-24",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 6,
+    "total_usd_volume": 1970.28,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001819201",
+        "individual_name": "AMARJIT KAUR",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1970.28,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7038,
+    "generated_at": "2026-12-10 15:17:25"
   },
   "daily_report_visa_2026-11-25.xlsx": {
     "filename": "daily_report_visa_2026-11-25.xlsx",
@@ -593,20 +527,3056 @@
     "total_usd_volume": 0,
     "is_clean": true,
     "alerts": [],
-    "size_bytes": 5611,
-    "generated_at": "2026-11-26 11:39:15"
+    "size_bytes": 6153,
+    "generated_at": "2026-12-10 15:17:30"
   },
-  "daily_report_pinelabs_2026-11-25.xlsx": {
-    "filename": "daily_report_pinelabs_2026-11-25.xlsx",
-    "card": "PINELABS",
-    "date": "2026-11-25",
+  "daily_report_visa_2026-11-26.xlsx": {
+    "filename": "daily_report_visa_2026-11-26.xlsx",
+    "card": "VISA",
+    "date": "2026-11-26",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 4,
+    "total_usd_volume": 1987.99,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001412046",
+        "individual_name": "SATHEES RAJENDRAN",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1987.99,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 6949,
+    "generated_at": "2026-12-10 15:17:32"
+  },
+  "daily_report_visa_2026-11-27.xlsx": {
+    "filename": "daily_report_visa_2026-11-27.xlsx",
+    "card": "VISA",
+    "date": "2026-11-27",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 6,
+    "total_usd_volume": 1989.9,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001416258",
+        "individual_name": "AYUSH PATEL",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1989.9,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7053,
+    "generated_at": "2026-12-10 15:17:36"
+  },
+  "daily_report_visa_2026-11-28.xlsx": {
+    "filename": "daily_report_visa_2026-11-28.xlsx",
+    "card": "VISA",
+    "date": "2026-11-28",
     "flagged_individuals_count": 0,
     "flagged_transactions_count": 0,
     "total_usd_volume": 0,
     "is_clean": true,
     "alerts": [],
-    "size_bytes": 6147,
-    "generated_at": "2026-11-26 11:39:18"
+    "size_bytes": 6154,
+    "generated_at": "2026-12-10 15:17:54"
+  },
+  "daily_report_visa_2026-11-29.xlsx": {
+    "filename": "daily_report_visa_2026-11-29.xlsx",
+    "card": "VISA",
+    "date": "2026-11-29",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 5,
+    "total_usd_volume": 1969.5,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000002495421",
+        "individual_name": "NIHARIKA PUNDIR",
+        "alert_date": "2026-11-29",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1969.5,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 6943,
+    "generated_at": "2026-12-10 15:17:58"
+  },
+  "daily_report_visa_2026-11-30.xlsx": {
+    "filename": "daily_report_visa_2026-11-30.xlsx",
+    "card": "VISA",
+    "date": "2026-11-30",
+    "flagged_individuals_count": 3,
+    "flagged_transactions_count": 15,
+    "total_usd_volume": 5485.87,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001390871",
+        "individual_name": "RANDEEP JAUHAR",
+        "alert_date": "2026-11-30",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1997.65,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002495421",
+        "individual_name": "NIHARIKA PUNDIR",
+        "alert_date": "2026-11-30",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1840.02,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002527573",
+        "individual_name": "RIDDHI JAYSWAL",
+        "alert_date": "2026-11-30",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1648.2,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 8257,
+    "generated_at": "2026-12-10 15:18:04"
+  },
+  "daily_report_pinelabs_2026-09-03.xlsx": {
+    "filename": "daily_report_pinelabs_2026-09-03.xlsx",
+    "card": "PINELABS",
+    "date": "2026-09-03",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:18:29"
+  },
+  "daily_report_pinelabs_2026-09-04.xlsx": {
+    "filename": "daily_report_pinelabs_2026-09-04.xlsx",
+    "card": "PINELABS",
+    "date": "2026-09-04",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:18:31"
+  },
+  "daily_report_pinelabs_2026-09-24.xlsx": {
+    "filename": "daily_report_pinelabs_2026-09-24.xlsx",
+    "card": "PINELABS",
+    "date": "2026-09-24",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:18:34"
+  },
+  "daily_report_pinelabs_2026-09-25.xlsx": {
+    "filename": "daily_report_pinelabs_2026-09-25.xlsx",
+    "card": "PINELABS",
+    "date": "2026-09-25",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6738,
+    "generated_at": "2026-12-10 15:18:35"
+  },
+  "daily_report_pinelabs_2026-10-13.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-13.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-13",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:18:36"
+  },
+  "daily_report_pinelabs_2026-10-22.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-22.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-22",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6738,
+    "generated_at": "2026-12-10 15:18:38"
+  },
+  "daily_report_pinelabs_2026-10-24.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-24.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-24",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:18:39"
+  },
+  "daily_report_pinelabs_2026-10-25.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-25.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-25",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:18:40"
+  },
+  "daily_report_pinelabs_2026-10-26.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-26.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-26",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:18:41"
+  },
+  "daily_report_pinelabs_2026-10-27.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-27.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-27",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:18:45"
+  },
+  "daily_report_pinelabs_2026-10-28.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-28.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-28",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:18:46"
+  },
+  "daily_report_pinelabs_2026-10-29.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-29.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-29",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6738,
+    "generated_at": "2026-12-10 15:18:48"
+  },
+  "daily_report_pinelabs_2026-10-30.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-30.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-30",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 4,
+    "total_usd_volume": 4014.5,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX5268",
+        "alert_date": "2026-10-30",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4014.5,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 8263,
+    "generated_at": "2026-12-10 15:18:49"
+  },
+  "daily_report_pinelabs_2026-10-31.xlsx": {
+    "filename": "daily_report_pinelabs_2026-10-31.xlsx",
+    "card": "PINELABS",
+    "date": "2026-10-31",
+    "flagged_individuals_count": 6,
+    "flagged_transactions_count": 37,
+    "total_usd_volume": 22656.36,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX6324",
+        "alert_date": "2026-10-31",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 6383.41,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX7851",
+        "alert_date": "2026-10-31",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 3873.97,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX6250",
+        "alert_date": "2026-10-31",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 3745.17,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX2044",
+        "alert_date": "2026-10-31",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3203.92,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX1788",
+        "alert_date": "2026-10-31",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3177.08,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX6044",
+        "alert_date": "2026-10-31",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2272.81,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 18060,
+    "generated_at": "2026-12-10 15:18:53"
+  },
+  "daily_report_pinelabs_2026-11-01.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-01.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-01",
+    "flagged_individuals_count": 10,
+    "flagged_transactions_count": 64,
+    "total_usd_volume": 31766.71,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX3024",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 14,
+        "total_usd_equivalent": 5708.97,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX1292",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 4058.96,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX7622",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3703.88,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX4154",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3286.12,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX7918",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3158.62,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX1729",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3152.68,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX9766",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2670.71,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX9932",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2585.68,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX0022",
+        "individual_name": "541778XXXXXX7878",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1862.85,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX6235",
+        "alert_date": "2026-11-01",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1578.24,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 26039,
+    "generated_at": "2026-12-10 15:18:56"
+  },
+  "daily_report_pinelabs_2026-11-02.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-02.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-02",
+    "flagged_individuals_count": 8,
+    "flagged_transactions_count": 47,
+    "total_usd_volume": 19750.2,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX3157",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 3882.55,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX9653",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3387.0,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX4830",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3088.77,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX3034",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 2496.72,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX5488",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1921.89,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX8811",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1756.67,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX6873",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1620.21,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX0022",
+        "individual_name": "541778XXXXXX2618",
+        "alert_date": "2026-11-02",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1596.39,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 21142,
+    "generated_at": "2026-12-10 16:08:03"
+  },
+  "daily_report_pinelabs_2026-11-03.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-03.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-03",
+    "flagged_individuals_count": 7,
+    "flagged_transactions_count": 47,
+    "total_usd_volume": 24509.27,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX5150",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 7271.03,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX3096",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 4090.17,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX9711",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 3586.91,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX0914",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 3270.11,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX2930",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2321.7,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX9246",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 2006.22,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX1729",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1963.13,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 20932,
+    "generated_at": "2026-12-10 15:19:09"
+  },
+  "daily_report_pinelabs_2026-11-04.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-04.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-04",
+    "flagged_individuals_count": 10,
+    "flagged_transactions_count": 77,
+    "total_usd_volume": 30350.54,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX5929",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 15,
+        "total_usd_equivalent": 6925.76,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX1776",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 3863.01,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX2976",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 3536.24,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX7855",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 3263.03,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX9315",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2797.54,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX4634",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2364.29,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX8918",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2049.55,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX9638",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2047.72,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX2699",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1791.2,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX3586",
+        "alert_date": "2026-11-04",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1712.2,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 29197,
+    "generated_at": "2026-12-10 15:19:19"
+  },
+  "daily_report_pinelabs_2026-11-05.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-05.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-05",
+    "flagged_individuals_count": 6,
+    "flagged_transactions_count": 41,
+    "total_usd_volume": 14748.26,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX4387",
+        "alert_date": "2026-11-05",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3176.67,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX5131",
+        "alert_date": "2026-11-05",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3008.5,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX9455",
+        "alert_date": "2026-11-05",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2568.59,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX6499",
+        "alert_date": "2026-11-05",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2353.23,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX8978",
+        "alert_date": "2026-11-05",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1831.05,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX6535",
+        "alert_date": "2026-11-05",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 1810.22,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 18924,
+    "generated_at": "2026-12-10 15:19:25"
+  },
+  "daily_report_pinelabs_2026-11-06.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-06.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-06",
+    "flagged_individuals_count": 4,
+    "flagged_transactions_count": 30,
+    "total_usd_volume": 11564.55,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX6857",
+        "alert_date": "2026-11-06",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 3287.94,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX8522",
+        "alert_date": "2026-11-06",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 3222.19,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX2901",
+        "alert_date": "2026-11-06",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3047.83,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX8289",
+        "alert_date": "2026-11-06",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2006.59,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 15932,
+    "generated_at": "2026-12-10 15:19:34"
+  },
+  "daily_report_pinelabs_2026-11-07.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-07.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-07",
+    "flagged_individuals_count": 5,
+    "flagged_transactions_count": 34,
+    "total_usd_volume": 11711.62,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX9526",
+        "alert_date": "2026-11-07",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2865.05,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX8966",
+        "alert_date": "2026-11-07",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2619.14,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX8093",
+        "alert_date": "2026-11-07",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2597.85,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX9601",
+        "alert_date": "2026-11-07",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1921.82,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX3422",
+        "alert_date": "2026-11-07",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 1707.76,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 17365,
+    "generated_at": "2026-12-10 15:19:45"
+  },
+  "daily_report_pinelabs_2026-11-08.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-08.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-08",
+    "flagged_individuals_count": 4,
+    "flagged_transactions_count": 32,
+    "total_usd_volume": 10957.11,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX2517",
+        "alert_date": "2026-11-08",
+        "transaction_frequency": 16,
+        "total_usd_equivalent": 3942.64,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX5343",
+        "alert_date": "2026-11-08",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3442.19,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX3348",
+        "alert_date": "2026-11-08",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1987.67,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX0595",
+        "alert_date": "2026-11-08",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1584.61,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 16468,
+    "generated_at": "2026-12-10 15:19:52"
+  },
+  "daily_report_pinelabs_2026-11-09.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-09.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-09",
+    "flagged_individuals_count": 5,
+    "flagged_transactions_count": 36,
+    "total_usd_volume": 14877.19,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX1331",
+        "alert_date": "2026-11-09",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 5666.03,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX5467",
+        "alert_date": "2026-11-09",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 3178.59,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX8022",
+        "individual_name": "541778XXXXXX0552",
+        "alert_date": "2026-11-09",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2364.8,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX9263",
+        "alert_date": "2026-11-09",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1996.59,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX6915",
+        "alert_date": "2026-11-09",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 1671.18,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 17206,
+    "generated_at": "2026-12-10 15:19:54"
+  },
+  "daily_report_pinelabs_2026-11-10.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-10.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-10",
+    "flagged_individuals_count": 4,
+    "flagged_transactions_count": 27,
+    "total_usd_volume": 9643.12,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX6613",
+        "alert_date": "2026-11-10",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 3577.43,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX1331",
+        "alert_date": "2026-11-10",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 2201.2,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX0735",
+        "alert_date": "2026-11-10",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2129.79,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX8323",
+        "alert_date": "2026-11-10",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1734.7,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 14789,
+    "generated_at": "2026-12-10 15:20:01"
+  },
+  "daily_report_pinelabs_2026-11-11.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-11.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-11",
+    "flagged_individuals_count": 2,
+    "flagged_transactions_count": 17,
+    "total_usd_volume": 5833.58,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX2713",
+        "alert_date": "2026-11-11",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 3881.04,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX0022",
+        "individual_name": "541778XXXXXX0918",
+        "alert_date": "2026-11-11",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 1952.54,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 11990,
+    "generated_at": "2026-12-10 15:20:08"
+  },
+  "daily_report_pinelabs_2026-11-12.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-12.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-12",
+    "flagged_individuals_count": 6,
+    "flagged_transactions_count": 33,
+    "total_usd_volume": 15127.63,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX5235",
+        "alert_date": "2026-11-12",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 4290.36,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX0022",
+        "individual_name": "541778XXXXXX9431",
+        "alert_date": "2026-11-12",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3086.41,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX4105",
+        "alert_date": "2026-11-12",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2353.92,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX6762",
+        "alert_date": "2026-11-12",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2129.46,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX1921",
+        "alert_date": "2026-11-12",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1759.41,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX3471",
+        "alert_date": "2026-11-12",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1508.07,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 16920,
+    "generated_at": "2026-12-10 15:20:13"
+  },
+  "daily_report_pinelabs_2026-11-13.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-13.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-13",
+    "flagged_individuals_count": 5,
+    "flagged_transactions_count": 37,
+    "total_usd_volume": 11911.16,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX8010",
+        "alert_date": "2026-11-13",
+        "transaction_frequency": 17,
+        "total_usd_equivalent": 3363.86,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX9399",
+        "alert_date": "2026-11-13",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2285.93,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX1455",
+        "alert_date": "2026-11-13",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2133.65,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX4807",
+        "alert_date": "2026-11-13",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2080.67,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX3132",
+        "alert_date": "2026-11-13",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2047.05,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 17716,
+    "generated_at": "2026-12-10 15:20:24"
+  },
+  "daily_report_pinelabs_2026-11-14.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-14.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-14",
+    "flagged_individuals_count": 6,
+    "flagged_transactions_count": 52,
+    "total_usd_volume": 20690.18,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX6903",
+        "alert_date": "2026-11-14",
+        "transaction_frequency": 16,
+        "total_usd_equivalent": 8744.71,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX8176",
+        "alert_date": "2026-11-14",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2965.46,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX8538",
+        "alert_date": "2026-11-14",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2866.35,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX7042",
+        "alert_date": "2026-11-14",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2328.66,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX9571",
+        "alert_date": "2026-11-14",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1901.64,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX2951",
+        "alert_date": "2026-11-14",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 1883.36,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 22051,
+    "generated_at": "2026-12-10 15:20:36"
+  },
+  "daily_report_pinelabs_2026-11-15.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-15.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-15",
+    "flagged_individuals_count": 7,
+    "flagged_transactions_count": 47,
+    "total_usd_volume": 21162.16,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX0186",
+        "alert_date": "2026-11-15",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 4530.94,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX9857",
+        "alert_date": "2026-11-15",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 4329.99,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX2351",
+        "alert_date": "2026-11-15",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 2987.76,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX5798",
+        "alert_date": "2026-11-15",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2638.52,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX4841",
+        "alert_date": "2026-11-15",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2350.91,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX8637",
+        "alert_date": "2026-11-15",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2243.5,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX1259",
+        "alert_date": "2026-11-15",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2080.54,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 21569,
+    "generated_at": "2026-12-10 15:21:08"
+  },
+  "daily_report_pinelabs_2026-11-16.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-16.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-16",
+    "flagged_individuals_count": 8,
+    "flagged_transactions_count": 51,
+    "total_usd_volume": 22727.09,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX4387",
+        "alert_date": "2026-11-16",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 4812.5,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX3148",
+        "alert_date": "2026-11-16",
+        "transaction_frequency": 12,
+        "total_usd_equivalent": 3865.71,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX3975",
+        "alert_date": "2026-11-16",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3231.07,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX5060",
+        "alert_date": "2026-11-16",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2740.89,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX8297",
+        "alert_date": "2026-11-16",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 2315.45,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX1656",
+        "alert_date": "2026-11-16",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2119.86,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX6902",
+        "alert_date": "2026-11-16",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1960.99,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX8022",
+        "individual_name": "541778XXXXXX6202",
+        "alert_date": "2026-11-16",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1680.62,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 21786,
+    "generated_at": "2026-12-10 15:21:41"
+  },
+  "daily_report_pinelabs_2026-11-17.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-17.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-17",
+    "flagged_individuals_count": 12,
+    "flagged_transactions_count": 100,
+    "total_usd_volume": 40827.16,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX2167",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 6759.02,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX4543",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 14,
+        "total_usd_equivalent": 5815.0,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX5608",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 13,
+        "total_usd_equivalent": 4724.9,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX9711",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 3726.68,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX8895",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 3339.67,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX6078",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 3171.78,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX7275",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 12,
+        "total_usd_equivalent": 3053.77,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX9386",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2625.99,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX8671",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2131.54,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX1896",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1955.5,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX6775",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1784.02,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX1335",
+        "alert_date": "2026-11-17",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1739.29,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 35776,
+    "generated_at": "2026-12-10 15:22:26"
+  },
+  "daily_report_pinelabs_2026-11-18.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-18.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-18",
+    "flagged_individuals_count": 12,
+    "flagged_transactions_count": 78,
+    "total_usd_volume": 43614.74,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX2373",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 8183.17,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX9105",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 4484.89,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX3896",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 4373.61,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX0371",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 3809.28,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX1284",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3708.56,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX6597",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 3523.18,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX0355",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 3207.89,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX0131",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2882.65,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX7831",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2714.25,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX9320",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2623.75,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX0161",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2191.39,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX8022",
+        "individual_name": "541778XXXXXX4358",
+        "alert_date": "2026-11-18",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1912.12,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 29817,
+    "generated_at": "2026-12-10 15:22:53"
+  },
+  "daily_report_pinelabs_2026-11-19.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-19.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-19",
+    "flagged_individuals_count": 10,
+    "flagged_transactions_count": 72,
+    "total_usd_volume": 36959.36,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX9667",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 15,
+        "total_usd_equivalent": 7856.39,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX0609",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 4734.78,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX5016",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 4558.45,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX2895",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 4555.89,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX2927",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3557.5,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX5106",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 3112.23,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX1511",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2707.46,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX0096",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2376.94,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX8132",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1784.08,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX0876",
+        "alert_date": "2026-11-19",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1715.64,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 28307,
+    "generated_at": "2026-12-10 15:23:22"
+  },
+  "daily_report_pinelabs_2026-11-20.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-20.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-20",
+    "flagged_individuals_count": 8,
+    "flagged_transactions_count": 69,
+    "total_usd_volume": 37618.05,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX0073",
+        "alert_date": "2026-11-20",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 6748.01,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX4962",
+        "alert_date": "2026-11-20",
+        "transaction_frequency": 15,
+        "total_usd_equivalent": 6345.14,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX6392",
+        "alert_date": "2026-11-20",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 5908.13,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX0872",
+        "alert_date": "2026-11-20",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 5430.5,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX0269",
+        "alert_date": "2026-11-20",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 4467.55,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX9500",
+        "alert_date": "2026-11-20",
+        "transaction_frequency": 12,
+        "total_usd_equivalent": 4308.84,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX0313",
+        "alert_date": "2026-11-20",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2481.41,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX0022",
+        "individual_name": "541778XXXXXX2366",
+        "alert_date": "2026-11-20",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1928.47,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 27022,
+    "generated_at": "2026-12-10 15:23:46"
+  },
+  "daily_report_pinelabs_2026-11-21.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-21.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-21",
+    "flagged_individuals_count": 17,
+    "flagged_transactions_count": 157,
+    "total_usd_volume": 66483.27,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX6242",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 17,
+        "total_usd_equivalent": 6887.48,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX8745",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 6366.04,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX5814",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 6162.46,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX2369",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 13,
+        "total_usd_equivalent": 5809.33,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX1285",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 16,
+        "total_usd_equivalent": 4877.99,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX3706",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 4400.58,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX0511",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 4190.11,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX1150",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 4097.42,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX4329",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 18,
+        "total_usd_equivalent": 3907.91,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX0073",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3607.7,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX2088",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 2930.76,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX3459",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 2925.58,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX8022",
+        "individual_name": "541778XXXXXX3830",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2283.09,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX9098",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2187.99,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX2356",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2045.74,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX1099",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 1956.0,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX3517",
+        "alert_date": "2026-11-21",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1847.09,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 53036,
+    "generated_at": "2026-12-10 15:24:04"
+  },
+  "daily_report_pinelabs_2026-11-22.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-22.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-22",
+    "flagged_individuals_count": 10,
+    "flagged_transactions_count": 85,
+    "total_usd_volume": 25934.66,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX9063",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 4751.23,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX2878",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2977.26,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX2617",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2821.59,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX8196",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 19,
+        "total_usd_equivalent": 2795.98,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX4089",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 13,
+        "total_usd_equivalent": 2708.98,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX5652",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2226.08,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX0095",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2198.17,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX1653",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 1913.97,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX1764",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 1904.91,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX5438",
+        "alert_date": "2026-11-22",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1636.49,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 31227,
+    "generated_at": "2026-12-10 15:24:32"
+  },
+  "daily_report_pinelabs_2026-11-23.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-23.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-23",
+    "flagged_individuals_count": 15,
+    "flagged_transactions_count": 104,
+    "total_usd_volume": 41826.08,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX5433",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 13,
+        "total_usd_equivalent": 6930.21,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX8022",
+        "individual_name": "541778XXXXXX6137",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 4212.0,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX1632",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 3959.26,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX8842",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3909.45,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX4778",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 3795.41,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX9063",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 2707.85,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX2556",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2327.0,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX1204",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2230.79,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX0245",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1871.93,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX2613",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1789.76,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX0022",
+        "individual_name": "541778XXXXXX1692",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 12,
+        "total_usd_equivalent": 1770.08,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX9993",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1669.55,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX7885",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1602.59,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX7057",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1541.88,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX4072",
+        "alert_date": "2026-11-23",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1508.32,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 36883,
+    "generated_at": "2026-12-10 15:24:57"
+  },
+  "daily_report_pinelabs_2026-11-24.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-24.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-24",
+    "flagged_individuals_count": 13,
+    "flagged_transactions_count": 79,
+    "total_usd_volume": 39711.01,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX6296",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 5047.32,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX5830",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 4725.9,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX0123",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 3403.5,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX6848",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3097.53,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX2640",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 3095.89,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX7405",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3010.0,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX9124",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2853.35,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX5614",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 2844.14,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX3850",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2747.58,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX4092",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2629.93,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX6536",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 2429.46,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX4205",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2201.88,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX8022",
+        "individual_name": "541778XXXXXX3995",
+        "alert_date": "2026-11-24",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1624.53,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 30232,
+    "generated_at": "2026-12-10 15:25:32"
+  },
+  "daily_report_pinelabs_2026-11-25.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-25.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-25",
+    "flagged_individuals_count": 12,
+    "flagged_transactions_count": 82,
+    "total_usd_volume": 41812.97,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX5846",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 13,
+        "total_usd_equivalent": 5652.89,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX2928",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 5528.87,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX5099",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 5209.72,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX4882",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 5087.06,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX9034",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 4815.18,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX8214",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2931.51,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX5300",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2758.53,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX2624",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 2344.56,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX4216",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2061.89,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX1411",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2007.76,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX8022",
+        "individual_name": "541778XXXXXX0819",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1707.91,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX1707",
+        "alert_date": "2026-11-25",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1707.09,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 30740,
+    "generated_at": "2026-12-10 15:26:02"
+  },
+  "daily_report_pinelabs_2026-11-26.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-26.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-26",
+    "flagged_individuals_count": 13,
+    "flagged_transactions_count": 98,
+    "total_usd_volume": 47751.27,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX9585",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 5158.58,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX5099",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 4978.0,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX3686",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 12,
+        "total_usd_equivalent": 4954.98,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX5084",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 4557.7,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX2010",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 4447.3,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX1331",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 4386.83,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX0681",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 9,
+        "total_usd_equivalent": 4276.66,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX8678",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 13,
+        "total_usd_equivalent": 4055.92,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX8994",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2855.19,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX1712",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2262.02,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX8022",
+        "individual_name": "541778XXXXXX1403",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2113.74,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX7939",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 1974.25,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX8507",
+        "alert_date": "2026-11-26",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1730.1,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 35592,
+    "generated_at": "2026-12-10 15:26:58"
+  },
+  "daily_report_pinelabs_2026-11-27.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-27.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-27",
+    "flagged_individuals_count": 10,
+    "flagged_transactions_count": 72,
+    "total_usd_volume": 33107.49,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX8678",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 16,
+        "total_usd_equivalent": 4855.87,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX9022",
+        "individual_name": "541778XXXXXX3059",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 10,
+        "total_usd_equivalent": 4187.54,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX8859",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 4000.56,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX7314",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 3987.47,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX1580",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3377.15,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX1080",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2959.23,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX9372",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2948.16,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX4943",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2693.65,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX8479",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2581.86,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX8364",
+        "alert_date": "2026-11-27",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1516.0,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 28320,
+    "generated_at": "2026-12-10 15:28:11"
+  },
+  "daily_report_pinelabs_2026-11-28.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-28.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-28",
+    "flagged_individuals_count": 13,
+    "flagged_transactions_count": 88,
+    "total_usd_volume": 45710.66,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX2945",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 11,
+        "total_usd_equivalent": 10101.43,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX9518",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 5398.27,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX0022",
+        "individual_name": "541778XXXXXX4911",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 5054.39,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX2803",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 4208.81,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX6481",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 4144.36,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX3321",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2863.3,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX3022",
+        "individual_name": "541778XXXXXX9372",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 2804.42,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX8895",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2167.24,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX3022",
+        "individual_name": "541778XXXXXX9072",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2043.17,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX7022",
+        "individual_name": "541778XXXXXX2845",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 2036.56,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX2364",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1751.77,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX2659",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1588.04,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX5622",
+        "alert_date": "2026-11-28",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1548.9,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 32935,
+    "generated_at": "2026-12-10 15:28:53"
+  },
+  "daily_report_pinelabs_2026-11-29.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-29.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-29",
+    "flagged_individuals_count": 5,
+    "flagged_transactions_count": 27,
+    "total_usd_volume": 11651.77,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX5994",
+        "alert_date": "2026-11-29",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 3198.7,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX3755",
+        "alert_date": "2026-11-29",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2732.66,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX8719",
+        "alert_date": "2026-11-29",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2184.82,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX6820",
+        "alert_date": "2026-11-29",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1988.04,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX9610",
+        "alert_date": "2026-11-29",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1547.55,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 15596,
+    "generated_at": "2026-12-10 15:29:35"
+  },
+  "daily_report_pinelabs_2026-11-30.xlsx": {
+    "filename": "daily_report_pinelabs_2026-11-30.xlsx",
+    "card": "PINELABS",
+    "date": "2026-11-30",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6737,
+    "generated_at": "2026-12-10 15:29:55"
+  },
+  "daily_report_vegapay_2026-10-01.xlsx": {
+    "filename": "daily_report_vegapay_2026-10-01.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-10-01",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:39"
+  },
+  "daily_report_vegapay_2026-10-29.xlsx": {
+    "filename": "daily_report_vegapay_2026-10-29.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-10-29",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:40"
+  },
+  "daily_report_vegapay_2026-10-30.xlsx": {
+    "filename": "daily_report_vegapay_2026-10-30.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-10-30",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:42"
+  },
+  "daily_report_vegapay_2026-10-31.xlsx": {
+    "filename": "daily_report_vegapay_2026-10-31.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-10-31",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:44"
+  },
+  "daily_report_vegapay_2026-11-01.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-01.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-01",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:49"
+  },
+  "daily_report_vegapay_2026-11-02.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-02.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-02",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 16:08:03"
+  },
+  "daily_report_vegapay_2026-11-03.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-03.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-03",
+    "flagged_individuals_count": 1,
+    "flagged_transactions_count": 4,
+    "total_usd_volume": 1548.73,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "1000000000000040",
+        "individual_name": "JODIN GEORGE",
+        "alert_date": "2026-11-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1548.73,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 8152,
+    "generated_at": "2026-12-10 15:30:50"
+  },
+  "daily_report_vegapay_2026-11-04.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-04.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-04",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:51"
+  },
+  "daily_report_vegapay_2026-11-05.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-05.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-05",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:51"
+  },
+  "daily_report_vegapay_2026-11-06.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-06.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-06",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:53"
+  },
+  "daily_report_vegapay_2026-11-07.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-07.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-07",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:54"
+  },
+  "daily_report_vegapay_2026-11-08.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-08.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-08",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:55"
+  },
+  "daily_report_vegapay_2026-11-09.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-09.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-09",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:55"
+  },
+  "daily_report_vegapay_2026-11-10.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-10.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-10",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:55"
+  },
+  "daily_report_vegapay_2026-11-11.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-11.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-11",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:56"
+  },
+  "daily_report_vegapay_2026-11-12.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-12.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-12",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:56"
+  },
+  "daily_report_vegapay_2026-11-13.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-13.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-13",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:57"
+  },
+  "daily_report_vegapay_2026-11-14.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-14.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-14",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:58"
+  },
+  "daily_report_vegapay_2026-11-15.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-15.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-15",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:58"
+  },
+  "daily_report_vegapay_2026-11-16.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-16.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-16",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:58"
+  },
+  "daily_report_vegapay_2026-11-17.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-17.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-17",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:59"
+  },
+  "daily_report_vegapay_2026-11-18.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-18.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-18",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:30:59"
+  },
+  "daily_report_vegapay_2026-11-19.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-19.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-19",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6615,
+    "generated_at": "2026-12-10 15:31:00"
+  },
+  "daily_report_vegapay_2026-11-20.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-20.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-20",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:31:01"
+  },
+  "daily_report_vegapay_2026-11-21.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-21.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-21",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:31:01"
+  },
+  "daily_report_vegapay_2026-11-22.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-22.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-22",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6615,
+    "generated_at": "2026-12-10 15:31:02"
+  },
+  "daily_report_vegapay_2026-11-23.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-23.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-23",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6615,
+    "generated_at": "2026-12-10 15:31:02"
+  },
+  "daily_report_vegapay_2026-11-24.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-24.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-24",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6615,
+    "generated_at": "2026-12-10 15:31:03"
   },
   "daily_report_vegapay_2026-11-25.xlsx": {
     "filename": "daily_report_vegapay_2026-11-25.xlsx",
@@ -617,7 +3587,376 @@
     "total_usd_volume": 0,
     "is_clean": true,
     "alerts": [],
-    "size_bytes": 6027,
-    "generated_at": "2026-11-26 11:39:21"
+    "size_bytes": 6615,
+    "generated_at": "2026-12-10 15:31:04"
+  },
+  "daily_report_vegapay_2026-11-26.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-26.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-26",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:31:07"
+  },
+  "daily_report_vegapay_2026-11-27.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-27.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-27",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6615,
+    "generated_at": "2026-12-10 15:31:09"
+  },
+  "daily_report_vegapay_2026-11-28.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-28.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-28",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 15:31:09"
+  },
+  "daily_report_vegapay_2026-11-29.xlsx": {
+    "filename": "daily_report_vegapay_2026-11-29.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-11-29",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6615,
+    "generated_at": "2026-12-10 15:31:10"
+  },
+  "daily_report_visa_2026-12-02.xlsx": {
+    "filename": "daily_report_visa_2026-12-02.xlsx",
+    "card": "VISA",
+    "date": "2026-12-02",
+    "flagged_individuals_count": 4,
+    "flagged_transactions_count": 18,
+    "total_usd_volume": 16392.85,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001805763",
+        "individual_name": "PRATIK AMBRE",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4801.92,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002524505",
+        "individual_name": "FARAMROZ IRANI",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 4801.92,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002524510",
+        "individual_name": "AMIT ROPALEKAR",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 4801.92,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000001412046",
+        "individual_name": "SATHEES RAJENDRAN",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1987.09,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 8618,
+    "generated_at": "2026-12-10 17:00:45"
+  },
+  "daily_report_pinelabs_2026-12-02.xlsx": {
+    "filename": "daily_report_pinelabs_2026-12-02.xlsx",
+    "card": "PINELABS",
+    "date": "2026-12-02",
+    "flagged_individuals_count": 6,
+    "flagged_transactions_count": 34,
+    "total_usd_volume": 20011.84,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX8875",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 7,
+        "total_usd_equivalent": 5158.0,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX0057",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 3939.88,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX2648",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3906.4,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX1022",
+        "individual_name": "541778XXXXXX5594",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2789.88,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX1022",
+        "individual_name": "541778XXXXXX7464",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2558.87,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX6774",
+        "alert_date": "2026-12-02",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1658.81,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 17456,
+    "generated_at": "2026-12-10 17:00:46"
+  },
+  "daily_report_vegapay_2026-12-02.xlsx": {
+    "filename": "daily_report_vegapay_2026-12-02.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-12-02",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6617,
+    "generated_at": "2026-12-10 17:00:47"
+  },
+  "daily_report_visa_2026-12-01.xlsx": {
+    "filename": "daily_report_visa_2026-12-01.xlsx",
+    "card": "VISA",
+    "date": "2026-12-01",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6152,
+    "generated_at": "2026-12-10 17:00:38"
+  },
+  "daily_report_pinelabs_2026-12-01.xlsx": {
+    "filename": "daily_report_pinelabs_2026-12-01.xlsx",
+    "card": "PINELABS",
+    "date": "2026-12-01",
+    "flagged_individuals_count": 9,
+    "flagged_transactions_count": 46,
+    "total_usd_volume": 18672.84,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "250602XXXXXX7022",
+        "individual_name": "541778XXXXXX5798",
+        "alert_date": "2026-12-01",
+        "transaction_frequency": 8,
+        "total_usd_equivalent": 4220.48,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX7022",
+        "individual_name": "541778XXXXXX5483",
+        "alert_date": "2026-12-01",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 2021.07,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX9022",
+        "individual_name": "541778XXXXXX2108",
+        "alert_date": "2026-12-01",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 1955.49,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX5022",
+        "individual_name": "541778XXXXXX2837",
+        "alert_date": "2026-12-01",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1942.35,
+        "alert_count": 1
+      },
+      {
+        "account_number": "230510XXXXXX1022",
+        "individual_name": "541778XXXXXX8323",
+        "alert_date": "2026-12-01",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1935.51,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX5941",
+        "alert_date": "2026-12-01",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1800.69,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX2022",
+        "individual_name": "541778XXXXXX2278",
+        "alert_date": "2026-12-01",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1736.31,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX4022",
+        "individual_name": "541778XXXXXX4962",
+        "alert_date": "2026-12-01",
+        "transaction_frequency": 5,
+        "total_usd_equivalent": 1558.35,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX5022",
+        "individual_name": "541778XXXXXX5634",
+        "alert_date": "2026-12-01",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 1502.59,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 20762,
+    "generated_at": "2026-12-10 17:00:39"
+  },
+  "daily_report_vegapay_2026-12-01.xlsx": {
+    "filename": "daily_report_vegapay_2026-12-01.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-12-01",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6616,
+    "generated_at": "2026-12-10 17:00:40"
+  },
+  "daily_report_visa_2026-12-03.xlsx": {
+    "filename": "daily_report_visa_2026-12-03.xlsx",
+    "card": "VISA",
+    "date": "2026-12-03",
+    "flagged_individuals_count": 3,
+    "flagged_transactions_count": 12,
+    "total_usd_volume": 14366.04,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "P000000000001805763",
+        "individual_name": "PRATIK AMBRE",
+        "alert_date": "2026-12-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4788.68,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002524505",
+        "individual_name": "FARAMROZ IRANI",
+        "alert_date": "2026-12-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4788.68,
+        "alert_count": 1
+      },
+      {
+        "account_number": "P000000000002524510",
+        "individual_name": "AMIT ROPALEKAR",
+        "alert_date": "2026-12-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 4788.68,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 7716,
+    "generated_at": "2026-12-10 17:01:21"
+  },
+  "daily_report_pinelabs_2026-12-03.xlsx": {
+    "filename": "daily_report_pinelabs_2026-12-03.xlsx",
+    "card": "PINELABS",
+    "date": "2026-12-03",
+    "flagged_individuals_count": 4,
+    "flagged_transactions_count": 30,
+    "total_usd_volume": 11264.46,
+    "is_clean": false,
+    "alerts": [
+      {
+        "account_number": "210415XXXXXX9022",
+        "individual_name": "541778XXXXXX2690",
+        "alert_date": "2026-12-03",
+        "transaction_frequency": 14,
+        "total_usd_equivalent": 3821.98,
+        "alert_count": 1
+      },
+      {
+        "account_number": "210415XXXXXX5022",
+        "individual_name": "541778XXXXXX1628",
+        "alert_date": "2026-12-03",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 3092.84,
+        "alert_count": 1
+      },
+      {
+        "account_number": "201202XXXXXX6022",
+        "individual_name": "541778XXXXXX0014",
+        "alert_date": "2026-12-03",
+        "transaction_frequency": 6,
+        "total_usd_equivalent": 2275.9,
+        "alert_count": 1
+      },
+      {
+        "account_number": "250602XXXXXX3022",
+        "individual_name": "541778XXXXXX6871",
+        "alert_date": "2026-12-03",
+        "transaction_frequency": 4,
+        "total_usd_equivalent": 2073.74,
+        "alert_count": 1
+      }
+    ],
+    "size_bytes": 16256,
+    "generated_at": "2026-12-10 17:01:22"
+  },
+  "daily_report_vegapay_2026-12-03.xlsx": {
+    "filename": "daily_report_vegapay_2026-12-03.xlsx",
+    "card": "VEGAPAY",
+    "date": "2026-12-03",
+    "flagged_individuals_count": 0,
+    "flagged_transactions_count": 0,
+    "total_usd_volume": 0,
+    "is_clean": true,
+    "alerts": [],
+    "size_bytes": 6617,
+    "generated_at": "2026-12-10 17:02:45"
   }
 }

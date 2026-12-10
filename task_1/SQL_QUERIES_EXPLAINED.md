@@ -371,10 +371,19 @@ GO
 
 ---
 
+## 4. Dynamic Previous-Day Default & 3-Day Consecutive Watchlist (`Section 4`)
+
+- **Dynamic Previous Day (`@*TargetDate = NULL`)**: Queries 1A/1B, 2A/2B, and 3A/3B default to `CAST(DATEADD(DAY, -1, SYSDATETIMEOFFSET() AT TIME ZONE 'India Standard Time') AS DATE)` when the target date parameter is left `NULL`, matching the Python scheduler's `Asia/Kolkata` previous-day window.
+- **Consecutive Back-to-Back Streak Detection (`4A`, `4B`, `4C`)**:
+  - Uses the islands-and-gaps pattern `DATEADD(DAY, -ROW_NUMBER() OVER (PARTITION BY account_number ORDER BY alert_date), alert_date) AS streak_group` over distinct daily alerts.
+  - Consecutive calendar days—including month/year boundaries (`2026-11-29` → `2026-11-30` → `2026-12-01`)—map to the same `streak_group`, and `HAVING MAX(streak_length) >= @ConsecutiveThreshold` (default `3`) excludes non-consecutive gap alerts just like `AlertLedger.compute_consecutive_streaks()`.
+
+---
+
 ## Backend Integration Notes (`SQLDatabaseProvider`)
 
-1. **Application Connector**: These table names (`[dbo].[visa_spend]`, `[dbo].[pinelabs_spend]`, `[dbo].[vegapay_spend]`) and `TRY_CONVERT` date expressions are mirrored in [`app/services/data_provider.py`](../app/services/data_provider.py) inside `SQLDatabaseProvider`. Setting `CARDLYZE_DATA_PROVIDER=sql` switches the automated Python engine from Excel simulation to live MS SQL Server queries.
-2. **PineLabs / Vegapay Timestamp Strings**: Note that Queries 2A/2B/3A/3B in `tms_atm_task1_queries.sql` wrap `[Transaction Date]` with `LEFT([Transaction Date], 10)` for style `103` (`DD/MM/YYYY`), while `SQLDatabaseProvider` passes `[Transaction Date]` directly to `TRY_CONVERT(DATE, ..., 103)` / `105`. Verify against your production column types (`DATETIME` vs `VARCHAR`) during RDS onboarding.
+1. **Application Connector**: These table names (`[dbo].[visa_spend]`, `[dbo].[pinelabs_spend]`, `[dbo].[vegapay_spend]`) and `TRY_CONVERT` date expressions are mirrored in [`app/services/data_provider.py`](../app/services/data_provider.py) inside `SQLDatabaseProvider` (using `sqlalchemy.text()` parameterized queries and `LEFT(LTRIM(RTRIM(CAST([Transaction Date] AS VARCHAR(30)))), 10)` to handle both `DATETIME` columns and `'DD/MM/YYYY HH:MM:SS'` strings). Setting `CARDLYZE_DATA_PROVIDER=sql` switches the automated Python engine from Excel simulation to live MS SQL Server queries.
+2. **Column Type Verification**: Verify `[Transaction Date]` and `spdate` column types (`DATETIME` vs `VARCHAR`) against your production RDS tables during onboarding.
 3. **IMPORTANT — Non-USD Transactions for PineLabs & Vegapay (`Billing Amount` vs. `Billing Currency`)**:
    - **VISA** provides an always-USD column (`spmusa`) regardless of original `sptrcc` / `SPTRN$`.
    - **PineLabs** (`Billing Amount`, `Billing Currency`, `Transaction Amount`, `Transaction Currency`, `Settlement Amount`, `Settlement Currency`, `Conversion Rate`) and **Vegapay** (`Billing Amount`, `Billing Currency`, `Transaction Amount`, `Transaction Currency`, `Settlement Amount`, `Settlement Currency`, `Posted Transaction Wallet Amount`, `Posted Wallet Currency`) do not have a dedicated always-USD column.

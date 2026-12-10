@@ -2,9 +2,7 @@
 
 CardLyze is a secure, privacy-first financial intelligence web platform, automated reporting engine, and SQL/Cloud integration toolkit for debit and credit card transactions across **VISA**, **PineLabs**, and **Vegapay**.
 
-It provides two operational modules (plus an upcoming interactive explorer):
-1. **TMS-ATM Automated Monitoring & Cumulative Watchlist Engine**: Automated daily ATM cash-out pattern detection, persistent multi-day alert tracking, full-history investigation dossiers, report archive hub, and verified MS SQL Server (T-SQL) + AWS S3 integration layers.
-2. **Column Addition Pipeline**: Zero-disk-persistence workbook header mapping (`29` VISA / `68` PineLabs / `61` Vegapay columns), empty-row cleanup, in-memory preview, and streaming `.xlsx` export.
+It provides the **TMS-ATM Automated Monitoring & Cumulative Watchlist Engine**: automated daily ATM cash-out pattern detection, persistent multi-day alert tracking, full-history investigation dossiers, a report archive hub, an interactive in-memory alert workbench, and verified MS SQL Server (T-SQL) + AWS S3 integration layers.
 
 ---
 
@@ -15,7 +13,6 @@ It provides two operational modules (plus an upcoming interactive explorer):
                       │              TMS Web Dashboard               │
                       │  • Daily ATM Monitor (/task1.html)           │
                       │  • Reports & Archive Hub (/reports.html)     │
-                      │  • Column Addition (/column-addition.html)   │
                       └──────────────────────┬───────────────────────┘
                                              │ REST API
                                              ▼
@@ -26,18 +23,16 @@ It provides two operational modules (plus an upcoming interactive explorer):
                       │  • Ephemeral In-Memory SessionStore          │
                       └──────────────────────┬───────────────────────┘
                                              │
-                      ┌──────────────────────┴───────────────────────┐
-                      ▼                                              ▼
-       ┌─────────────────────────────┐                ┌─────────────────────────────┐
-       │   TMS Report & Alert Engine │                │ Column Addition Pipeline    │
-       │  • ATM Rules (Freq > 3 &    │                │  • 29/68/61 Col Mapping     │
-       │    Vol > $1,500 USD)        │                │  • RAM-only BytesIO Parsing │
-       │  • Idempotent Alert Ledger  │                │  • Zero-Disk Streaming XLSX │
-       │  • Cumulative Dossiers (3+) │                └─────────────────────────────┘
-       └──────────────┬──────────────┘
-                      │
-        ┌─────────────┴──────────────────────────┐
-        ▼                                        ▼
+                                             ▼
+                      ┌──────────────────────────────────────────────┐
+                      │         TMS Report & Alert Engine            │
+                      │  • ATM Rules (Freq > 3 & Vol > $1,500 USD)   │
+                      │  • Idempotent Alert Ledger (3+ Day Watchlist)│
+                      │  • Full-History Investigation Dossiers       │
+                      └──────────────────────┬───────────────────────┘
+                                             │
+        ┌────────────────────────────────────┴───────────────────────────────┐
+        ▼                                                                    ▼
 ┌───────────────────────────────┐      ┌──────────────────────────────────┐
 │ Data Access Repository Layer  │      │ Storage & Archival Layer         │
 │ • FileSimulationProvider      │      │ • Local Disk (day/ & cumulative/)│
@@ -90,7 +85,6 @@ Navigate to the web platform in your browser:
 - **Home**: [http://localhost:8000/](http://localhost:8000/)
 - **Daily ATM Monitor (TMS Dashboard)**: [http://localhost:8000/task1.html](http://localhost:8000/task1.html)
 - **Reports & Archive Hub**: [http://localhost:8000/reports.html](http://localhost:8000/reports.html)
-- **Column Addition Tool**: [http://localhost:8000/column-addition.html](http://localhost:8000/column-addition.html)
 
 > **Volume Sync**: Generated `.xlsx` reports and `alert_ledger.json` are mirrored to `./report_generation/day_output_files/`, `./report_generation/cumulative_output_files/`, and `./report_generation/alert_ledger.json`.
 >
@@ -147,10 +141,13 @@ INFO:     Application startup complete.
 You can also trigger daily TMS-ATM runs outside the web UI via [`app/report_runner.py`](app/report_runner.py):
 
 ```bash
-# Run automated batch for yesterday (configured timezone)
+# Run automated batch for yesterday (respects CARDLYZE_SIMULATE_CURRENT_DATE or live present day)
 python -m app.report_runner --yesterday
 
-# Run for a specific date and print JSON summary
+# Simulate a specific "current day" (e.g., 2026-12-02 -> processes 2026-12-01)
+python -m app.report_runner --current-date 2026-12-02
+
+# Run for a specific target date and print JSON summary
 python -m app.report_runner --date 2026-10-26 --json
 
 # Backfill a historical date range
@@ -182,15 +179,17 @@ Flagged transactions are extracted with **zero column modification** (`29` VISA,
 >   - **Case 1 (Foreign ATM spend on a USD-billed wallet, `Billing Currency == 'USD'`)**: Already handled accurately—the processor converts `Transaction Amount` (`Transaction Currency`) into USD and stores it in `Billing Amount`.
 >   - **Case 2 (Non-USD wallet, e.g. `Billing Currency` is `GBP`, `EUR`, `CAD`)**: **Currently NOT converted to USD.** Neither Python nor T-SQL filters or FX-converts `Billing Currency` (or uses PineLabs `Settlement Amount` / `Settlement Currency` / `Conversion Rate`, or Vegapay `Posted Transaction Wallet Amount` / `Posted Wallet Currency`), so raw `Billing Amount` numbers are compared against `1500.00` as if they were USD. Confirm during production integration whether non-USD `Billing Currency` wallets are in scope and require FX rate conversion.
 
-### 2. Cumulative Watchlist (Threshold: 3 or More Days)
-- Every day an individual breaches the daily ATM cash-out rule, `AlertLedger` records that date idempotently in `report_generation/alert_ledger.json` (`+1` alert per distinct flagged date).
-- When an individual reaches **3 or more** distinct alert days (`cumulative_alerts >= CARDLYZE_CUMULATIVE_ALERT_THRESHOLD`, default `3`), they enter the High-Risk Watchlist.
-- The engine automatically compiles a **Full History Investigation Dossier** (`cumulative_<card>_<acct>_<date>.xlsx`) with three sheets: `Dossier Overview`, `Alert Milestones`, and `Full Transaction History` (all historical transactions across all MCCs and dates).
+### 2. Cumulative Watchlist (Threshold: 3+ Consecutive Back-to-Back Days)
+- Every day an individual breaches the daily ATM cash-out rule, `AlertLedger` records that date idempotently in `report_generation/alert_ledger.json` (`+1` alert per distinct flagged date, sorted chronologically) and computes `consecutive_streak` and `max_consecutive_streak` using `datetime.date.fromisoformat` (naturally handling month boundaries like `2026-11-29` -> `2026-11-30` -> `2026-12-01`).
+- When an individual reaches **3 or more consecutive back-to-back alert days** (`max_consecutive_streak >= CARDLYZE_CUMULATIVE_ALERT_THRESHOLD`, default `3`), they enter the High-Risk Watchlist (3 non-consecutive gap days remain under observation without triggering a dossier).
+- The engine automatically compiles a **Full History Investigation Dossier** (`cumulative_<card>_<acct>_<date>.xlsx`) with three sheets: `Dossier Overview`, `Alert Milestones`, and `Full Transaction History` (all historical transactions aggregated across `report_generation/input_files/{card}_*.xlsx`, with fallback to `data_with_headers/`).
 
-### 3. Automated Daily Execution & Startup Catch-Up
+### 3. UI Monthly / Date-Range Batch Upload & Startup Catch-Up
+- In **Reports & Archive (`/reports.html`)**, analysts can upload monthly or multi-day `.xlsx` exports via the **Upload Monthly / Date-Range File (.xlsx)** card (`POST /api/task1/automated/{card_key}/upload-batch`, with optional `from_date` / `to_date` filters).
+- Uploaded rows are normalized strictly by each provider's Transaction Date column (`spdate` for VISA; `Transaction Date` for PineLabs and Vegapay), split by `YYYY-MM-DD`, persisted to `report_generation/input_files/{card}_{YYYY-MM-DD}.xlsx`, and executed chronologically across all dates found.
 - The background scheduler (`ReportScheduler`) executes daily at `00:15` in `Asia/Kolkata` (configurable via `CARDLYZE_REPORT_TIMEZONE` and `CARDLYZE_DAILY_RUN_DELAY_MINUTES`).
-- Automatically queries the completed previous calendar day, executes detection across VISA, PineLabs, and Vegapay, updates the ledger, and writes formatted Excel reports to `report_generation/day_output_files/`.
-- **Startup Catch-Up**: On server boot, if yesterday's daily reports are missing for any card provider, the scheduler automatically backfills the missing reports.
+- **Startup Catch-Up**: On server boot, in `sql` mode it backfills yesterday's missing reports; in `file` mode it only backfills a card if `report_generation/input_files/{card}_{yesterday}.xlsx` exists so the archive stays strictly tied to uploaded data.
+- **Dashboard Active Date**: `GET /api/task1/automated/overview` uses `?target_date=YYYY-MM-DD` if provided, else `CARDLYZE_SIMULATE_DATE`, else calendar yesterday (falling back to the latest active report date/month when no report exists for yesterday).
 
 ---
 
@@ -257,12 +256,14 @@ All settings are loaded automatically from `.env` (if present) and environment v
 | `CARDLYZE_MAX_UPLOAD_SIZE_BYTES` | `52428800` (50 MB) | Maximum raw upload body size before HTTP 413 abort. |
 | `CARDLYZE_REPORT_TIMEZONE` | `Asia/Kolkata` | Timezone for daily midnight calculations. |
 | `CARDLYZE_DAILY_RUN_DELAY_MINUTES` | `15` | Delay in minutes after midnight for automated run (`15` = 12:15 AM). |
-| `CARDLYZE_SIMULATE_DATE` | *Empty* | Optional `YYYY-MM-DD` override for testing yesterday calculations. |
+| `CARDLYZE_SIMULATE_CURRENT_DATE` | *Empty* (Present Day) | Optional virtual "current day" (`YYYY-MM-DD`, e.g. `2026-12-02` processes `2026-12-01`). Leave empty or `present` for live wall clock. |
+| `CARDLYZE_SIMULATE_ANCHOR_DATE` | *Empty* | Optional real calendar date (`YYYY-MM-DD`) when simulation started; advances `CARDLYZE_SIMULATE_CURRENT_DATE` by +1 day per real calendar day elapsed. |
+| `CARDLYZE_SIMULATE_DATE` | *Empty* | Legacy optional direct `YYYY-MM-DD` override for yesterday calculations. |
 | `CARDLYZE_AUTO_SCHEDULER_ENABLED` | `1` | Enable/disable background recurring scheduler. |
 | `CARDLYZE_STARTUP_CATCHUP_ENABLED` | `1` | Enable/disable backfill check on server boot. |
 | `CARDLYZE_FREQUENCY_THRESHOLD` | `3` | ATM transactions per day (`> threshold`) required to trigger alert. |
 | `CARDLYZE_USD_THRESHOLD` | `1500.0` | Total USD equivalent volume per day (`> threshold`) required to trigger alert. |
-| `CARDLYZE_CUMULATIVE_ALERT_THRESHOLD` | `3` | Distinct alert days (`>= threshold`) required to trigger full history dossier. |
+| `CARDLYZE_CUMULATIVE_ALERT_THRESHOLD` | `3` | Consecutive back-to-back alert days (`max_consecutive_streak >= threshold`) required to trigger full history dossier. |
 | `CARDLYZE_DATA_PROVIDER` | `file` | Data provider: `file` (simulation) or `sql` (AWS RDS MS SQL Server). |
 | `CARDLYZE_STORAGE_BACKEND` | `local` | Report storage destination: `local` (disk) or `s3` (AWS S3 / LocalStack). |
 | `CARDLYZE_S3_BUCKET` | `cardlyze-reports` | Target AWS S3 bucket name. |
@@ -280,7 +281,7 @@ Run unit, integration, and security hygiene tests (excluding Playwright E2E and 
 # Run TMS-ATM detection & automated reporting tests
 pytest tests/test_task1.py tests/test_automated_reporting.py tests/test_s3_storage.py -v
 
-# Run Column Addition & CSP/security hygiene tests
+# Run security, privacy, zero-disk, and CSP hygiene tests
 pytest tests/test_phase1.py tests/test_phase2.py tests/test_phase3.py -v
 
 # Run full test suite in tests/
@@ -292,6 +293,6 @@ pytest tests -v
 ## Security & Privacy Model
 
 - **Strict Content Security Policy (CSP)**: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;`. Zero inline event handlers, zero inline CSS `style="..."`, zero `eval()`, and zero external CDNs.
-- **Zero Disk Persistence (Interactive Uploads & Column Addition)**: Raw-body streaming uploads (`X-Filename` + `X-Session-Id`) remain strictly in RAM (`io.BytesIO` + ephemeral `SessionStore`), with no multipart disk spooling and no browser storage (`localStorage` / `cookies` / `IndexedDB`).
+- **Zero Disk Persistence (Interactive Uploads)**: Raw-body streaming uploads (`X-Filename` + `X-Session-Id`) remain strictly in RAM (`io.BytesIO` + ephemeral `SessionStore`), with no multipart disk spooling and no browser storage (`localStorage` / `cookies` / `IndexedDB`).
 - **Controlled File Output (Automated TMS Engine)**: Scheduled and on-demand TMS batch reports are written strictly to designated output directories (`report_generation/day_output_files/`, `report_generation/cumulative_output_files/`, `report_generation/alert_ledger.json`) or optionally archived to AWS S3.
 - **Deployment Boundary**: CardLyze has no built-in user authentication. For multi-user or shared network deployment, place it behind your organization's authenticated HTTPS reverse proxy and VPN.

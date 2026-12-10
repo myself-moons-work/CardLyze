@@ -18,7 +18,6 @@
             <nav>
                 <ul class="nav-links">
                     <li><a href="/" class="nav-link">Home</a></li>
-                    <li><a href="/column-addition.html" class="nav-link">Column Addition</a></li>
                     <li><a href="/task1.html" class="nav-link active" aria-current="page">Daily ATM Monitor</a></li>
                     <li><a href="/reports.html" class="nav-link">Reports &amp; Archive</a></li>
                     <li><a href="/analysis.html" class="nav-link">Analysis</a></li>
@@ -34,7 +33,8 @@
     <main class="main-content">
         <section class="hero">
             <h1 class="hero-title">Daily High Cash Withdrawal Monitor</h1>
-            <p class="hero-subtitle">Identify cardholders making unusually high ATM withdrawals: cardholders with more than 3 cash withdrawals totaling over $1,500 USD in a single day.</p>
+            <p class="hero-subtitle">Identify cardholders making unusually high ATM withdrawals: cardholders with more
+                than 3 cash withdrawals totaling over $1,500 USD in a single day.</p>
         </section>
 
         <!-- Notification Banner -->
@@ -51,7 +51,8 @@
                 <h2 class="step-title">Daily Activity Overview</h2>
             </div>
             <p class="step-desc">
-                Daily cash withdrawal monitoring overview. The system automatically scans every morning after midnight (12:15 AM).
+                Daily cash withdrawal monitoring overview. The system automatically scans every morning after midnight
+                (12:15 AM).
                 Select a card provider below or click any metric to see the flagged accounts.
             </p>
 
@@ -92,7 +93,7 @@
                         <span>🚨</span>
                     </div>
                     <div id="hub-cumulative-count" class="exec-kpi-num">0</div>
-                    <div class="exec-kpi-sub hub-status-warn">Flagged on 3 or more days</div>
+                    <div class="exec-kpi-sub hub-status-warn">3+ Consecutive Alert Days (Back-to-Back)</div>
                 </div>
 
                 <div class="exec-kpi-card" id="kpi-monthly-summary">
@@ -269,7 +270,8 @@
                 <div>
                     <h3 class="reports-hub-cta-title">📑 Need Past Reports or Full Customer History?</h3>
                     <p class="reports-hub-cta-desc">
-                        Visit the Reports &amp; Archive page to run checks for any past date, download previous daily reports, or see the complete account history for repeat offenders.
+                        Visit the Reports &amp; Archive page to run checks for any past date, download previous daily
+                        reports, or see the complete account history for repeat offenders.
                     </p>
                 </div>
                 <a href="/reports.html" class="btn btn-primary">Open Reports &amp; Archive →</a>
@@ -308,7 +310,8 @@
                 <span class="step-badge">Step 1</span>
                 <h2 class="step-title">Select Card Provider &amp; Upload Spreadsheet</h2>
             </div>
-            <p class="step-desc">Choose your card provider and upload the daily transaction file. Your data is analyzed privately in temporary memory and never stored on disk.</p>
+            <p class="step-desc">Choose your card provider and upload the daily transaction file. Your data is analyzed
+                privately in temporary memory and never stored on disk.</p>
 
             <div class="card-select-grid" role="radiogroup" aria-label="Select Card Provider">
                 <div class="card-option selected" data-card="visa" role="radio" aria-checked="true" tabindex="0">
@@ -343,7 +346,8 @@
             <div class="upload-dropzone" id="upload-dropzone" role="button" tabindex="0" aria-label="Upload workbook">
                 <div class="dropzone-icon">📁</div>
                 <h3 class="dropzone-title">Drag &amp; drop transaction spreadsheet here</h3>
-                <p class="dropzone-subtitle">or click to choose an Excel file from your computer (.xlsx only, up to 50 MB)</p>
+                <p class="dropzone-subtitle">or click to choose an Excel file from your computer (.xlsx only, up to 50
+                    MB)</p>
                 <input type="file" id="file-input" class="file-input-hidden" accept=".xlsx" aria-hidden="true">
             </div>
 
@@ -364,7 +368,8 @@
                 <span class="step-badge">Step 2</span>
                 <h2 class="step-title">Pick Date &amp; Check for Alerts</h2>
             </div>
-            <p class="step-desc">Select the day you want to check from the dates in your file to identify high-risk cash activity.</p>
+            <p class="step-desc">Select the day you want to check from the dates in your file to identify high-risk cash
+                activity.</p>
 
             <div class="task1-controls">
                 <div class="task1-control-group">
@@ -389,7 +394,9 @@
             </p>
 
             <div class="task1-rules-box">
-                <strong>Alert Criteria:</strong> Cardholders are flagged if they make more than <strong>3 cash/ATM withdrawals</strong> AND their total withdrawal amount exceeds <strong>$1,500.00 USD</strong> on the selected day.
+                <strong>Alert Criteria:</strong> Cardholders are flagged if they make more than <strong>3 cash/ATM
+                    withdrawals</strong> AND their total withdrawal amount exceeds <strong>$1,500.00 USD</strong> on the
+                selected day.
             </div>
         </section>
 
@@ -397,7 +404,8 @@
         <section class="loading-container hidden" id="loading-container" aria-live="assertive">
             <div class="spinner"></div>
             <h3 class="loading-title" id="loading-title">Analyzing Transactions...</h3>
-            <p class="loading-desc" id="loading-desc">Scanning for cash withdrawals and calculating daily cardholder totals...</p>
+            <p class="loading-desc" id="loading-desc">Scanning for cash withdrawals and calculating daily cardholder
+                totals...</p>
         </section>
 
         <!-- Step 3: Alert Results & Unmodified Transactions -->
@@ -432,7 +440,9 @@
                 <div class="preview-card-header">
                     <div>
                         <h3 class="preview-title">Summary of Flagged Cardholders</h3>
-                        <p class="preview-subtitle">Cardholders flagged today for exceeding cash withdrawal limits (&gt; 3 withdrawals and &gt; $1,500 USD). Click the buttons in any row to view or download that person's records.</p>
+                        <p class="preview-subtitle">Cardholders flagged today for exceeding cash withdrawal limits (&gt;
+                            3 withdrawals and &gt; $1,500 USD). Click the buttons in any row to view or download that
+                            person's records.</p>
                     </div>
                     <div>
                         <button type="button" class="btn btn-secondary" id="btn-export-alerts-csv">
@@ -480,7 +490,8 @@
                 <div class="task1-export-bar">
                     <div>
                         <h3 class="preview-title" id="flagged-transactions-title">Detailed Withdrawal Records</h3>
-                        <p class="preview-subtitle" id="flagged-transactions-subtitle">Original transaction records exactly as provided in the uploaded file, filtered to the flagged cardholders.</p>
+                        <p class="preview-subtitle" id="flagged-transactions-subtitle">Original transaction records
+                            exactly as provided in the uploaded file, filtered to the flagged cardholders.</p>
                     </div>
                     <div class="preview-actions-left">
                         <button type="button" class="btn btn-primary" id="btn-download-flagged-csv">
@@ -508,7 +519,8 @@
 
     <footer class="footer">
         <div class="footer-container">
-            <p>&copy; 2026 CardLyze Financial Intelligence. All rights reserved. Private In-Memory Processing &bull; Zero Disk Storage.</p>
+            <p>&copy; 2026 CardLyze Financial Intelligence. All rights reserved. Private In-Memory Processing &bull;
+                Zero Disk Storage.</p>
         </div>
     </footer>
 

@@ -68,7 +68,7 @@ def test_session_creation():
         session = session_store.get_session(session_id)
         assert session is not None
         assert session.session_id == session_id
-        assert isinstance(session.coladd, dict)
+        assert isinstance(session.task1, dict)
         assert isinstance(session.analysis, dict)
 
 
@@ -122,7 +122,7 @@ def test_session_delete_wipes_data():
         session = session_store.get_session(session_id)
         assert session is not None
         # Simulate stored datasets in session
-        session.coladd["dataset"] = {"rows": 100}
+        session.task1["dataset"] = {"rows": 100}
         session.analysis["df"] = "dummy_dataframe_reference"
 
         # Explicit delete call
@@ -132,7 +132,7 @@ def test_session_delete_wipes_data():
 
         # Verification: session is gone and data was wiped
         assert session_store.get_session(session_id) is None
-        assert len(session.coladd) == 0
+        assert len(session.task1) == 0
         assert len(session.analysis) == 0
 
         # Subsequent delete returns 404
