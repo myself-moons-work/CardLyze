@@ -4,6 +4,10 @@ This document summarizes the current implementation status of the **TMS-ATM High
 
 ---
 
+> **Currency Alert (PineLabs & Vegapay):** We do **not** process or convert non-USD transactions in PineLabs and Vegapay. Only rows where `Billing Currency = 'USD'` are included in ATM monitoring and alert calculations; all other currencies are skipped.
+
+---
+
 ## 1. Executive Summary
 
 CardLyze implements the end-to-end **TMS-ATM Daily & Cumulative Monitoring Pipeline** across all three card providers (**VISA**, **PineLabs**, and **Vegapay**):

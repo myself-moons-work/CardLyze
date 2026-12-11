@@ -287,6 +287,7 @@ async def detect_alerts(
         "card_key": key,
         "target_date": payload.target_date,
         "total_atm_transactions": res["total_atm_transactions"],
+        "excluded_non_usd_transactions": res.get("excluded_non_usd_transactions", 0),
         "flagged_individuals_count": res["flagged_individuals_count"],
         "alerts": res["alerts"],
         "total_flagged_transactions": len(flagged_df),

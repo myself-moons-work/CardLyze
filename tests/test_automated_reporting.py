@@ -166,11 +166,27 @@ def test_report_engine_full_flow(temp_env):
     assert cum_report["account_number"] == "ACCT_999"
     assert os.path.exists(cum_report["report_filepath"])
 
+    # Verify daily report contains Currency Notice sheet
+    day_xl = pd.ExcelFile(res1["daily_report_filepath"])
+    assert "Alerts Summary" in day_xl.sheet_names
+    assert "Flagged Transactions" in day_xl.sheet_names
+    assert "Currency Notice" in day_xl.sheet_names
+
     # Verify cumulative excel workbook has all 3 sheets
     xl = pd.ExcelFile(cum_report["report_filepath"])
     assert "Dossier Overview" in xl.sheet_names
     assert "Alert Milestones" in xl.sheet_names
     assert "Full Transaction History" in xl.sheet_names
+
+    overview_sheet = xl.parse("Dossier Overview")
+    overview_fields = set(overview_sheet["Field"].astype(str))
+    assert "Currency Notice" in overview_fields
+    assert "Total Days Flagged" in overview_fields
+    assert "Longest Back-to-Back Streak" in overview_fields
+    assert "Why This Report Was Created" in overview_fields
+    assert "Cumulative Alert Count" not in overview_fields
+    assert "Current Consecutive Streak" not in overview_fields
+    assert "Cumulative Threshold (Consecutive Days)" not in overview_fields
 
     history_sheet = xl.parse("Full Transaction History")
     # All 12 historical transactions must be present

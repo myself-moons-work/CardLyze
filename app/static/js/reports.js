@@ -798,12 +798,12 @@
         const realToday = clk.real_today || '--';
 
         if (clockModeBadge) {
-            clockModeBadge.textContent = isSim ? 'Simulated Clock' : 'Live Present Day';
+            clockModeBadge.textContent = isSim ? 'Custom Checking Date' : 'Using Today\'s Real Date';
         }
         if (clockStatusDesc) {
             clockStatusDesc.textContent = isSim
-                ? `System thinks Today is ${effToday} (Real Today: ${realToday}) -> Automated cron & startup catch-up process previous day ${targetYest}.`
-                : `Running on live Present Day (${effToday}) -> Automated cron checks previous day ${targetYest}.`;
+                ? `System treats Today as ${effToday} (Real Today: ${realToday}) -> Daily automatic checks scan ${targetYest}.`
+                : `Using Today's real date (${effToday}) -> Daily automatic checks scan ${targetYest}.`;
         }
         if (clockSimDate && effToday !== '--') {
             clockSimDate.value = effToday;
@@ -813,11 +813,11 @@
         }
         if (clockStorageStatus) {
             const storageText = data.s3_enabled
-                ? `Cloud Archival: S3 Enabled (${data.s3_endpoint || 'AWS S3'})`
-                : 'Cloud Archival: Local Disk (set CARDLYZE_STORAGE_BACKEND=s3 for LocalStack / Mock S3)';
+                ? `Cloud Backup: Enabled (${data.s3_endpoint || 'AWS S3'})`
+                : 'Report Storage: Saved locally on this computer';
             const advanceText = isSim
-                ? (clk.auto_advance ? `Auto-advance anchored at ${clk.simulate_anchor_date}` : 'Pinned date (auto-advance off)')
-                : 'Default Present Day mode';
+                ? (clk.auto_advance ? `Auto-advances daily from ${clk.simulate_anchor_date}` : 'Pinned date (does not auto-advance)')
+                : 'Normal live date mode';
             clockStorageStatus.textContent = `${advanceText} • ${storageText}`;
         }
     }
@@ -973,7 +973,7 @@
             btnBatchUploadSubmit.disabled = false;
         }
         if (batchUploadHint) {
-            batchUploadHint.textContent = `Ready to ingest ${file.name} for ${(batchUploadCard ? batchUploadCard.value : 'visa').toUpperCase()}.`;
+            batchUploadHint.textContent = `Ready to scan ${file.name} for ${(batchUploadCard ? batchUploadCard.value : 'visa').toUpperCase()}.`;
         }
     }
 
@@ -989,17 +989,17 @@
         const rangeLabel = dates.length > 0
             ? `${dates[0]} to ${dates[dates.length - 1]}`
             : 'No matching dates';
-        title.textContent = `✓ Batch Ingestion Complete (${String(res.card_key || '').toUpperCase()} • ${rangeLabel} • ${res.duration_seconds || 0}s)`;
+        title.textContent = `✓ Monthly File Scan Complete (${String(res.card_key || '').toUpperCase()} • ${rangeLabel} • ${res.duration_seconds || 0}s)`;
         batchUploadSummary.appendChild(title);
 
         const kpiGrid = document.createElement('div');
         kpiGrid.className = 'batch-kpi-grid';
 
         const cards = [
-            { label: 'Dates Processed', val: String(res.total_dates_processed || 0), sub: `${res.total_rows_ingested || 0} rows ingested`, cls: '' },
-            { label: 'Flagged Individuals (Day-Alerts)', val: String(res.total_flagged_individuals || 0), sub: `${res.unique_flagged_accounts || 0} unique account(s)`, cls: (res.total_flagged_individuals || 0) > 0 ? 'danger' : 'success' },
-            { label: 'Flagged Transactions', val: String(res.total_flagged_transactions || 0), sub: `$${Number(res.total_usd_volume || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`, cls: (res.total_flagged_transactions || 0) > 0 ? 'danger' : '' },
-            { label: 'Cumulative Dossiers', val: String(res.total_cumulative_reports || 0), sub: '3+ Consecutive Days (Back-to-Back)', cls: (res.total_cumulative_reports || 0) > 0 ? 'danger' : '' }
+            { label: 'Days Checked', val: String(res.total_dates_processed || 0), sub: `${res.total_rows_ingested || 0} total rows loaded`, cls: '' },
+            { label: 'Daily Alerts Created', val: String(res.total_flagged_individuals || 0), sub: `${res.unique_flagged_accounts || 0} unique cardholder(s)`, cls: (res.total_flagged_individuals || 0) > 0 ? 'danger' : 'success' },
+            { label: 'Flagged Withdrawals', val: String(res.total_flagged_transactions || 0), sub: `$${Number(res.total_usd_volume || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`, cls: (res.total_flagged_transactions || 0) > 0 ? 'danger' : '' },
+            { label: 'Full History Files Created', val: String(res.total_cumulative_reports || 0), sub: '3+ Days in a Row (Watchlist)', cls: (res.total_cumulative_reports || 0) > 0 ? 'danger' : '' }
         ];
 
         cards.forEach(item => {
@@ -1080,7 +1080,7 @@
             btnBatchUploadSubmit.disabled = true;
             if (batchUploadProgress) batchUploadProgress.classList.remove('hidden');
             if (batchUploadProgressText) {
-                batchUploadProgressText.textContent = `Uploading ${selectedBatchFile.name} (${cardKey.toUpperCase()}) and scanning dates chronologically...`;
+                batchUploadProgressText.textContent = `Uploading ${selectedBatchFile.name} (${cardKey.toUpperCase()}) and checking each day in order...`;
             }
             if (batchUploadSummary) batchUploadSummary.classList.add('hidden');
 
@@ -1104,7 +1104,7 @@
                 renderBatchUploadSummary(res);
                 showNotification(
                     'success',
-                    `Ingested ${res.total_dates_processed} day(s) for ${cardKey.toUpperCase()}: ${res.total_flagged_individuals} day-alert(s), ${res.total_cumulative_reports} cumulative dossier(s).`
+                    `Checked ${res.total_dates_processed} day(s) for ${cardKey.toUpperCase()}: ${res.total_flagged_individuals} alert(s), ${res.total_cumulative_reports} full history file(s).`
                 );
                 await loadReportsHubData();
             } catch (err) {
@@ -1137,8 +1137,8 @@
             showNotification(
                 'success',
                 res.mode === 'simulated'
-                    ? `System Current Day set to ${res.effective_current_date} -> processed/checked previous day ${res.target_yesterday_date}.`
-                    : `System Clock reset to Present Day (${res.effective_current_date}) -> checked previous day ${res.target_yesterday_date}.`
+                    ? `Checking date set to ${res.effective_current_date} -> checked previous day ${res.target_yesterday_date}.`
+                    : `Reset to today's real date (${res.effective_current_date}) -> checked previous day ${res.target_yesterday_date}.`
             );
             await loadReportsHubData();
         } catch (err) {

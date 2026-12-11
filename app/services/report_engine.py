@@ -442,6 +442,27 @@ class TMSReportEngine:
                     writer, sheet_name="Flagged Transactions", index=False
                 )
 
+            # Sheet 3: Currency Notice (Non-USD Exclusion Alert)
+            excluded_non_usd = result.get("excluded_non_usd_transactions", 0)
+            notice_rows = [
+                {
+                    "Notice": "USD-Only Monitoring Rule (PineLabs & Vegapay)",
+                    "Details": (
+                        "For PineLabs and Vegapay, non-USD transactions (where Billing Currency is not USD) "
+                        "are ignored completely and are not counted toward withdrawal limits or alerts."
+                    ),
+                },
+                {
+                    "Notice": "VISA Handling",
+                    "Details": "VISA files already provide a converted USD amount (spmusa), so all VISA ATM withdrawals are checked.",
+                },
+                {
+                    "Notice": "Non-USD Transactions Skipped in This Run",
+                    "Details": str(excluded_non_usd) if card in ("pinelabs", "vegapay") else "N/A (VISA uses converted USD)",
+                },
+            ]
+            pd.DataFrame(notice_rows).to_excel(writer, sheet_name="Currency Notice", index=False)
+
         # 2. Update Alert Ledger
         breached_accounts = self.ledger.record_daily_alerts(
             card_key=card,
@@ -544,21 +565,36 @@ class TMSReportEngine:
             }
         }
         with pd.ExcelWriter(cum_filepath, engine="xlsxwriter", engine_kwargs=xlsx_kwargs) as writer:
-            # Sheet 1: Dossier Summary
+            # Sheet 1: Dossier Overview (Plain-English Summary)
             info = account_info or {}
             flagged_dates_str = ", ".join(info.get("flagged_dates", [target_date]))
+            total_days_flagged = info.get("cumulative_alerts", 0)
+            longest_streak = info.get("max_consecutive_streak", 0)
+            thresh_days = settings.CUMULATIVE_ALERT_THRESHOLD
             meta_rows = [
                 {"Field": "Card Provider", "Value": card.upper()},
-                {"Field": "Account Number", "Value": acct},
-                {"Field": "Individual Name", "Value": info.get("individual_name", "")},
-                {"Field": "Cumulative Alert Count", "Value": info.get("cumulative_alerts", 0)},
-                {"Field": "Max Consecutive Alert Days", "Value": info.get("max_consecutive_streak", 0)},
-                {"Field": "Current Consecutive Streak", "Value": info.get("consecutive_streak", 0)},
-                {"Field": "Cumulative Threshold (Consecutive Days)", "Value": settings.CUMULATIVE_ALERT_THRESHOLD},
-                {"Field": "All Flagged Dates", "Value": flagged_dates_str},
-                {"Field": "Trigger Date", "Value": target_date},
-                {"Field": "Total Historical Transactions on File", "Value": len(df_history)},
-                {"Field": "Report Generated At", "Value": datetime.now().isoformat()},
+                {"Field": "Account / Wallet Number", "Value": acct},
+                {"Field": "Cardholder Name / Card ID", "Value": info.get("individual_name", "") or "N/A"},
+                {
+                    "Field": "Why This Report Was Created",
+                    "Value": (
+                        f"Flagged on {thresh_days}+ days in a row for making more than 3 ATM cash withdrawals "
+                        f"totaling over $1,500 USD in a single day."
+                    ),
+                },
+                {"Field": "Total Days Flagged", "Value": total_days_flagged},
+                {"Field": "Longest Back-to-Back Streak", "Value": f"{longest_streak} day(s) in a row"},
+                {"Field": "Dates Flagged", "Value": flagged_dates_str},
+                {"Field": "Report Date", "Value": target_date},
+                {"Field": "Total Transactions in History", "Value": len(df_history)},
+                {
+                    "Field": "Currency Notice",
+                    "Value": (
+                        "For PineLabs and Vegapay, only US Dollar (USD) transactions are checked for alerts. "
+                        "Non-USD transactions are skipped."
+                    ),
+                },
+                {"Field": "Report Created On", "Value": datetime.now().strftime("%Y-%m-%d %H:%M:%S")},
             ]
             meta_df = pd.DataFrame(meta_rows)
             meta_df.to_excel(writer, sheet_name="Dossier Overview", index=False)

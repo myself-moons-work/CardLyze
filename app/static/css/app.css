@@ -818,6 +818,21 @@ body {
     color: #f87171;
 }
 
+.banner-warning {
+    background-color: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.38);
+    color: #fde68a;
+}
+
+.banner-warning .banner-icon {
+    background-color: var(--warning);
+    color: #451a03;
+}
+
+.banner-warning .banner-title {
+    color: #fcd34d;
+}
+
 /* Preview Actions Bar */
 .preview-actions-bar {
     display: flex;

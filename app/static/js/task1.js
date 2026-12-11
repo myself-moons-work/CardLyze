@@ -115,7 +115,7 @@
     function showLoading(title, desc) {
         isProcessing = true;
         if (loadingTitle) loadingTitle.textContent = title || 'Processing...';
-        if (loadingDesc) loadingDesc.textContent = desc || 'Please wait while records are processed in-memory.';
+        if (loadingDesc) loadingDesc.textContent = desc || 'Please wait while we check your file...';
         if (loadingContainer) loadingContainer.classList.remove('hidden');
     }
 
@@ -284,7 +284,7 @@
         }
 
         hideNotification();
-        showLoading('Uploading & Ingesting File', 'Reading workbook bytes into in-memory DataFrame...');
+        showLoading('Uploading Your File', 'Reading your Excel spreadsheet...');
 
         try {
             const session = await window.CardLyze.initSession();
@@ -309,7 +309,7 @@
 
             updateDateInfo(data.date_info);
             populateDates(data.available_dates, data.default_date);
-            showNotification('success', 'File ' + data.filename + ' ingested. Select a date to run detection.');
+            showNotification('success', 'Uploaded ' + data.filename + '. Now pick a date below to check for alerts.');
         } catch (err) {
             showNotification('error', err.message);
         } finally {
@@ -328,7 +328,7 @@
 
         selectedIndividualAccount = null;
         hideNotification();
-        showLoading('Running TMS-ATM Detection', 'Filtering ATM MCCs (6011, 6010, 6050, 6051) and evaluating frequency > 3 & USD volume > $1500 on ' + targetDate + '...');
+        showLoading('Checking for Alerts', 'Looking at ATM cash withdrawals (> 3 withdrawals and > $1,500 USD) on ' + targetDate + '...');
 
         try {
             const res = await window.CardLyze.fetchWithSession('/api/task1/' + currentCard + '/detect', {
@@ -349,7 +349,9 @@
             const data = await res.json();
             cachedResults = data;
             renderResults(data);
-            showNotification('success', 'Detection complete for ' + targetDate + ': found ' + data.flagged_individuals_count + ' flagged individual(s).');
+            const skippedNonUsd = Number(data.excluded_non_usd_transactions || 0);
+            const skippedNote = skippedNonUsd > 0 ? ' (' + skippedNonUsd.toLocaleString() + ' non-USD transaction(s) skipped)' : '';
+            showNotification('success', 'Check complete for ' + targetDate + ': found ' + data.flagged_individuals_count + ' flagged cardholder(s).' + skippedNote);
         } catch (err) {
             showNotification('error', err.message);
         } finally {
@@ -365,7 +367,7 @@
     async function triggerBlobDownload(url, fallbackFilename) {
         if (isProcessing) return;
         hideNotification();
-        showLoading('Generating Export', 'Preparing in-memory download...');
+        showLoading('Preparing Download', 'Creating your file...');
 
         try {
             const res = await window.CardLyze.fetchWithSession(url, {

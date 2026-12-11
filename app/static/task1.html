@@ -32,10 +32,19 @@
 
     <main class="main-content">
         <section class="hero">
-            <h1 class="hero-title">Daily High Cash Withdrawal Monitor</h1>
-            <p class="hero-subtitle">Identify cardholders making unusually high ATM withdrawals: cardholders with more
-                than 3 cash withdrawals totaling over $1,500 USD in a single day.</p>
+            <h1 class="hero-title">Daily Cash Withdrawal Monitor</h1>
+            <p class="hero-subtitle">Find cardholders making unusually high ATM withdrawals: anyone with more than
+                3 cash withdrawals totaling over $1,500 USD in a single day.</p>
         </section>
+
+        <!-- Currency Exclusion Alert Banner -->
+        <div class="banner banner-warning" role="note">
+            <span class="banner-icon">!</span>
+            <div class="banner-content">
+                <div class="banner-title">Note: Non-USD Transactions Are Skipped for PineLabs &amp; Vegapay</div>
+                <p class="banner-desc">For <strong>PineLabs</strong> and <strong>Vegapay</strong>, we only check transactions billed in <strong>US Dollars (USD)</strong>. Any non-USD transactions are ignored automatically and will not count toward alerts. (VISA already converts all amounts to USD.)</p>
+            </div>
+        </div>
 
         <!-- Notification Banner -->
         <div class="notification-banner hidden" id="notification-banner" role="alert" aria-live="polite">
@@ -102,7 +111,7 @@
                         <span>📈</span>
                     </div>
                     <div id="hub-monthly-tx" class="exec-kpi-num">0</div>
-                    <div class="exec-kpi-sub hub-status-muted" id="hub-monthly-sub">Awaiting Database Access</div>
+                    <div class="exec-kpi-sub hub-status-muted" id="hub-monthly-sub">Waiting for monthly data</div>
                 </div>
             </div>
 
@@ -308,10 +317,9 @@
         <section class="step-section" id="step-1-card-selection">
             <div class="step-header">
                 <span class="step-badge">Step 1</span>
-                <h2 class="step-title">Select Card Provider &amp; Upload Spreadsheet</h2>
+                <h2 class="step-title">Choose Card Provider &amp; Upload Your Excel File</h2>
             </div>
-            <p class="step-desc">Choose your card provider and upload the daily transaction file. Your data is analyzed
-                privately in temporary memory and never stored on disk.</p>
+            <p class="step-desc">Pick your card provider and upload an Excel spreadsheet (.xlsx) to check a single day right away. Your file stays private in this browser session and is never saved permanently.</p>
 
             <div class="card-select-grid" role="radiogroup" aria-label="Select Card Provider">
                 <div class="card-option selected" data-card="visa" role="radio" aria-checked="true" tabindex="0">
@@ -319,7 +327,7 @@
                         <span class="card-option-title">VISA</span>
                         <span class="card-option-badge">29 columns</span>
                     </div>
-                    <p class="card-option-desc">Standard VISA transaction spreadsheet (29 columns).</p>
+                    <p class="card-option-desc">Standard VISA Excel file (all amounts converted to USD).</p>
                     <div class="card-option-check">✓ Selected</div>
                 </div>
 
@@ -328,7 +336,7 @@
                         <span class="card-option-title">PineLabs</span>
                         <span class="card-option-badge">68 columns</span>
                     </div>
-                    <p class="card-option-desc">PineLabs transaction spreadsheet (68 columns).</p>
+                    <p class="card-option-desc">PineLabs Excel file (checks USD transactions only; skips non-USD).</p>
                     <div class="card-option-check">✓ Selected</div>
                 </div>
 
@@ -337,7 +345,7 @@
                         <span class="card-option-title">Vegapay</span>
                         <span class="card-option-badge">61 columns</span>
                     </div>
-                    <p class="card-option-desc">Vegapay transaction spreadsheet (61 columns).</p>
+                    <p class="card-option-desc">Vegapay Excel file (checks USD transactions only; skips non-USD).</p>
                     <div class="card-option-check">✓ Selected</div>
                 </div>
             </div>
@@ -394,9 +402,9 @@
             </p>
 
             <div class="task1-rules-box">
-                <strong>Alert Criteria:</strong> Cardholders are flagged if they make more than <strong>3 cash/ATM
-                    withdrawals</strong> AND their total withdrawal amount exceeds <strong>$1,500.00 USD</strong> on the
-                selected day.
+                <strong>How Alerts Work:</strong> Someone is flagged if they make more than <strong>3 ATM/cash
+                    withdrawals</strong> AND their total withdrawal amount is over <strong>$1,500.00 USD</strong> on the
+                selected day. <strong>Currency Note:</strong> For PineLabs and Vegapay, non-USD transactions are skipped completely.
             </div>
         </section>
 
@@ -519,8 +527,8 @@
 
     <footer class="footer">
         <div class="footer-container">
-            <p>&copy; 2026 CardLyze Financial Intelligence. All rights reserved. Private In-Memory Processing &bull;
-                Zero Disk Storage.</p>
+            <p>&copy; 2026 CardLyze. All rights reserved. Private Session Processing &bull;
+                Uploaded Files Are Never Saved.</p>
         </div>
     </footer>
 

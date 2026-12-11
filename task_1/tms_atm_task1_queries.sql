@@ -5,6 +5,7 @@
 -- ATM MCCs: 6011 (Automated Cash), 6010 (Manual Cash), 6050 (Quasi-Cash), 6051 (Foreign Currency / Money Orders)
 -- Primary Monitoring Date: Cardholder Transaction Date (spdate, Transaction Date, Transaction Date)
 -- Alert Rule: Transaction Frequency > 3 AND Total USD Equivalent > $1500 per individual per day.
+-- Currency Rule: For PineLabs and Vegapay, Non-USD transactions are excluded (only Billing Currency = 'USD' is processed).
 -- Cumulative Watchlist Rule: >= 3 Consecutive Back-to-Back Flagged Days (handles month/year boundaries).
 -- Output: 
 --   1. Flagged individuals (+1 Alert with Date, Frequency, Total USD Equivalent)
@@ -139,6 +140,7 @@ DECLARE @PineLabsIndividualWallet VARCHAR(50) = NULL; -- e.g. '250602XXXXXX9022'
             TRY_CONVERT(DATE, [Transaction Date])
           ) = @PineLabsTargetDate
       AND LEFT(LTRIM(RTRIM([mcc])), 4) IN ('6011', '6010', '6050', '6051')
+      AND UPPER(LTRIM(RTRIM(CAST([Billing Currency] AS VARCHAR(10))))) = 'USD'
 ),
 PineFlaggedIndividuals AS (
     SELECT 
@@ -166,6 +168,7 @@ ORDER BY total_usd_equivalent DESC;
             TRY_CONVERT(DATE, [Transaction Date])
           ) = @PineLabsTargetDate
       AND LEFT(LTRIM(RTRIM([mcc])), 4) IN ('6011', '6010', '6050', '6051')
+      AND UPPER(LTRIM(RTRIM(CAST([Billing Currency] AS VARCHAR(10))))) = 'USD'
     GROUP BY [Wallet Number]
     HAVING COUNT(*) > 3 
        AND SUM(ABS(TRY_CAST(REPLACE([Billing Amount], ',', '') AS DECIMAL(18, 2)))) > 1500.00
@@ -179,6 +182,7 @@ WHERE COALESCE(
         TRY_CONVERT(DATE, p.[Transaction Date])
       ) = @PineLabsTargetDate
   AND LEFT(LTRIM(RTRIM(p.[mcc])), 4) IN ('6011', '6010', '6050', '6051')
+  AND UPPER(LTRIM(RTRIM(CAST(p.[Billing Currency] AS VARCHAR(10))))) = 'USD'
   AND (@PineLabsIndividualWallet IS NULL OR p.[Wallet Number] = @PineLabsIndividualWallet)
 ORDER BY p.[Wallet Number], p.[Transaction Date];
 GO
@@ -217,6 +221,7 @@ DECLARE @VegapayIndividualAccount VARCHAR(50) = NULL;
             TRY_CONVERT(DATE, [Transaction Date])
           ) = @VegapayTargetDate
       AND LTRIM(RTRIM(CAST([MCC] AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
+      AND UPPER(LTRIM(RTRIM(CAST([Billing Currency] AS VARCHAR(10))))) = 'USD'
 ),
 VegapayFlaggedIndividuals AS (
     SELECT 
@@ -246,6 +251,7 @@ ORDER BY total_usd_equivalent DESC;
             TRY_CONVERT(DATE, [Transaction Date])
           ) = @VegapayTargetDate
       AND LTRIM(RTRIM(CAST([MCC] AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
+      AND UPPER(LTRIM(RTRIM(CAST([Billing Currency] AS VARCHAR(10))))) = 'USD'
     GROUP BY [Account Number]
     HAVING COUNT(*) > 3 
        AND SUM(ABS(TRY_CAST(REPLACE([Billing Amount], ',', '') AS DECIMAL(18, 2)))) > 1500.00
@@ -260,6 +266,7 @@ WHERE COALESCE(
         TRY_CONVERT(DATE, vg.[Transaction Date])
       ) = @VegapayTargetDate
   AND LTRIM(RTRIM(CAST(vg.[MCC] AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
+  AND UPPER(LTRIM(RTRIM(CAST(vg.[Billing Currency] AS VARCHAR(10))))) = 'USD'
   AND (@VegapayIndividualAccount IS NULL OR vg.[Account Number] = @VegapayIndividualAccount)
 ORDER BY vg.[Account Number], vg.[Transaction Date];
 GO
@@ -359,6 +366,7 @@ ORDER BY max_consecutive_streak DESC, cumulative_alerts DESC;
         ) AS alert_date
     FROM [dbo].[pinelabs_spend]
     WHERE LEFT(LTRIM(RTRIM([mcc])), 4) IN ('6011', '6010', '6050', '6051')
+      AND UPPER(LTRIM(RTRIM(CAST([Billing Currency] AS VARCHAR(10))))) = 'USD'
     GROUP BY
         LTRIM(RTRIM(CAST([Wallet Number] AS VARCHAR(100)))),
         COALESCE(
@@ -418,6 +426,7 @@ ORDER BY max_consecutive_streak DESC, cumulative_alerts DESC;
         ) AS alert_date
     FROM [dbo].[vegapay_spend]
     WHERE LTRIM(RTRIM(CAST([MCC] AS VARCHAR(10)))) IN ('6011', '6010', '6050', '6051')
+      AND UPPER(LTRIM(RTRIM(CAST([Billing Currency] AS VARCHAR(10))))) = 'USD'
     GROUP BY
         LTRIM(RTRIM(CAST([Account Number] AS VARCHAR(100)))),
         COALESCE(

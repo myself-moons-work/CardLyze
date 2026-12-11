@@ -4,6 +4,10 @@ This document explains the Microsoft SQL Server (T-SQL) queries written in `task
 
 ---
 
+> **Important Note on Currencies (PineLabs & Vegapay):** We do **not** include non-USD transactions for PineLabs and Vegapay. Both the Python rules and the SQL queries filter strictly to `Billing Currency = 'USD'` so non-USD amounts are never treated as US Dollars.
+
+---
+
 ## The Big Picture: What Are We Trying to Do?
 
 Our goal is **Transaction Monitoring (TMS-ATM)**:

@@ -1,4 +1,1666 @@
 {
+  "pinelabs:250602XXXXXX1022": {
+    "card_key": "pinelabs",
+    "account_number": "250602XXXXXX1022",
+    "individual_name": "541778XXXXXX5268",
+    "flagged_dates": [
+      "2026-10-30",
+      "2026-11-01",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-07",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-11-16",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-12-02"
+    ],
+    "cumulative_alerts": 22,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 5,
+    "last_flagged_date": "2026-12-02",
+    "daily_history": [
+      {
+        "date": "2026-10-30",
+        "frequency": 4,
+        "total_usd_equivalent": 4014.5
+      },
+      {
+        "date": "2026-11-01",
+        "frequency": 4,
+        "total_usd_equivalent": 2670.71
+      },
+      {
+        "date": "2026-11-03",
+        "frequency": 9,
+        "total_usd_equivalent": 3270.11
+      },
+      {
+        "date": "2026-11-04",
+        "frequency": 15,
+        "total_usd_equivalent": 6925.76
+      },
+      {
+        "date": "2026-11-07",
+        "frequency": 4,
+        "total_usd_equivalent": 2619.14
+      },
+      {
+        "date": "2026-11-09",
+        "frequency": 11,
+        "total_usd_equivalent": 3178.59
+      },
+      {
+        "date": "2026-11-10",
+        "frequency": 7,
+        "total_usd_equivalent": 3577.43
+      },
+      {
+        "date": "2026-11-11",
+        "frequency": 8,
+        "total_usd_equivalent": 3881.04
+      },
+      {
+        "date": "2026-11-12",
+        "frequency": 6,
+        "total_usd_equivalent": 2129.46
+      },
+      {
+        "date": "2026-11-13",
+        "frequency": 6,
+        "total_usd_equivalent": 2133.65
+      },
+      {
+        "date": "2026-11-16",
+        "frequency": 5,
+        "total_usd_equivalent": 2740.89
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 15,
+        "total_usd_equivalent": 7856.39
+      },
+      {
+        "date": "2026-11-20",
+        "frequency": 8,
+        "total_usd_equivalent": 4467.55
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 8,
+        "total_usd_equivalent": 6162.46
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 11,
+        "total_usd_equivalent": 4751.23
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 10,
+        "total_usd_equivalent": 2707.85
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 5,
+        "total_usd_equivalent": 2931.51
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 4,
+        "total_usd_equivalent": 2262.02
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 7,
+        "total_usd_equivalent": 3987.47
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 7,
+        "total_usd_equivalent": 5398.27
+      },
+      {
+        "date": "2026-11-29",
+        "frequency": 4,
+        "total_usd_equivalent": 2184.82
+      },
+      {
+        "date": "2026-12-02",
+        "frequency": 6,
+        "total_usd_equivalent": 2558.87
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX1022_2026-12-02.xlsx",
+    "last_cumulative_report_date": "2026-12-02"
+  },
+  "pinelabs:210415XXXXXX5022": {
+    "card_key": "pinelabs",
+    "account_number": "210415XXXXXX5022",
+    "individual_name": "541778XXXXXX6324",
+    "flagged_dates": [
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-15",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-28",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-07"
+    ],
+    "cumulative_alerts": 15,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 3,
+    "last_flagged_date": "2026-12-07",
+    "daily_history": [
+      {
+        "date": "2026-10-31",
+        "frequency": 7,
+        "total_usd_equivalent": 6383.41
+      },
+      {
+        "date": "2026-11-01",
+        "frequency": 5,
+        "total_usd_equivalent": 3158.62
+      },
+      {
+        "date": "2026-11-04",
+        "frequency": 9,
+        "total_usd_equivalent": 3863.01
+      },
+      {
+        "date": "2026-11-05",
+        "frequency": 5,
+        "total_usd_equivalent": 1831.05
+      },
+      {
+        "date": "2026-11-15",
+        "frequency": 7,
+        "total_usd_equivalent": 2987.76
+      },
+      {
+        "date": "2026-11-20",
+        "frequency": 8,
+        "total_usd_equivalent": 2481.41
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 11,
+        "total_usd_equivalent": 6366.04
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 5,
+        "total_usd_equivalent": 2821.59
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 9,
+        "total_usd_equivalent": 4815.18
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 7,
+        "total_usd_equivalent": 1974.25
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 6,
+        "total_usd_equivalent": 1548.9
+      },
+      {
+        "date": "2026-12-01",
+        "frequency": 4,
+        "total_usd_equivalent": 1800.69
+      },
+      {
+        "date": "2026-12-02",
+        "frequency": 5,
+        "total_usd_equivalent": 3939.88
+      },
+      {
+        "date": "2026-12-03",
+        "frequency": 6,
+        "total_usd_equivalent": 3092.84
+      },
+      {
+        "date": "2026-12-07",
+        "frequency": 4,
+        "total_usd_equivalent": 2600.54
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX5022_2026-12-07.xlsx",
+    "last_cumulative_report_date": "2026-12-07"
+  },
+  "pinelabs:210415XXXXXX1022": {
+    "card_key": "pinelabs",
+    "account_number": "210415XXXXXX1022",
+    "individual_name": "541778XXXXXX7851",
+    "flagged_dates": [
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-09",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-24",
+      "2026-11-26",
+      "2026-11-29",
+      "2026-12-02",
+      "2026-12-07"
+    ],
+    "cumulative_alerts": 17,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 7,
+    "last_flagged_date": "2026-12-07",
+    "daily_history": [
+      {
+        "date": "2026-10-31",
+        "frequency": 8,
+        "total_usd_equivalent": 3873.97
+      },
+      {
+        "date": "2026-11-01",
+        "frequency": 6,
+        "total_usd_equivalent": 3286.12
+      },
+      {
+        "date": "2026-11-02",
+        "frequency": 4,
+        "total_usd_equivalent": 1620.21
+      },
+      {
+        "date": "2026-11-03",
+        "frequency": 4,
+        "total_usd_equivalent": 2321.7
+      },
+      {
+        "date": "2026-11-04",
+        "frequency": 8,
+        "total_usd_equivalent": 3536.24
+      },
+      {
+        "date": "2026-11-05",
+        "frequency": 6,
+        "total_usd_equivalent": 2568.59
+      },
+      {
+        "date": "2026-11-06",
+        "frequency": 10,
+        "total_usd_equivalent": 3287.94
+      },
+      {
+        "date": "2026-11-09",
+        "frequency": 8,
+        "total_usd_equivalent": 1671.18
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 10,
+        "total_usd_equivalent": 3171.78
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 8,
+        "total_usd_equivalent": 2714.25
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 6,
+        "total_usd_equivalent": 4190.11
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 6,
+        "total_usd_equivalent": 2198.17
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 5,
+        "total_usd_equivalent": 3010.0
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 9,
+        "total_usd_equivalent": 4276.66
+      },
+      {
+        "date": "2026-11-29",
+        "frequency": 6,
+        "total_usd_equivalent": 2732.66
+      },
+      {
+        "date": "2026-12-02",
+        "frequency": 6,
+        "total_usd_equivalent": 2789.88
+      },
+      {
+        "date": "2026-12-07",
+        "frequency": 4,
+        "total_usd_equivalent": 2191.44
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX1022_2026-12-07.xlsx",
+    "last_cumulative_report_date": "2026-12-07"
+  },
+  "pinelabs:230510XXXXXX3022": {
+    "card_key": "pinelabs",
+    "account_number": "230510XXXXXX3022",
+    "individual_name": "541778XXXXXX6250",
+    "flagged_dates": [
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-06",
+      "2026-11-07",
+      "2026-11-12",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-12-04",
+      "2026-12-07"
+    ],
+    "cumulative_alerts": 17,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 8,
+    "last_flagged_date": "2026-12-07",
+    "daily_history": [
+      {
+        "date": "2026-10-31",
+        "frequency": 8,
+        "total_usd_equivalent": 3745.17
+      },
+      {
+        "date": "2026-11-01",
+        "frequency": 14,
+        "total_usd_equivalent": 5708.97
+      },
+      {
+        "date": "2026-11-06",
+        "frequency": 10,
+        "total_usd_equivalent": 3222.19
+      },
+      {
+        "date": "2026-11-07",
+        "frequency": 8,
+        "total_usd_equivalent": 1707.76
+      },
+      {
+        "date": "2026-11-12",
+        "frequency": 4,
+        "total_usd_equivalent": 1508.07
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 5,
+        "total_usd_equivalent": 2131.54
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 4,
+        "total_usd_equivalent": 2623.75
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 16,
+        "total_usd_equivalent": 4877.99
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 6,
+        "total_usd_equivalent": 2977.26
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 9,
+        "total_usd_equivalent": 3795.41
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 8,
+        "total_usd_equivalent": 2853.35
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 7,
+        "total_usd_equivalent": 2344.56
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 13,
+        "total_usd_equivalent": 4055.92
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 16,
+        "total_usd_equivalent": 4855.87
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 8,
+        "total_usd_equivalent": 2043.17
+      },
+      {
+        "date": "2026-12-04",
+        "frequency": 6,
+        "total_usd_equivalent": 2777.2
+      },
+      {
+        "date": "2026-12-07",
+        "frequency": 8,
+        "total_usd_equivalent": 2037.46
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX3022_2026-12-07.xlsx",
+    "last_cumulative_report_date": "2026-12-07"
+  },
+  "pinelabs:201202XXXXXX2022": {
+    "card_key": "pinelabs",
+    "account_number": "201202XXXXXX2022",
+    "individual_name": "541778XXXXXX2044",
+    "flagged_dates": [
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-21",
+      "2026-11-24",
+      "2026-11-28",
+      "2026-12-01"
+    ],
+    "cumulative_alerts": 10,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 2,
+    "last_flagged_date": "2026-12-01",
+    "daily_history": [
+      {
+        "date": "2026-10-31",
+        "frequency": 5,
+        "total_usd_equivalent": 3203.92
+      },
+      {
+        "date": "2026-11-01",
+        "frequency": 4,
+        "total_usd_equivalent": 1578.24
+      },
+      {
+        "date": "2026-11-03",
+        "frequency": 11,
+        "total_usd_equivalent": 4090.17
+      },
+      {
+        "date": "2026-11-04",
+        "frequency": 5,
+        "total_usd_equivalent": 2047.72
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 12,
+        "total_usd_equivalent": 3053.77
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 8,
+        "total_usd_equivalent": 4373.61
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 5,
+        "total_usd_equivalent": 1847.09
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 9,
+        "total_usd_equivalent": 2429.46
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 6,
+        "total_usd_equivalent": 1588.04
+      },
+      {
+        "date": "2026-12-01",
+        "frequency": 4,
+        "total_usd_equivalent": 1736.31
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "pinelabs:250602XXXXXX5022": {
+    "card_key": "pinelabs",
+    "account_number": "250602XXXXXX5022",
+    "individual_name": "541778XXXXXX1788",
+    "flagged_dates": [
+      "2026-10-31",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-12",
+      "2026-11-15",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-12-01",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-08"
+    ],
+    "cumulative_alerts": 20,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 7,
+    "last_flagged_date": "2026-12-08",
+    "daily_history": [
+      {
+        "date": "2026-10-31",
+        "frequency": 5,
+        "total_usd_equivalent": 3177.08
+      },
+      {
+        "date": "2026-11-04",
+        "frequency": 5,
+        "total_usd_equivalent": 1712.2
+      },
+      {
+        "date": "2026-11-05",
+        "frequency": 6,
+        "total_usd_equivalent": 3176.67
+      },
+      {
+        "date": "2026-11-06",
+        "frequency": 4,
+        "total_usd_equivalent": 2006.59
+      },
+      {
+        "date": "2026-11-12",
+        "frequency": 7,
+        "total_usd_equivalent": 4290.36
+      },
+      {
+        "date": "2026-11-15",
+        "frequency": 8,
+        "total_usd_equivalent": 4530.94
+      },
+      {
+        "date": "2026-11-16",
+        "frequency": 6,
+        "total_usd_equivalent": 4812.5
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 4,
+        "total_usd_equivalent": 2625.99
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 6,
+        "total_usd_equivalent": 3708.56
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 13,
+        "total_usd_equivalent": 2708.98
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 5,
+        "total_usd_equivalent": 1602.59
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 6,
+        "total_usd_equivalent": 4725.9
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 8,
+        "total_usd_equivalent": 5087.06
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 12,
+        "total_usd_equivalent": 4954.98
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 6,
+        "total_usd_equivalent": 3377.15
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 6,
+        "total_usd_equivalent": 4144.36
+      },
+      {
+        "date": "2026-12-01",
+        "frequency": 4,
+        "total_usd_equivalent": 1502.59
+      },
+      {
+        "date": "2026-12-04",
+        "frequency": 5,
+        "total_usd_equivalent": 1713.98
+      },
+      {
+        "date": "2026-12-05",
+        "frequency": 7,
+        "total_usd_equivalent": 2990.25
+      },
+      {
+        "date": "2026-12-08",
+        "frequency": 5,
+        "total_usd_equivalent": 2318.95
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX5022_2026-12-08.xlsx",
+    "last_cumulative_report_date": "2026-12-08"
+  },
+  "pinelabs:250602XXXXXX7022": {
+    "card_key": "pinelabs",
+    "account_number": "250602XXXXXX7022",
+    "individual_name": "541778XXXXXX6044",
+    "flagged_dates": [
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-05",
+      "2026-11-08",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-12-01",
+      "2026-12-02"
+    ],
+    "cumulative_alerts": 24,
+    "consecutive_streak": 2,
+    "max_consecutive_streak": 14,
+    "last_flagged_date": "2026-12-02",
+    "daily_history": [
+      {
+        "date": "2026-10-31",
+        "frequency": 4,
+        "total_usd_equivalent": 2272.81
+      },
+      {
+        "date": "2026-11-01",
+        "frequency": 8,
+        "total_usd_equivalent": 4058.96
+      },
+      {
+        "date": "2026-11-05",
+        "frequency": 8,
+        "total_usd_equivalent": 2353.23
+      },
+      {
+        "date": "2026-11-08",
+        "frequency": 5,
+        "total_usd_equivalent": 3442.19
+      },
+      {
+        "date": "2026-11-09",
+        "frequency": 8,
+        "total_usd_equivalent": 5666.03
+      },
+      {
+        "date": "2026-11-10",
+        "frequency": 7,
+        "total_usd_equivalent": 2201.2
+      },
+      {
+        "date": "2026-11-13",
+        "frequency": 5,
+        "total_usd_equivalent": 2080.67
+      },
+      {
+        "date": "2026-11-14",
+        "frequency": 4,
+        "total_usd_equivalent": 2328.66
+      },
+      {
+        "date": "2026-11-15",
+        "frequency": 6,
+        "total_usd_equivalent": 2350.91
+      },
+      {
+        "date": "2026-11-16",
+        "frequency": 7,
+        "total_usd_equivalent": 2315.45
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 14,
+        "total_usd_equivalent": 5815.0
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 7,
+        "total_usd_equivalent": 3523.18
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 7,
+        "total_usd_equivalent": 4555.89
+      },
+      {
+        "date": "2026-11-20",
+        "frequency": 11,
+        "total_usd_equivalent": 5908.13
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 17,
+        "total_usd_equivalent": 6887.48
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 19,
+        "total_usd_equivalent": 2795.98
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 5,
+        "total_usd_equivalent": 3909.45
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 5,
+        "total_usd_equivalent": 3097.53
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 13,
+        "total_usd_equivalent": 5652.89
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 7,
+        "total_usd_equivalent": 4386.83
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 11,
+        "total_usd_equivalent": 10101.43
+      },
+      {
+        "date": "2026-11-29",
+        "frequency": 8,
+        "total_usd_equivalent": 3198.7
+      },
+      {
+        "date": "2026-12-01",
+        "frequency": 8,
+        "total_usd_equivalent": 4220.48
+      },
+      {
+        "date": "2026-12-02",
+        "frequency": 6,
+        "total_usd_equivalent": 3906.4
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX7022_2026-12-02.xlsx",
+    "last_cumulative_report_date": "2026-12-02"
+  },
+  "pinelabs:201202XXXXXX6022": {
+    "card_key": "pinelabs",
+    "account_number": "201202XXXXXX6022",
+    "individual_name": "541778XXXXXX7622",
+    "flagged_dates": [
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-08",
+      "2026-11-14",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-12-03",
+      "2026-12-08"
+    ],
+    "cumulative_alerts": 12,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 4,
+    "last_flagged_date": "2026-12-08",
+    "daily_history": [
+      {
+        "date": "2026-11-01",
+        "frequency": 6,
+        "total_usd_equivalent": 3703.88
+      },
+      {
+        "date": "2026-11-02",
+        "frequency": 4,
+        "total_usd_equivalent": 1921.89
+      },
+      {
+        "date": "2026-11-08",
+        "frequency": 5,
+        "total_usd_equivalent": 1584.61
+      },
+      {
+        "date": "2026-11-14",
+        "frequency": 5,
+        "total_usd_equivalent": 1901.64
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 8,
+        "total_usd_equivalent": 3809.28
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 4,
+        "total_usd_equivalent": 2707.46
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 7,
+        "total_usd_equivalent": 2925.58
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 4,
+        "total_usd_equivalent": 1636.49
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 5,
+        "total_usd_equivalent": 1789.76
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 6,
+        "total_usd_equivalent": 5047.32
+      },
+      {
+        "date": "2026-12-03",
+        "frequency": 6,
+        "total_usd_equivalent": 2275.9
+      },
+      {
+        "date": "2026-12-08",
+        "frequency": 8,
+        "total_usd_equivalent": 2298.53
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_201202XXXXXX6022_2026-12-08.xlsx",
+    "last_cumulative_report_date": "2026-12-08"
+  },
+  "pinelabs:250602XXXXXX3022": {
+    "card_key": "pinelabs",
+    "account_number": "250602XXXXXX3022",
+    "individual_name": "541778XXXXXX1729",
+    "flagged_dates": [
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-07",
+      "2026-11-12",
+      "2026-11-16",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-12-02",
+      "2026-12-03",
+      "2026-12-04",
+      "2026-12-07",
+      "2026-12-08"
+    ],
+    "cumulative_alerts": 20,
+    "consecutive_streak": 2,
+    "max_consecutive_streak": 6,
+    "last_flagged_date": "2026-12-08",
+    "daily_history": [
+      {
+        "date": "2026-11-01",
+        "frequency": 5,
+        "total_usd_equivalent": 3152.68
+      },
+      {
+        "date": "2026-11-02",
+        "frequency": 6,
+        "total_usd_equivalent": 3088.77
+      },
+      {
+        "date": "2026-11-03",
+        "frequency": 4,
+        "total_usd_equivalent": 1963.13
+      },
+      {
+        "date": "2026-11-07",
+        "frequency": 8,
+        "total_usd_equivalent": 2865.05
+      },
+      {
+        "date": "2026-11-12",
+        "frequency": 6,
+        "total_usd_equivalent": 1759.41
+      },
+      {
+        "date": "2026-11-16",
+        "frequency": 5,
+        "total_usd_equivalent": 3231.07
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 10,
+        "total_usd_equivalent": 8183.17
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 6,
+        "total_usd_equivalent": 3557.5
+      },
+      {
+        "date": "2026-11-20",
+        "frequency": 5,
+        "total_usd_equivalent": 5430.5
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 18,
+        "total_usd_equivalent": 3907.91
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 10,
+        "total_usd_equivalent": 1913.97
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 4,
+        "total_usd_equivalent": 1508.32
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 10,
+        "total_usd_equivalent": 5528.87
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 6,
+        "total_usd_equivalent": 4557.7
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 5,
+        "total_usd_equivalent": 2581.86
+      },
+      {
+        "date": "2026-12-02",
+        "frequency": 7,
+        "total_usd_equivalent": 5158.0
+      },
+      {
+        "date": "2026-12-03",
+        "frequency": 4,
+        "total_usd_equivalent": 2073.74
+      },
+      {
+        "date": "2026-12-04",
+        "frequency": 4,
+        "total_usd_equivalent": 1596.22
+      },
+      {
+        "date": "2026-12-07",
+        "frequency": 15,
+        "total_usd_equivalent": 6610.45
+      },
+      {
+        "date": "2026-12-08",
+        "frequency": 4,
+        "total_usd_equivalent": 2122.85
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX3022_2026-12-08.xlsx",
+    "last_cumulative_report_date": "2026-12-08"
+  },
+  "pinelabs:230510XXXXXX7022": {
+    "card_key": "pinelabs",
+    "account_number": "230510XXXXXX7022",
+    "individual_name": "541778XXXXXX9932",
+    "flagged_dates": [
+      "2026-11-01",
+      "2026-11-04",
+      "2026-11-07",
+      "2026-11-08",
+      "2026-11-15",
+      "2026-11-17",
+      "2026-11-19",
+      "2026-11-21",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-12-06",
+      "2026-12-07"
+    ],
+    "cumulative_alerts": 15,
+    "consecutive_streak": 2,
+    "max_consecutive_streak": 3,
+    "last_flagged_date": "2026-12-07",
+    "daily_history": [
+      {
+        "date": "2026-11-01",
+        "frequency": 8,
+        "total_usd_equivalent": 2585.68
+      },
+      {
+        "date": "2026-11-04",
+        "frequency": 6,
+        "total_usd_equivalent": 1791.2
+      },
+      {
+        "date": "2026-11-07",
+        "frequency": 8,
+        "total_usd_equivalent": 2597.85
+      },
+      {
+        "date": "2026-11-08",
+        "frequency": 6,
+        "total_usd_equivalent": 1987.67
+      },
+      {
+        "date": "2026-11-15",
+        "frequency": 8,
+        "total_usd_equivalent": 2638.52
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 5,
+        "total_usd_equivalent": 1955.5
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 6,
+        "total_usd_equivalent": 2376.94
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 4,
+        "total_usd_equivalent": 2187.99
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 6,
+        "total_usd_equivalent": 1871.93
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 8,
+        "total_usd_equivalent": 3095.89
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 5,
+        "total_usd_equivalent": 2855.19
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 6,
+        "total_usd_equivalent": 2693.65
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 8,
+        "total_usd_equivalent": 2036.56
+      },
+      {
+        "date": "2026-12-06",
+        "frequency": 5,
+        "total_usd_equivalent": 2042.97
+      },
+      {
+        "date": "2026-12-07",
+        "frequency": 5,
+        "total_usd_equivalent": 1515.2
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX7022_2026-12-07.xlsx",
+    "last_cumulative_report_date": "2026-12-07"
+  },
+  "pinelabs:201202XXXXXX0022": {
+    "card_key": "pinelabs",
+    "account_number": "201202XXXXXX0022",
+    "individual_name": "541778XXXXXX7878",
+    "flagged_dates": [
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-11",
+      "2026-11-12",
+      "2026-11-20",
+      "2026-11-23",
+      "2026-11-28"
+    ],
+    "cumulative_alerts": 7,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 2,
+    "last_flagged_date": "2026-11-28",
+    "daily_history": [
+      {
+        "date": "2026-11-01",
+        "frequency": 4,
+        "total_usd_equivalent": 1862.85
+      },
+      {
+        "date": "2026-11-02",
+        "frequency": 4,
+        "total_usd_equivalent": 1596.39
+      },
+      {
+        "date": "2026-11-11",
+        "frequency": 9,
+        "total_usd_equivalent": 1952.54
+      },
+      {
+        "date": "2026-11-12",
+        "frequency": 5,
+        "total_usd_equivalent": 3086.41
+      },
+      {
+        "date": "2026-11-20",
+        "frequency": 6,
+        "total_usd_equivalent": 1928.47
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 12,
+        "total_usd_equivalent": 1770.08
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 6,
+        "total_usd_equivalent": 5054.39
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "pinelabs:250602XXXXXX9022": {
+    "card_key": "pinelabs",
+    "account_number": "250602XXXXXX9022",
+    "individual_name": "541778XXXXXX3157",
+    "flagged_dates": [
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-06",
+      "2026-11-12",
+      "2026-11-14",
+      "2026-11-15",
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-12-01",
+      "2026-12-04",
+      "2026-12-05",
+      "2026-12-06"
+    ],
+    "cumulative_alerts": 20,
+    "consecutive_streak": 3,
+    "max_consecutive_streak": 8,
+    "last_flagged_date": "2026-12-06",
+    "daily_history": [
+      {
+        "date": "2026-11-02",
+        "frequency": 8,
+        "total_usd_equivalent": 3882.55
+      },
+      {
+        "date": "2026-11-03",
+        "frequency": 6,
+        "total_usd_equivalent": 7271.03
+      },
+      {
+        "date": "2026-11-06",
+        "frequency": 6,
+        "total_usd_equivalent": 3047.83
+      },
+      {
+        "date": "2026-11-12",
+        "frequency": 5,
+        "total_usd_equivalent": 2353.92
+      },
+      {
+        "date": "2026-11-14",
+        "frequency": 16,
+        "total_usd_equivalent": 8744.71
+      },
+      {
+        "date": "2026-11-15",
+        "frequency": 9,
+        "total_usd_equivalent": 4329.99
+      },
+      {
+        "date": "2026-11-16",
+        "frequency": 6,
+        "total_usd_equivalent": 1960.99
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 13,
+        "total_usd_equivalent": 4724.9
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 7,
+        "total_usd_equivalent": 4484.89
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 11,
+        "total_usd_equivalent": 4734.78
+      },
+      {
+        "date": "2026-11-20",
+        "frequency": 12,
+        "total_usd_equivalent": 4308.84
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 9,
+        "total_usd_equivalent": 4097.42
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 4,
+        "total_usd_equivalent": 1541.88
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 5,
+        "total_usd_equivalent": 2747.58
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 7,
+        "total_usd_equivalent": 4000.56
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 7,
+        "total_usd_equivalent": 4208.81
+      },
+      {
+        "date": "2026-12-01",
+        "frequency": 6,
+        "total_usd_equivalent": 1955.49
+      },
+      {
+        "date": "2026-12-04",
+        "frequency": 6,
+        "total_usd_equivalent": 6418.0
+      },
+      {
+        "date": "2026-12-05",
+        "frequency": 5,
+        "total_usd_equivalent": 6308.0
+      },
+      {
+        "date": "2026-12-06",
+        "frequency": 5,
+        "total_usd_equivalent": 2166.51
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX9022_2026-12-06.xlsx",
+    "last_cumulative_report_date": "2026-12-06"
+  },
+  "pinelabs:210415XXXXXX7022": {
+    "card_key": "pinelabs",
+    "account_number": "210415XXXXXX7022",
+    "individual_name": "541778XXXXXX9653",
+    "flagged_dates": [
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-14",
+      "2026-11-17",
+      "2026-11-21",
+      "2026-11-25",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-05"
+    ],
+    "cumulative_alerts": 12,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 3,
+    "last_flagged_date": "2026-12-05",
+    "daily_history": [
+      {
+        "date": "2026-11-02",
+        "frequency": 6,
+        "total_usd_equivalent": 3387.0
+      },
+      {
+        "date": "2026-11-03",
+        "frequency": 9,
+        "total_usd_equivalent": 2006.22
+      },
+      {
+        "date": "2026-11-04",
+        "frequency": 6,
+        "total_usd_equivalent": 2364.29
+      },
+      {
+        "date": "2026-11-14",
+        "frequency": 11,
+        "total_usd_equivalent": 1883.36
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 10,
+        "total_usd_equivalent": 3339.67
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 10,
+        "total_usd_equivalent": 1956.0
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 4,
+        "total_usd_equivalent": 2758.53
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 4,
+        "total_usd_equivalent": 1516.0
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 4,
+        "total_usd_equivalent": 2167.24
+      },
+      {
+        "date": "2026-12-01",
+        "frequency": 5,
+        "total_usd_equivalent": 2021.07
+      },
+      {
+        "date": "2026-12-02",
+        "frequency": 4,
+        "total_usd_equivalent": 1658.81
+      },
+      {
+        "date": "2026-12-05",
+        "frequency": 6,
+        "total_usd_equivalent": 2824.6
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX7022_2026-12-05.xlsx",
+    "last_cumulative_report_date": "2026-12-05"
+  },
+  "pinelabs:230510XXXXXX5022": {
+    "card_key": "pinelabs",
+    "account_number": "230510XXXXXX5022",
+    "individual_name": "541778XXXXXX3034",
+    "flagged_dates": [
+      "2026-11-02",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-15",
+      "2026-11-17",
+      "2026-11-19",
+      "2026-11-21",
+      "2026-11-23",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-12-01",
+      "2026-12-05"
+    ],
+    "cumulative_alerts": 12,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 3,
+    "last_flagged_date": "2026-12-05",
+    "daily_history": [
+      {
+        "date": "2026-11-02",
+        "frequency": 9,
+        "total_usd_equivalent": 2496.72
+      },
+      {
+        "date": "2026-11-13",
+        "frequency": 5,
+        "total_usd_equivalent": 2047.05
+      },
+      {
+        "date": "2026-11-14",
+        "frequency": 8,
+        "total_usd_equivalent": 2866.35
+      },
+      {
+        "date": "2026-11-15",
+        "frequency": 4,
+        "total_usd_equivalent": 2243.5
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 4,
+        "total_usd_equivalent": 1739.29
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 4,
+        "total_usd_equivalent": 1784.08
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 7,
+        "total_usd_equivalent": 2930.76
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 11,
+        "total_usd_equivalent": 3959.26
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 10,
+        "total_usd_equivalent": 5158.58
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 5,
+        "total_usd_equivalent": 2959.23
+      },
+      {
+        "date": "2026-12-01",
+        "frequency": 5,
+        "total_usd_equivalent": 1942.35
+      },
+      {
+        "date": "2026-12-05",
+        "frequency": 7,
+        "total_usd_equivalent": 2046.22
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX5022_2026-12-05.xlsx",
+    "last_cumulative_report_date": "2026-12-05"
+  },
+  "pinelabs:230510XXXXXX1022": {
+    "card_key": "pinelabs",
+    "account_number": "230510XXXXXX1022",
+    "individual_name": "541778XXXXXX8811",
+    "flagged_dates": [
+      "2026-11-02",
+      "2026-11-04",
+      "2026-11-08",
+      "2026-11-09",
+      "2026-11-10",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-12-01"
+    ],
+    "cumulative_alerts": 14,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 3,
+    "last_flagged_date": "2026-12-01",
+    "daily_history": [
+      {
+        "date": "2026-11-02",
+        "frequency": 6,
+        "total_usd_equivalent": 1756.67
+      },
+      {
+        "date": "2026-11-04",
+        "frequency": 8,
+        "total_usd_equivalent": 2049.55
+      },
+      {
+        "date": "2026-11-08",
+        "frequency": 16,
+        "total_usd_equivalent": 3942.64
+      },
+      {
+        "date": "2026-11-09",
+        "frequency": 4,
+        "total_usd_equivalent": 1996.59
+      },
+      {
+        "date": "2026-11-10",
+        "frequency": 5,
+        "total_usd_equivalent": 1734.7
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 11,
+        "total_usd_equivalent": 6759.02
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 6,
+        "total_usd_equivalent": 2191.39
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 13,
+        "total_usd_equivalent": 5809.33
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 7,
+        "total_usd_equivalent": 1904.91
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 6,
+        "total_usd_equivalent": 2061.89
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 10,
+        "total_usd_equivalent": 4447.3
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 6,
+        "total_usd_equivalent": 1751.77
+      },
+      {
+        "date": "2026-11-29",
+        "frequency": 4,
+        "total_usd_equivalent": 1547.55
+      },
+      {
+        "date": "2026-12-01",
+        "frequency": 5,
+        "total_usd_equivalent": 1935.51
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX1022_2026-12-01.xlsx",
+    "last_cumulative_report_date": "2026-12-01"
+  },
   "visa:P000000000001412348": {
     "card_key": "visa",
     "account_number": "P000000000001412348",
@@ -55,6 +1717,128 @@
         "date": "2026-11-03",
         "frequency": 4,
         "total_usd_equivalent": 4883.4
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "pinelabs:210415XXXXXX3022": {
+    "card_key": "pinelabs",
+    "account_number": "210415XXXXXX3022",
+    "individual_name": "541778XXXXXX9711",
+    "flagged_dates": [
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-13",
+      "2026-11-14",
+      "2026-11-17",
+      "2026-11-19",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-11-28",
+      "2026-12-06"
+    ],
+    "cumulative_alerts": 14,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 6,
+    "last_flagged_date": "2026-12-06",
+    "daily_history": [
+      {
+        "date": "2026-11-03",
+        "frequency": 4,
+        "total_usd_equivalent": 3586.91
+      },
+      {
+        "date": "2026-11-04",
+        "frequency": 6,
+        "total_usd_equivalent": 2797.54
+      },
+      {
+        "date": "2026-11-05",
+        "frequency": 10,
+        "total_usd_equivalent": 1810.22
+      },
+      {
+        "date": "2026-11-13",
+        "frequency": 17,
+        "total_usd_equivalent": 3363.86
+      },
+      {
+        "date": "2026-11-14",
+        "frequency": 8,
+        "total_usd_equivalent": 2965.46
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 8,
+        "total_usd_equivalent": 3726.68
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 10,
+        "total_usd_equivalent": 4558.45
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 13,
+        "total_usd_equivalent": 6930.21
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 5,
+        "total_usd_equivalent": 2629.93
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 7,
+        "total_usd_equivalent": 5209.72
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 6,
+        "total_usd_equivalent": 4978.0
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 6,
+        "total_usd_equivalent": 2948.16
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 7,
+        "total_usd_equivalent": 2804.42
+      },
+      {
+        "date": "2026-12-06",
+        "frequency": 5,
+        "total_usd_equivalent": 1970.29
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX3022_2026-12-06.xlsx",
+    "last_cumulative_report_date": "2026-12-06"
+  },
+  "vegapay:1000000000000040": {
+    "card_key": "vegapay",
+    "account_number": "1000000000000040",
+    "individual_name": "JODIN GEORGE",
+    "flagged_dates": [
+      "2026-11-03"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-11-03",
+    "daily_history": [
+      {
+        "date": "2026-11-03",
+        "frequency": 4,
+        "total_usd_equivalent": 1548.73
       }
     ],
     "cumulative_report_generated": false,
@@ -127,6 +1911,94 @@
     "cumulative_report_file": null,
     "last_cumulative_report_date": null
   },
+  "pinelabs:230510XXXXXX9022": {
+    "card_key": "pinelabs",
+    "account_number": "230510XXXXXX9022",
+    "individual_name": "541778XXXXXX7855",
+    "flagged_dates": [
+      "2026-11-04",
+      "2026-11-07",
+      "2026-11-16",
+      "2026-11-19",
+      "2026-11-21",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-11-27",
+      "2026-12-04",
+      "2026-12-06"
+    ],
+    "cumulative_alerts": 12,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 5,
+    "last_flagged_date": "2026-12-06",
+    "daily_history": [
+      {
+        "date": "2026-11-04",
+        "frequency": 9,
+        "total_usd_equivalent": 3263.03
+      },
+      {
+        "date": "2026-11-07",
+        "frequency": 6,
+        "total_usd_equivalent": 1921.82
+      },
+      {
+        "date": "2026-11-16",
+        "frequency": 4,
+        "total_usd_equivalent": 2119.86
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 4,
+        "total_usd_equivalent": 3112.23
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 6,
+        "total_usd_equivalent": 2045.74
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 6,
+        "total_usd_equivalent": 2230.79
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 4,
+        "total_usd_equivalent": 2201.88
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 5,
+        "total_usd_equivalent": 1707.09
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 4,
+        "total_usd_equivalent": 1730.1
+      },
+      {
+        "date": "2026-11-27",
+        "frequency": 10,
+        "total_usd_equivalent": 4187.54
+      },
+      {
+        "date": "2026-12-04",
+        "frequency": 5,
+        "total_usd_equivalent": 2300.77
+      },
+      {
+        "date": "2026-12-06",
+        "frequency": 10,
+        "total_usd_equivalent": 2639.15
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX9022_2026-12-06.xlsx",
+    "last_cumulative_report_date": "2026-12-06"
+  },
   "visa:P000000000001801985": {
     "card_key": "visa",
     "account_number": "P000000000001801985",
@@ -148,6 +2020,100 @@
     "cumulative_report_generated": false,
     "cumulative_report_file": null,
     "last_cumulative_report_date": null
+  },
+  "pinelabs:210415XXXXXX9022": {
+    "card_key": "pinelabs",
+    "account_number": "210415XXXXXX9022",
+    "individual_name": "541778XXXXXX5131",
+    "flagged_dates": [
+      "2026-11-05",
+      "2026-11-10",
+      "2026-11-15",
+      "2026-11-16",
+      "2026-11-18",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-28",
+      "2026-11-29",
+      "2026-12-03"
+    ],
+    "cumulative_alerts": 13,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 3,
+    "last_flagged_date": "2026-12-03",
+    "daily_history": [
+      {
+        "date": "2026-11-05",
+        "frequency": 6,
+        "total_usd_equivalent": 3008.5
+      },
+      {
+        "date": "2026-11-10",
+        "frequency": 8,
+        "total_usd_equivalent": 2129.79
+      },
+      {
+        "date": "2026-11-15",
+        "frequency": 5,
+        "total_usd_equivalent": 2080.54
+      },
+      {
+        "date": "2026-11-16",
+        "frequency": 12,
+        "total_usd_equivalent": 3865.71
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 6,
+        "total_usd_equivalent": 2882.65
+      },
+      {
+        "date": "2026-11-20",
+        "frequency": 4,
+        "total_usd_equivalent": 6748.01
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 5,
+        "total_usd_equivalent": 3607.7
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 5,
+        "total_usd_equivalent": 2327.0
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 10,
+        "total_usd_equivalent": 2844.14
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 4,
+        "total_usd_equivalent": 2007.76
+      },
+      {
+        "date": "2026-11-28",
+        "frequency": 6,
+        "total_usd_equivalent": 2863.3
+      },
+      {
+        "date": "2026-11-29",
+        "frequency": 5,
+        "total_usd_equivalent": 1988.04
+      },
+      {
+        "date": "2026-12-03",
+        "frequency": 14,
+        "total_usd_equivalent": 3821.98
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX9022_2026-12-03.xlsx",
+    "last_cumulative_report_date": "2026-12-03"
   },
   "visa:P000000000002527368": {
     "card_key": "visa",
@@ -293,6 +2259,76 @@
     "cumulative_report_file": null,
     "last_cumulative_report_date": null
   },
+  "pinelabs:201202XXXXXX8022": {
+    "card_key": "pinelabs",
+    "account_number": "201202XXXXXX8022",
+    "individual_name": "541778XXXXXX0552",
+    "flagged_dates": [
+      "2026-11-09",
+      "2026-11-16",
+      "2026-11-18",
+      "2026-11-21",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-11-25",
+      "2026-11-26",
+      "2026-12-08"
+    ],
+    "cumulative_alerts": 9,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 4,
+    "last_flagged_date": "2026-12-08",
+    "daily_history": [
+      {
+        "date": "2026-11-09",
+        "frequency": 5,
+        "total_usd_equivalent": 2364.8
+      },
+      {
+        "date": "2026-11-16",
+        "frequency": 6,
+        "total_usd_equivalent": 1680.62
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 4,
+        "total_usd_equivalent": 1912.12
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 5,
+        "total_usd_equivalent": 2283.09
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 5,
+        "total_usd_equivalent": 4212.0
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 4,
+        "total_usd_equivalent": 1624.53
+      },
+      {
+        "date": "2026-11-25",
+        "frequency": 4,
+        "total_usd_equivalent": 1707.91
+      },
+      {
+        "date": "2026-11-26",
+        "frequency": 5,
+        "total_usd_equivalent": 2113.74
+      },
+      {
+        "date": "2026-12-08",
+        "frequency": 5,
+        "total_usd_equivalent": 2193.12
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_201202XXXXXX8022_2026-12-08.xlsx",
+    "last_cumulative_report_date": "2026-12-08"
+  },
   "visa:P000000000000899205": {
     "card_key": "visa",
     "account_number": "P000000000000899205",
@@ -314,6 +2350,88 @@
     "cumulative_report_generated": false,
     "cumulative_report_file": null,
     "last_cumulative_report_date": null
+  },
+  "pinelabs:201202XXXXXX4022": {
+    "card_key": "pinelabs",
+    "account_number": "201202XXXXXX4022",
+    "individual_name": "541778XXXXXX9399",
+    "flagged_dates": [
+      "2026-11-13",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20",
+      "2026-11-21",
+      "2026-11-22",
+      "2026-11-23",
+      "2026-11-24",
+      "2026-12-01",
+      "2026-12-05"
+    ],
+    "cumulative_alerts": 11,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 8,
+    "last_flagged_date": "2026-12-05",
+    "daily_history": [
+      {
+        "date": "2026-11-13",
+        "frequency": 4,
+        "total_usd_equivalent": 2285.93
+      },
+      {
+        "date": "2026-11-17",
+        "frequency": 4,
+        "total_usd_equivalent": 1784.02
+      },
+      {
+        "date": "2026-11-18",
+        "frequency": 4,
+        "total_usd_equivalent": 3207.89
+      },
+      {
+        "date": "2026-11-19",
+        "frequency": 5,
+        "total_usd_equivalent": 1715.64
+      },
+      {
+        "date": "2026-11-20",
+        "frequency": 15,
+        "total_usd_equivalent": 6345.14
+      },
+      {
+        "date": "2026-11-21",
+        "frequency": 10,
+        "total_usd_equivalent": 4400.58
+      },
+      {
+        "date": "2026-11-22",
+        "frequency": 4,
+        "total_usd_equivalent": 2226.08
+      },
+      {
+        "date": "2026-11-23",
+        "frequency": 4,
+        "total_usd_equivalent": 1669.55
+      },
+      {
+        "date": "2026-11-24",
+        "frequency": 4,
+        "total_usd_equivalent": 3403.5
+      },
+      {
+        "date": "2026-12-01",
+        "frequency": 5,
+        "total_usd_equivalent": 1558.35
+      },
+      {
+        "date": "2026-12-05",
+        "frequency": 8,
+        "total_usd_equivalent": 2467.35
+      }
+    ],
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_pinelabs_201202XXXXXX4022_2026-12-05.xlsx",
+    "last_cumulative_report_date": "2026-12-05"
   },
   "visa:P000000000001804775": {
     "card_key": "visa",
@@ -563,12 +2681,13 @@
     "individual_name": "SATHEES RAJENDRAN",
     "flagged_dates": [
       "2026-11-26",
-      "2026-12-02"
+      "2026-12-02",
+      "2026-12-04"
     ],
-    "cumulative_alerts": 2,
+    "cumulative_alerts": 3,
     "consecutive_streak": 1,
     "max_consecutive_streak": 1,
-    "last_flagged_date": "2026-12-02",
+    "last_flagged_date": "2026-12-04",
     "daily_history": [
       {
         "date": "2026-11-26",
@@ -579,6 +2698,11 @@
         "date": "2026-12-02",
         "frequency": 4,
         "total_usd_equivalent": 1987.09
+      },
+      {
+        "date": "2026-12-04",
+        "frequency": 4,
+        "total_usd_equivalent": 1980.75
       }
     ],
     "cumulative_report_generated": false,
@@ -679,1998 +2803,19 @@
     "cumulative_report_file": null,
     "last_cumulative_report_date": null
   },
-  "pinelabs:250602XXXXXX1022": {
-    "card_key": "pinelabs",
-    "account_number": "250602XXXXXX1022",
-    "individual_name": "541778XXXXXX5268",
-    "flagged_dates": [
-      "2026-10-30",
-      "2026-11-01",
-      "2026-11-03",
-      "2026-11-04",
-      "2026-11-07",
-      "2026-11-09",
-      "2026-11-10",
-      "2026-11-11",
-      "2026-11-12",
-      "2026-11-13",
-      "2026-11-16",
-      "2026-11-19",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-23",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-27",
-      "2026-11-28",
-      "2026-11-29",
-      "2026-12-02"
-    ],
-    "cumulative_alerts": 22,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 5,
-    "last_flagged_date": "2026-12-02",
-    "daily_history": [
-      {
-        "date": "2026-10-30",
-        "frequency": 4,
-        "total_usd_equivalent": 4014.5
-      },
-      {
-        "date": "2026-11-01",
-        "frequency": 4,
-        "total_usd_equivalent": 2670.71
-      },
-      {
-        "date": "2026-11-03",
-        "frequency": 9,
-        "total_usd_equivalent": 3270.11
-      },
-      {
-        "date": "2026-11-04",
-        "frequency": 15,
-        "total_usd_equivalent": 6925.76
-      },
-      {
-        "date": "2026-11-07",
-        "frequency": 4,
-        "total_usd_equivalent": 2619.14
-      },
-      {
-        "date": "2026-11-09",
-        "frequency": 11,
-        "total_usd_equivalent": 3178.59
-      },
-      {
-        "date": "2026-11-10",
-        "frequency": 7,
-        "total_usd_equivalent": 3577.43
-      },
-      {
-        "date": "2026-11-11",
-        "frequency": 8,
-        "total_usd_equivalent": 3881.04
-      },
-      {
-        "date": "2026-11-12",
-        "frequency": 6,
-        "total_usd_equivalent": 2129.46
-      },
-      {
-        "date": "2026-11-13",
-        "frequency": 6,
-        "total_usd_equivalent": 2133.65
-      },
-      {
-        "date": "2026-11-16",
-        "frequency": 5,
-        "total_usd_equivalent": 2740.89
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 15,
-        "total_usd_equivalent": 7856.39
-      },
-      {
-        "date": "2026-11-20",
-        "frequency": 8,
-        "total_usd_equivalent": 4467.55
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 8,
-        "total_usd_equivalent": 6162.46
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 11,
-        "total_usd_equivalent": 4751.23
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 10,
-        "total_usd_equivalent": 2707.85
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 5,
-        "total_usd_equivalent": 2931.51
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 4,
-        "total_usd_equivalent": 2262.02
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 7,
-        "total_usd_equivalent": 3987.47
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 7,
-        "total_usd_equivalent": 5398.27
-      },
-      {
-        "date": "2026-11-29",
-        "frequency": 4,
-        "total_usd_equivalent": 2184.82
-      },
-      {
-        "date": "2026-12-02",
-        "frequency": 6,
-        "total_usd_equivalent": 2558.87
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX1022_2026-12-02.xlsx",
-    "last_cumulative_report_date": "2026-12-02"
-  },
-  "pinelabs:210415XXXXXX5022": {
-    "card_key": "pinelabs",
-    "account_number": "210415XXXXXX5022",
-    "individual_name": "541778XXXXXX6324",
-    "flagged_dates": [
-      "2026-10-31",
-      "2026-11-01",
-      "2026-11-04",
-      "2026-11-05",
-      "2026-11-15",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-28",
-      "2026-12-01",
-      "2026-12-02",
-      "2026-12-03"
-    ],
-    "cumulative_alerts": 14,
-    "consecutive_streak": 3,
-    "max_consecutive_streak": 3,
-    "last_flagged_date": "2026-12-03",
-    "daily_history": [
-      {
-        "date": "2026-10-31",
-        "frequency": 7,
-        "total_usd_equivalent": 6383.41
-      },
-      {
-        "date": "2026-11-01",
-        "frequency": 5,
-        "total_usd_equivalent": 3158.62
-      },
-      {
-        "date": "2026-11-04",
-        "frequency": 9,
-        "total_usd_equivalent": 3863.01
-      },
-      {
-        "date": "2026-11-05",
-        "frequency": 5,
-        "total_usd_equivalent": 1831.05
-      },
-      {
-        "date": "2026-11-15",
-        "frequency": 7,
-        "total_usd_equivalent": 2987.76
-      },
-      {
-        "date": "2026-11-20",
-        "frequency": 8,
-        "total_usd_equivalent": 2481.41
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 11,
-        "total_usd_equivalent": 6366.04
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 5,
-        "total_usd_equivalent": 2821.59
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 9,
-        "total_usd_equivalent": 4815.18
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 7,
-        "total_usd_equivalent": 1974.25
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 6,
-        "total_usd_equivalent": 1548.9
-      },
-      {
-        "date": "2026-12-01",
-        "frequency": 4,
-        "total_usd_equivalent": 1800.69
-      },
-      {
-        "date": "2026-12-02",
-        "frequency": 5,
-        "total_usd_equivalent": 3939.88
-      },
-      {
-        "date": "2026-12-03",
-        "frequency": 6,
-        "total_usd_equivalent": 3092.84
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX5022_2026-12-03.xlsx",
-    "last_cumulative_report_date": "2026-12-03"
-  },
-  "pinelabs:210415XXXXXX1022": {
-    "card_key": "pinelabs",
-    "account_number": "210415XXXXXX1022",
-    "individual_name": "541778XXXXXX7851",
-    "flagged_dates": [
-      "2026-10-31",
-      "2026-11-01",
-      "2026-11-02",
-      "2026-11-03",
-      "2026-11-04",
-      "2026-11-05",
-      "2026-11-06",
-      "2026-11-09",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-24",
-      "2026-11-26",
-      "2026-11-29",
-      "2026-12-02"
-    ],
-    "cumulative_alerts": 16,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 7,
-    "last_flagged_date": "2026-12-02",
-    "daily_history": [
-      {
-        "date": "2026-10-31",
-        "frequency": 8,
-        "total_usd_equivalent": 3873.97
-      },
-      {
-        "date": "2026-11-01",
-        "frequency": 6,
-        "total_usd_equivalent": 3286.12
-      },
-      {
-        "date": "2026-11-02",
-        "frequency": 4,
-        "total_usd_equivalent": 1620.21
-      },
-      {
-        "date": "2026-11-03",
-        "frequency": 4,
-        "total_usd_equivalent": 2321.7
-      },
-      {
-        "date": "2026-11-04",
-        "frequency": 8,
-        "total_usd_equivalent": 3536.24
-      },
-      {
-        "date": "2026-11-05",
-        "frequency": 6,
-        "total_usd_equivalent": 2568.59
-      },
-      {
-        "date": "2026-11-06",
-        "frequency": 10,
-        "total_usd_equivalent": 3287.94
-      },
-      {
-        "date": "2026-11-09",
-        "frequency": 8,
-        "total_usd_equivalent": 1671.18
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 10,
-        "total_usd_equivalent": 3171.78
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 8,
-        "total_usd_equivalent": 2714.25
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 6,
-        "total_usd_equivalent": 4190.11
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 6,
-        "total_usd_equivalent": 2198.17
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 5,
-        "total_usd_equivalent": 3010.0
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 9,
-        "total_usd_equivalent": 4276.66
-      },
-      {
-        "date": "2026-11-29",
-        "frequency": 6,
-        "total_usd_equivalent": 2732.66
-      },
-      {
-        "date": "2026-12-02",
-        "frequency": 6,
-        "total_usd_equivalent": 2789.88
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX1022_2026-12-02.xlsx",
-    "last_cumulative_report_date": "2026-12-02"
-  },
-  "pinelabs:230510XXXXXX3022": {
-    "card_key": "pinelabs",
-    "account_number": "230510XXXXXX3022",
-    "individual_name": "541778XXXXXX6250",
-    "flagged_dates": [
-      "2026-10-31",
-      "2026-11-01",
-      "2026-11-06",
-      "2026-11-07",
-      "2026-11-12",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-27",
-      "2026-11-28"
-    ],
-    "cumulative_alerts": 15,
-    "consecutive_streak": 8,
-    "max_consecutive_streak": 8,
-    "last_flagged_date": "2026-11-28",
-    "daily_history": [
-      {
-        "date": "2026-10-31",
-        "frequency": 8,
-        "total_usd_equivalent": 3745.17
-      },
-      {
-        "date": "2026-11-01",
-        "frequency": 14,
-        "total_usd_equivalent": 5708.97
-      },
-      {
-        "date": "2026-11-06",
-        "frequency": 10,
-        "total_usd_equivalent": 3222.19
-      },
-      {
-        "date": "2026-11-07",
-        "frequency": 8,
-        "total_usd_equivalent": 1707.76
-      },
-      {
-        "date": "2026-11-12",
-        "frequency": 4,
-        "total_usd_equivalent": 1508.07
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 5,
-        "total_usd_equivalent": 2131.54
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 4,
-        "total_usd_equivalent": 2623.75
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 16,
-        "total_usd_equivalent": 4877.99
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 6,
-        "total_usd_equivalent": 2977.26
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 9,
-        "total_usd_equivalent": 3795.41
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 8,
-        "total_usd_equivalent": 2853.35
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 7,
-        "total_usd_equivalent": 2344.56
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 13,
-        "total_usd_equivalent": 4055.92
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 16,
-        "total_usd_equivalent": 4855.87
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 8,
-        "total_usd_equivalent": 2043.17
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX3022_2026-11-28.xlsx",
-    "last_cumulative_report_date": "2026-11-28"
-  },
-  "pinelabs:201202XXXXXX2022": {
-    "card_key": "pinelabs",
-    "account_number": "201202XXXXXX2022",
-    "individual_name": "541778XXXXXX2044",
-    "flagged_dates": [
-      "2026-10-31",
-      "2026-11-01",
-      "2026-11-03",
-      "2026-11-04",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-21",
-      "2026-11-24",
-      "2026-11-28",
-      "2026-12-01"
-    ],
-    "cumulative_alerts": 10,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 2,
-    "last_flagged_date": "2026-12-01",
-    "daily_history": [
-      {
-        "date": "2026-10-31",
-        "frequency": 5,
-        "total_usd_equivalent": 3203.92
-      },
-      {
-        "date": "2026-11-01",
-        "frequency": 4,
-        "total_usd_equivalent": 1578.24
-      },
-      {
-        "date": "2026-11-03",
-        "frequency": 11,
-        "total_usd_equivalent": 4090.17
-      },
-      {
-        "date": "2026-11-04",
-        "frequency": 5,
-        "total_usd_equivalent": 2047.72
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 12,
-        "total_usd_equivalent": 3053.77
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 8,
-        "total_usd_equivalent": 4373.61
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 5,
-        "total_usd_equivalent": 1847.09
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 9,
-        "total_usd_equivalent": 2429.46
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 6,
-        "total_usd_equivalent": 1588.04
-      },
-      {
-        "date": "2026-12-01",
-        "frequency": 4,
-        "total_usd_equivalent": 1736.31
-      }
-    ],
-    "cumulative_report_generated": false,
-    "cumulative_report_file": null,
-    "last_cumulative_report_date": null
-  },
-  "pinelabs:250602XXXXXX5022": {
-    "card_key": "pinelabs",
-    "account_number": "250602XXXXXX5022",
-    "individual_name": "541778XXXXXX1788",
-    "flagged_dates": [
-      "2026-10-31",
-      "2026-11-04",
-      "2026-11-05",
-      "2026-11-06",
-      "2026-11-12",
-      "2026-11-15",
-      "2026-11-16",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-22",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-27",
-      "2026-11-28",
-      "2026-12-01"
-    ],
-    "cumulative_alerts": 17,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 7,
-    "last_flagged_date": "2026-12-01",
-    "daily_history": [
-      {
-        "date": "2026-10-31",
-        "frequency": 5,
-        "total_usd_equivalent": 3177.08
-      },
-      {
-        "date": "2026-11-04",
-        "frequency": 5,
-        "total_usd_equivalent": 1712.2
-      },
-      {
-        "date": "2026-11-05",
-        "frequency": 6,
-        "total_usd_equivalent": 3176.67
-      },
-      {
-        "date": "2026-11-06",
-        "frequency": 4,
-        "total_usd_equivalent": 2006.59
-      },
-      {
-        "date": "2026-11-12",
-        "frequency": 7,
-        "total_usd_equivalent": 4290.36
-      },
-      {
-        "date": "2026-11-15",
-        "frequency": 8,
-        "total_usd_equivalent": 4530.94
-      },
-      {
-        "date": "2026-11-16",
-        "frequency": 6,
-        "total_usd_equivalent": 4812.5
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 4,
-        "total_usd_equivalent": 2625.99
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 6,
-        "total_usd_equivalent": 3708.56
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 13,
-        "total_usd_equivalent": 2708.98
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 5,
-        "total_usd_equivalent": 1602.59
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 6,
-        "total_usd_equivalent": 4725.9
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 8,
-        "total_usd_equivalent": 5087.06
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 12,
-        "total_usd_equivalent": 4954.98
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 6,
-        "total_usd_equivalent": 3377.15
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 6,
-        "total_usd_equivalent": 4144.36
-      },
-      {
-        "date": "2026-12-01",
-        "frequency": 4,
-        "total_usd_equivalent": 1502.59
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX5022_2026-12-01.xlsx",
-    "last_cumulative_report_date": "2026-12-01"
-  },
-  "pinelabs:250602XXXXXX7022": {
-    "card_key": "pinelabs",
-    "account_number": "250602XXXXXX7022",
-    "individual_name": "541778XXXXXX6044",
-    "flagged_dates": [
-      "2026-10-31",
-      "2026-11-01",
-      "2026-11-05",
-      "2026-11-08",
-      "2026-11-09",
-      "2026-11-10",
-      "2026-11-13",
-      "2026-11-14",
-      "2026-11-15",
-      "2026-11-16",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-19",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-28",
-      "2026-11-29",
-      "2026-12-01",
-      "2026-12-02"
-    ],
-    "cumulative_alerts": 24,
-    "consecutive_streak": 2,
-    "max_consecutive_streak": 14,
-    "last_flagged_date": "2026-12-02",
-    "daily_history": [
-      {
-        "date": "2026-10-31",
-        "frequency": 4,
-        "total_usd_equivalent": 2272.81
-      },
-      {
-        "date": "2026-11-01",
-        "frequency": 8,
-        "total_usd_equivalent": 4058.96
-      },
-      {
-        "date": "2026-11-05",
-        "frequency": 8,
-        "total_usd_equivalent": 2353.23
-      },
-      {
-        "date": "2026-11-08",
-        "frequency": 5,
-        "total_usd_equivalent": 3442.19
-      },
-      {
-        "date": "2026-11-09",
-        "frequency": 8,
-        "total_usd_equivalent": 5666.03
-      },
-      {
-        "date": "2026-11-10",
-        "frequency": 7,
-        "total_usd_equivalent": 2201.2
-      },
-      {
-        "date": "2026-11-13",
-        "frequency": 5,
-        "total_usd_equivalent": 2080.67
-      },
-      {
-        "date": "2026-11-14",
-        "frequency": 4,
-        "total_usd_equivalent": 2328.66
-      },
-      {
-        "date": "2026-11-15",
-        "frequency": 6,
-        "total_usd_equivalent": 2350.91
-      },
-      {
-        "date": "2026-11-16",
-        "frequency": 7,
-        "total_usd_equivalent": 2315.45
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 14,
-        "total_usd_equivalent": 5815.0
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 7,
-        "total_usd_equivalent": 3523.18
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 7,
-        "total_usd_equivalent": 4555.89
-      },
-      {
-        "date": "2026-11-20",
-        "frequency": 11,
-        "total_usd_equivalent": 5908.13
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 17,
-        "total_usd_equivalent": 6887.48
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 19,
-        "total_usd_equivalent": 2795.98
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 5,
-        "total_usd_equivalent": 3909.45
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 5,
-        "total_usd_equivalent": 3097.53
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 13,
-        "total_usd_equivalent": 5652.89
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 7,
-        "total_usd_equivalent": 4386.83
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 11,
-        "total_usd_equivalent": 10101.43
-      },
-      {
-        "date": "2026-11-29",
-        "frequency": 8,
-        "total_usd_equivalent": 3198.7
-      },
-      {
-        "date": "2026-12-01",
-        "frequency": 8,
-        "total_usd_equivalent": 4220.48
-      },
-      {
-        "date": "2026-12-02",
-        "frequency": 6,
-        "total_usd_equivalent": 3906.4
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX7022_2026-12-02.xlsx",
-    "last_cumulative_report_date": "2026-12-02"
-  },
-  "pinelabs:201202XXXXXX6022": {
-    "card_key": "pinelabs",
-    "account_number": "201202XXXXXX6022",
-    "individual_name": "541778XXXXXX7622",
-    "flagged_dates": [
-      "2026-11-01",
-      "2026-11-02",
-      "2026-11-08",
-      "2026-11-14",
-      "2026-11-18",
-      "2026-11-19",
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-12-03"
-    ],
-    "cumulative_alerts": 11,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 4,
-    "last_flagged_date": "2026-12-03",
-    "daily_history": [
-      {
-        "date": "2026-11-01",
-        "frequency": 6,
-        "total_usd_equivalent": 3703.88
-      },
-      {
-        "date": "2026-11-02",
-        "frequency": 4,
-        "total_usd_equivalent": 1921.89
-      },
-      {
-        "date": "2026-11-08",
-        "frequency": 5,
-        "total_usd_equivalent": 1584.61
-      },
-      {
-        "date": "2026-11-14",
-        "frequency": 5,
-        "total_usd_equivalent": 1901.64
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 8,
-        "total_usd_equivalent": 3809.28
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 4,
-        "total_usd_equivalent": 2707.46
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 7,
-        "total_usd_equivalent": 2925.58
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 4,
-        "total_usd_equivalent": 1636.49
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 5,
-        "total_usd_equivalent": 1789.76
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 6,
-        "total_usd_equivalent": 5047.32
-      },
-      {
-        "date": "2026-12-03",
-        "frequency": 6,
-        "total_usd_equivalent": 2275.9
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_201202XXXXXX6022_2026-12-03.xlsx",
-    "last_cumulative_report_date": "2026-12-03"
-  },
-  "pinelabs:250602XXXXXX3022": {
-    "card_key": "pinelabs",
-    "account_number": "250602XXXXXX3022",
-    "individual_name": "541778XXXXXX1729",
-    "flagged_dates": [
-      "2026-11-01",
-      "2026-11-02",
-      "2026-11-03",
-      "2026-11-07",
-      "2026-11-12",
-      "2026-11-16",
-      "2026-11-18",
-      "2026-11-19",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-23",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-27",
-      "2026-12-02",
-      "2026-12-03"
-    ],
-    "cumulative_alerts": 17,
-    "consecutive_streak": 2,
-    "max_consecutive_streak": 6,
-    "last_flagged_date": "2026-12-03",
-    "daily_history": [
-      {
-        "date": "2026-11-01",
-        "frequency": 5,
-        "total_usd_equivalent": 3152.68
-      },
-      {
-        "date": "2026-11-02",
-        "frequency": 6,
-        "total_usd_equivalent": 3088.77
-      },
-      {
-        "date": "2026-11-03",
-        "frequency": 4,
-        "total_usd_equivalent": 1963.13
-      },
-      {
-        "date": "2026-11-07",
-        "frequency": 8,
-        "total_usd_equivalent": 2865.05
-      },
-      {
-        "date": "2026-11-12",
-        "frequency": 6,
-        "total_usd_equivalent": 1759.41
-      },
-      {
-        "date": "2026-11-16",
-        "frequency": 5,
-        "total_usd_equivalent": 3231.07
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 10,
-        "total_usd_equivalent": 8183.17
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 6,
-        "total_usd_equivalent": 3557.5
-      },
-      {
-        "date": "2026-11-20",
-        "frequency": 5,
-        "total_usd_equivalent": 5430.5
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 18,
-        "total_usd_equivalent": 3907.91
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 10,
-        "total_usd_equivalent": 1913.97
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 4,
-        "total_usd_equivalent": 1508.32
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 10,
-        "total_usd_equivalent": 5528.87
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 6,
-        "total_usd_equivalent": 4557.7
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 5,
-        "total_usd_equivalent": 2581.86
-      },
-      {
-        "date": "2026-12-02",
-        "frequency": 7,
-        "total_usd_equivalent": 5158.0
-      },
-      {
-        "date": "2026-12-03",
-        "frequency": 4,
-        "total_usd_equivalent": 2073.74
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX3022_2026-12-03.xlsx",
-    "last_cumulative_report_date": "2026-12-03"
-  },
-  "pinelabs:230510XXXXXX7022": {
-    "card_key": "pinelabs",
-    "account_number": "230510XXXXXX7022",
-    "individual_name": "541778XXXXXX9932",
-    "flagged_dates": [
-      "2026-11-01",
-      "2026-11-04",
-      "2026-11-07",
-      "2026-11-08",
-      "2026-11-15",
-      "2026-11-17",
-      "2026-11-19",
-      "2026-11-21",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-26",
-      "2026-11-27",
-      "2026-11-28"
-    ],
-    "cumulative_alerts": 13,
-    "consecutive_streak": 3,
-    "max_consecutive_streak": 3,
-    "last_flagged_date": "2026-11-28",
-    "daily_history": [
-      {
-        "date": "2026-11-01",
-        "frequency": 8,
-        "total_usd_equivalent": 2585.68
-      },
-      {
-        "date": "2026-11-04",
-        "frequency": 6,
-        "total_usd_equivalent": 1791.2
-      },
-      {
-        "date": "2026-11-07",
-        "frequency": 8,
-        "total_usd_equivalent": 2597.85
-      },
-      {
-        "date": "2026-11-08",
-        "frequency": 6,
-        "total_usd_equivalent": 1987.67
-      },
-      {
-        "date": "2026-11-15",
-        "frequency": 8,
-        "total_usd_equivalent": 2638.52
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 5,
-        "total_usd_equivalent": 1955.5
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 6,
-        "total_usd_equivalent": 2376.94
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 4,
-        "total_usd_equivalent": 2187.99
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 6,
-        "total_usd_equivalent": 1871.93
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 8,
-        "total_usd_equivalent": 3095.89
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 5,
-        "total_usd_equivalent": 2855.19
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 6,
-        "total_usd_equivalent": 2693.65
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 8,
-        "total_usd_equivalent": 2036.56
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX7022_2026-11-28.xlsx",
-    "last_cumulative_report_date": "2026-11-28"
-  },
-  "pinelabs:201202XXXXXX0022": {
-    "card_key": "pinelabs",
-    "account_number": "201202XXXXXX0022",
-    "individual_name": "541778XXXXXX7878",
-    "flagged_dates": [
-      "2026-11-01",
-      "2026-11-02",
-      "2026-11-11",
-      "2026-11-12",
-      "2026-11-20",
-      "2026-11-23",
-      "2026-11-28"
-    ],
-    "cumulative_alerts": 7,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 2,
-    "last_flagged_date": "2026-11-28",
-    "daily_history": [
-      {
-        "date": "2026-11-01",
-        "frequency": 4,
-        "total_usd_equivalent": 1862.85
-      },
-      {
-        "date": "2026-11-02",
-        "frequency": 4,
-        "total_usd_equivalent": 1596.39
-      },
-      {
-        "date": "2026-11-11",
-        "frequency": 9,
-        "total_usd_equivalent": 1952.54
-      },
-      {
-        "date": "2026-11-12",
-        "frequency": 5,
-        "total_usd_equivalent": 3086.41
-      },
-      {
-        "date": "2026-11-20",
-        "frequency": 6,
-        "total_usd_equivalent": 1928.47
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 12,
-        "total_usd_equivalent": 1770.08
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 6,
-        "total_usd_equivalent": 5054.39
-      }
-    ],
-    "cumulative_report_generated": false,
-    "cumulative_report_file": null,
-    "last_cumulative_report_date": null
-  },
-  "pinelabs:250602XXXXXX9022": {
-    "card_key": "pinelabs",
-    "account_number": "250602XXXXXX9022",
-    "individual_name": "541778XXXXXX3157",
-    "flagged_dates": [
-      "2026-11-02",
-      "2026-11-03",
-      "2026-11-06",
-      "2026-11-12",
-      "2026-11-14",
-      "2026-11-15",
-      "2026-11-16",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-19",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-27",
-      "2026-11-28",
-      "2026-12-01"
-    ],
-    "cumulative_alerts": 17,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 8,
-    "last_flagged_date": "2026-12-01",
-    "daily_history": [
-      {
-        "date": "2026-11-02",
-        "frequency": 8,
-        "total_usd_equivalent": 3882.55
-      },
-      {
-        "date": "2026-11-03",
-        "frequency": 6,
-        "total_usd_equivalent": 7271.03
-      },
-      {
-        "date": "2026-11-06",
-        "frequency": 6,
-        "total_usd_equivalent": 3047.83
-      },
-      {
-        "date": "2026-11-12",
-        "frequency": 5,
-        "total_usd_equivalent": 2353.92
-      },
-      {
-        "date": "2026-11-14",
-        "frequency": 16,
-        "total_usd_equivalent": 8744.71
-      },
-      {
-        "date": "2026-11-15",
-        "frequency": 9,
-        "total_usd_equivalent": 4329.99
-      },
-      {
-        "date": "2026-11-16",
-        "frequency": 6,
-        "total_usd_equivalent": 1960.99
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 13,
-        "total_usd_equivalent": 4724.9
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 7,
-        "total_usd_equivalent": 4484.89
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 11,
-        "total_usd_equivalent": 4734.78
-      },
-      {
-        "date": "2026-11-20",
-        "frequency": 12,
-        "total_usd_equivalent": 4308.84
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 9,
-        "total_usd_equivalent": 4097.42
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 4,
-        "total_usd_equivalent": 1541.88
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 5,
-        "total_usd_equivalent": 2747.58
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 7,
-        "total_usd_equivalent": 4000.56
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 7,
-        "total_usd_equivalent": 4208.81
-      },
-      {
-        "date": "2026-12-01",
-        "frequency": 6,
-        "total_usd_equivalent": 1955.49
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_250602XXXXXX9022_2026-12-01.xlsx",
-    "last_cumulative_report_date": "2026-12-01"
-  },
-  "pinelabs:210415XXXXXX7022": {
-    "card_key": "pinelabs",
-    "account_number": "210415XXXXXX7022",
-    "individual_name": "541778XXXXXX9653",
-    "flagged_dates": [
-      "2026-11-02",
-      "2026-11-03",
-      "2026-11-04",
-      "2026-11-14",
-      "2026-11-17",
-      "2026-11-21",
-      "2026-11-25",
-      "2026-11-27",
-      "2026-11-28",
-      "2026-12-01",
-      "2026-12-02"
-    ],
-    "cumulative_alerts": 11,
-    "consecutive_streak": 2,
-    "max_consecutive_streak": 3,
-    "last_flagged_date": "2026-12-02",
-    "daily_history": [
-      {
-        "date": "2026-11-02",
-        "frequency": 6,
-        "total_usd_equivalent": 3387.0
-      },
-      {
-        "date": "2026-11-03",
-        "frequency": 9,
-        "total_usd_equivalent": 2006.22
-      },
-      {
-        "date": "2026-11-04",
-        "frequency": 6,
-        "total_usd_equivalent": 2364.29
-      },
-      {
-        "date": "2026-11-14",
-        "frequency": 11,
-        "total_usd_equivalent": 1883.36
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 10,
-        "total_usd_equivalent": 3339.67
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 10,
-        "total_usd_equivalent": 1956.0
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 4,
-        "total_usd_equivalent": 2758.53
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 4,
-        "total_usd_equivalent": 1516.0
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 4,
-        "total_usd_equivalent": 2167.24
-      },
-      {
-        "date": "2026-12-01",
-        "frequency": 5,
-        "total_usd_equivalent": 2021.07
-      },
-      {
-        "date": "2026-12-02",
-        "frequency": 4,
-        "total_usd_equivalent": 1658.81
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX7022_2026-12-02.xlsx",
-    "last_cumulative_report_date": "2026-12-02"
-  },
-  "pinelabs:230510XXXXXX5022": {
-    "card_key": "pinelabs",
-    "account_number": "230510XXXXXX5022",
-    "individual_name": "541778XXXXXX3034",
-    "flagged_dates": [
-      "2026-11-02",
-      "2026-11-13",
-      "2026-11-14",
-      "2026-11-15",
-      "2026-11-17",
-      "2026-11-19",
-      "2026-11-21",
-      "2026-11-23",
-      "2026-11-26",
-      "2026-11-27",
-      "2026-12-01"
-    ],
-    "cumulative_alerts": 11,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 3,
-    "last_flagged_date": "2026-12-01",
-    "daily_history": [
-      {
-        "date": "2026-11-02",
-        "frequency": 9,
-        "total_usd_equivalent": 2496.72
-      },
-      {
-        "date": "2026-11-13",
-        "frequency": 5,
-        "total_usd_equivalent": 2047.05
-      },
-      {
-        "date": "2026-11-14",
-        "frequency": 8,
-        "total_usd_equivalent": 2866.35
-      },
-      {
-        "date": "2026-11-15",
-        "frequency": 4,
-        "total_usd_equivalent": 2243.5
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 4,
-        "total_usd_equivalent": 1739.29
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 4,
-        "total_usd_equivalent": 1784.08
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 7,
-        "total_usd_equivalent": 2930.76
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 11,
-        "total_usd_equivalent": 3959.26
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 10,
-        "total_usd_equivalent": 5158.58
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 5,
-        "total_usd_equivalent": 2959.23
-      },
-      {
-        "date": "2026-12-01",
-        "frequency": 5,
-        "total_usd_equivalent": 1942.35
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX5022_2026-12-01.xlsx",
-    "last_cumulative_report_date": "2026-12-01"
-  },
-  "pinelabs:230510XXXXXX1022": {
-    "card_key": "pinelabs",
-    "account_number": "230510XXXXXX1022",
-    "individual_name": "541778XXXXXX8811",
-    "flagged_dates": [
-      "2026-11-02",
-      "2026-11-04",
-      "2026-11-08",
-      "2026-11-09",
-      "2026-11-10",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-28",
-      "2026-11-29",
-      "2026-12-01"
-    ],
-    "cumulative_alerts": 14,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 3,
-    "last_flagged_date": "2026-12-01",
-    "daily_history": [
-      {
-        "date": "2026-11-02",
-        "frequency": 6,
-        "total_usd_equivalent": 1756.67
-      },
-      {
-        "date": "2026-11-04",
-        "frequency": 8,
-        "total_usd_equivalent": 2049.55
-      },
-      {
-        "date": "2026-11-08",
-        "frequency": 16,
-        "total_usd_equivalent": 3942.64
-      },
-      {
-        "date": "2026-11-09",
-        "frequency": 4,
-        "total_usd_equivalent": 1996.59
-      },
-      {
-        "date": "2026-11-10",
-        "frequency": 5,
-        "total_usd_equivalent": 1734.7
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 11,
-        "total_usd_equivalent": 6759.02
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 6,
-        "total_usd_equivalent": 2191.39
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 13,
-        "total_usd_equivalent": 5809.33
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 7,
-        "total_usd_equivalent": 1904.91
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 6,
-        "total_usd_equivalent": 2061.89
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 10,
-        "total_usd_equivalent": 4447.3
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 6,
-        "total_usd_equivalent": 1751.77
-      },
-      {
-        "date": "2026-11-29",
-        "frequency": 4,
-        "total_usd_equivalent": 1547.55
-      },
-      {
-        "date": "2026-12-01",
-        "frequency": 5,
-        "total_usd_equivalent": 1935.51
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX1022_2026-12-01.xlsx",
-    "last_cumulative_report_date": "2026-12-01"
-  },
-  "pinelabs:210415XXXXXX3022": {
-    "card_key": "pinelabs",
-    "account_number": "210415XXXXXX3022",
-    "individual_name": "541778XXXXXX9711",
-    "flagged_dates": [
-      "2026-11-03",
-      "2026-11-04",
-      "2026-11-05",
-      "2026-11-13",
-      "2026-11-14",
-      "2026-11-17",
-      "2026-11-19",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-27",
-      "2026-11-28"
-    ],
-    "cumulative_alerts": 13,
-    "consecutive_streak": 6,
-    "max_consecutive_streak": 6,
-    "last_flagged_date": "2026-11-28",
-    "daily_history": [
-      {
-        "date": "2026-11-03",
-        "frequency": 4,
-        "total_usd_equivalent": 3586.91
-      },
-      {
-        "date": "2026-11-04",
-        "frequency": 6,
-        "total_usd_equivalent": 2797.54
-      },
-      {
-        "date": "2026-11-05",
-        "frequency": 10,
-        "total_usd_equivalent": 1810.22
-      },
-      {
-        "date": "2026-11-13",
-        "frequency": 17,
-        "total_usd_equivalent": 3363.86
-      },
-      {
-        "date": "2026-11-14",
-        "frequency": 8,
-        "total_usd_equivalent": 2965.46
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 8,
-        "total_usd_equivalent": 3726.68
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 10,
-        "total_usd_equivalent": 4558.45
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 13,
-        "total_usd_equivalent": 6930.21
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 5,
-        "total_usd_equivalent": 2629.93
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 7,
-        "total_usd_equivalent": 5209.72
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 6,
-        "total_usd_equivalent": 4978.0
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 6,
-        "total_usd_equivalent": 2948.16
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 7,
-        "total_usd_equivalent": 2804.42
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX3022_2026-11-28.xlsx",
-    "last_cumulative_report_date": "2026-11-28"
-  },
-  "pinelabs:230510XXXXXX9022": {
-    "card_key": "pinelabs",
-    "account_number": "230510XXXXXX9022",
-    "individual_name": "541778XXXXXX7855",
-    "flagged_dates": [
-      "2026-11-04",
-      "2026-11-07",
-      "2026-11-16",
-      "2026-11-19",
-      "2026-11-21",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-25",
-      "2026-11-26",
-      "2026-11-27"
-    ],
-    "cumulative_alerts": 10,
-    "consecutive_streak": 5,
-    "max_consecutive_streak": 5,
-    "last_flagged_date": "2026-11-27",
-    "daily_history": [
-      {
-        "date": "2026-11-04",
-        "frequency": 9,
-        "total_usd_equivalent": 3263.03
-      },
-      {
-        "date": "2026-11-07",
-        "frequency": 6,
-        "total_usd_equivalent": 1921.82
-      },
-      {
-        "date": "2026-11-16",
-        "frequency": 4,
-        "total_usd_equivalent": 2119.86
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 4,
-        "total_usd_equivalent": 3112.23
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 6,
-        "total_usd_equivalent": 2045.74
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 6,
-        "total_usd_equivalent": 2230.79
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 4,
-        "total_usd_equivalent": 2201.88
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 5,
-        "total_usd_equivalent": 1707.09
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 4,
-        "total_usd_equivalent": 1730.1
-      },
-      {
-        "date": "2026-11-27",
-        "frequency": 10,
-        "total_usd_equivalent": 4187.54
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_230510XXXXXX9022_2026-11-27.xlsx",
-    "last_cumulative_report_date": "2026-11-27"
-  },
-  "pinelabs:210415XXXXXX9022": {
-    "card_key": "pinelabs",
-    "account_number": "210415XXXXXX9022",
-    "individual_name": "541778XXXXXX5131",
-    "flagged_dates": [
-      "2026-11-05",
-      "2026-11-10",
-      "2026-11-15",
-      "2026-11-16",
-      "2026-11-18",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-25",
-      "2026-11-28",
-      "2026-11-29",
-      "2026-12-03"
-    ],
-    "cumulative_alerts": 13,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 3,
-    "last_flagged_date": "2026-12-03",
-    "daily_history": [
-      {
-        "date": "2026-11-05",
-        "frequency": 6,
-        "total_usd_equivalent": 3008.5
-      },
-      {
-        "date": "2026-11-10",
-        "frequency": 8,
-        "total_usd_equivalent": 2129.79
-      },
-      {
-        "date": "2026-11-15",
-        "frequency": 5,
-        "total_usd_equivalent": 2080.54
-      },
-      {
-        "date": "2026-11-16",
-        "frequency": 12,
-        "total_usd_equivalent": 3865.71
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 6,
-        "total_usd_equivalent": 2882.65
-      },
-      {
-        "date": "2026-11-20",
-        "frequency": 4,
-        "total_usd_equivalent": 6748.01
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 5,
-        "total_usd_equivalent": 3607.7
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 5,
-        "total_usd_equivalent": 2327.0
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 10,
-        "total_usd_equivalent": 2844.14
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 4,
-        "total_usd_equivalent": 2007.76
-      },
-      {
-        "date": "2026-11-28",
-        "frequency": 6,
-        "total_usd_equivalent": 2863.3
-      },
-      {
-        "date": "2026-11-29",
-        "frequency": 5,
-        "total_usd_equivalent": 1988.04
-      },
-      {
-        "date": "2026-12-03",
-        "frequency": 14,
-        "total_usd_equivalent": 3821.98
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_210415XXXXXX9022_2026-12-03.xlsx",
-    "last_cumulative_report_date": "2026-12-03"
-  },
-  "pinelabs:201202XXXXXX8022": {
-    "card_key": "pinelabs",
-    "account_number": "201202XXXXXX8022",
-    "individual_name": "541778XXXXXX0552",
-    "flagged_dates": [
-      "2026-11-09",
-      "2026-11-16",
-      "2026-11-18",
-      "2026-11-21",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-11-25",
-      "2026-11-26"
-    ],
-    "cumulative_alerts": 8,
-    "consecutive_streak": 4,
-    "max_consecutive_streak": 4,
-    "last_flagged_date": "2026-11-26",
-    "daily_history": [
-      {
-        "date": "2026-11-09",
-        "frequency": 5,
-        "total_usd_equivalent": 2364.8
-      },
-      {
-        "date": "2026-11-16",
-        "frequency": 6,
-        "total_usd_equivalent": 1680.62
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 4,
-        "total_usd_equivalent": 1912.12
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 5,
-        "total_usd_equivalent": 2283.09
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 5,
-        "total_usd_equivalent": 4212.0
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 4,
-        "total_usd_equivalent": 1624.53
-      },
-      {
-        "date": "2026-11-25",
-        "frequency": 4,
-        "total_usd_equivalent": 1707.91
-      },
-      {
-        "date": "2026-11-26",
-        "frequency": 5,
-        "total_usd_equivalent": 2113.74
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_201202XXXXXX8022_2026-11-26.xlsx",
-    "last_cumulative_report_date": "2026-11-26"
-  },
-  "pinelabs:201202XXXXXX4022": {
-    "card_key": "pinelabs",
-    "account_number": "201202XXXXXX4022",
-    "individual_name": "541778XXXXXX9399",
-    "flagged_dates": [
-      "2026-11-13",
-      "2026-11-17",
-      "2026-11-18",
-      "2026-11-19",
-      "2026-11-20",
-      "2026-11-21",
-      "2026-11-22",
-      "2026-11-23",
-      "2026-11-24",
-      "2026-12-01"
-    ],
-    "cumulative_alerts": 10,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 8,
-    "last_flagged_date": "2026-12-01",
-    "daily_history": [
-      {
-        "date": "2026-11-13",
-        "frequency": 4,
-        "total_usd_equivalent": 2285.93
-      },
-      {
-        "date": "2026-11-17",
-        "frequency": 4,
-        "total_usd_equivalent": 1784.02
-      },
-      {
-        "date": "2026-11-18",
-        "frequency": 4,
-        "total_usd_equivalent": 3207.89
-      },
-      {
-        "date": "2026-11-19",
-        "frequency": 5,
-        "total_usd_equivalent": 1715.64
-      },
-      {
-        "date": "2026-11-20",
-        "frequency": 15,
-        "total_usd_equivalent": 6345.14
-      },
-      {
-        "date": "2026-11-21",
-        "frequency": 10,
-        "total_usd_equivalent": 4400.58
-      },
-      {
-        "date": "2026-11-22",
-        "frequency": 4,
-        "total_usd_equivalent": 2226.08
-      },
-      {
-        "date": "2026-11-23",
-        "frequency": 4,
-        "total_usd_equivalent": 1669.55
-      },
-      {
-        "date": "2026-11-24",
-        "frequency": 4,
-        "total_usd_equivalent": 3403.5
-      },
-      {
-        "date": "2026-12-01",
-        "frequency": 5,
-        "total_usd_equivalent": 1558.35
-      }
-    ],
-    "cumulative_report_generated": true,
-    "cumulative_report_file": "cumulative_pinelabs_201202XXXXXX4022_2026-12-01.xlsx",
-    "last_cumulative_report_date": "2026-12-01"
-  },
-  "vegapay:1000000000000040": {
-    "card_key": "vegapay",
-    "account_number": "1000000000000040",
-    "individual_name": "JODIN GEORGE",
-    "flagged_dates": [
-      "2026-11-03"
-    ],
-    "cumulative_alerts": 1,
-    "consecutive_streak": 1,
-    "max_consecutive_streak": 1,
-    "last_flagged_date": "2026-11-03",
-    "daily_history": [
-      {
-        "date": "2026-11-03",
-        "frequency": 4,
-        "total_usd_equivalent": 1548.73
-      }
-    ],
-    "cumulative_report_generated": false,
-    "cumulative_report_file": null,
-    "last_cumulative_report_date": null
-  },
   "visa:P000000000002524505": {
     "card_key": "visa",
     "account_number": "P000000000002524505",
     "individual_name": "FARAMROZ IRANI",
     "flagged_dates": [
       "2026-12-02",
-      "2026-12-03"
+      "2026-12-03",
+      "2026-12-04"
     ],
-    "cumulative_alerts": 2,
-    "consecutive_streak": 2,
-    "max_consecutive_streak": 2,
-    "last_flagged_date": "2026-12-03",
+    "cumulative_alerts": 3,
+    "consecutive_streak": 3,
+    "max_consecutive_streak": 3,
+    "last_flagged_date": "2026-12-04",
     "daily_history": [
       {
         "date": "2026-12-02",
@@ -2681,11 +2826,16 @@
         "date": "2026-12-03",
         "frequency": 4,
         "total_usd_equivalent": 4788.68
+      },
+      {
+        "date": "2026-12-04",
+        "frequency": 4,
+        "total_usd_equivalent": 3698.83
       }
     ],
-    "cumulative_report_generated": false,
-    "cumulative_report_file": null,
-    "last_cumulative_report_date": null
+    "cumulative_report_generated": true,
+    "cumulative_report_file": "cumulative_visa_P000000000002524505_2026-12-04.xlsx",
+    "last_cumulative_report_date": "2026-12-04"
   },
   "visa:P000000000002524510": {
     "card_key": "visa",
@@ -2709,6 +2859,204 @@
         "date": "2026-12-03",
         "frequency": 4,
         "total_usd_equivalent": 4788.68
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "visa:P000000000001802342": {
+    "card_key": "visa",
+    "account_number": "P000000000001802342",
+    "individual_name": "PRATYAKSH PAREEK",
+    "flagged_dates": [
+      "2026-12-04"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-12-04",
+    "daily_history": [
+      {
+        "date": "2026-12-04",
+        "frequency": 4,
+        "total_usd_equivalent": 3932.25
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "visa:P000000000001398204": {
+    "card_key": "visa",
+    "account_number": "P000000000001398204",
+    "individual_name": "DEVANSHI SHARMA",
+    "flagged_dates": [
+      "2026-12-04"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-12-04",
+    "daily_history": [
+      {
+        "date": "2026-12-04",
+        "frequency": 4,
+        "total_usd_equivalent": 2000.0
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "visa:P000000000001447688": {
+    "card_key": "visa",
+    "account_number": "P000000000001447688",
+    "individual_name": "SAMPATH KAKUNURI",
+    "flagged_dates": [
+      "2026-12-04"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-12-04",
+    "daily_history": [
+      {
+        "date": "2026-12-04",
+        "frequency": 6,
+        "total_usd_equivalent": 1984.74
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "visa:P000000000001147900": {
+    "card_key": "visa",
+    "account_number": "P000000000001147900",
+    "individual_name": "LENDYL RODRIGUES",
+    "flagged_dates": [
+      "2026-12-05"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-12-05",
+    "daily_history": [
+      {
+        "date": "2026-12-05",
+        "frequency": 4,
+        "total_usd_equivalent": 2000.0
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "visa:P000000000001777248": {
+    "card_key": "visa",
+    "account_number": "P000000000001777248",
+    "individual_name": "PRANOV REDDY",
+    "flagged_dates": [
+      "2026-12-06"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-12-06",
+    "daily_history": [
+      {
+        "date": "2026-12-06",
+        "frequency": 7,
+        "total_usd_equivalent": 1943.41
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "visa:P000000000001683838": {
+    "card_key": "visa",
+    "account_number": "P000000000001683838",
+    "individual_name": "MANDANATHIL BABU",
+    "flagged_dates": [
+      "2026-12-06"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-12-06",
+    "daily_history": [
+      {
+        "date": "2026-12-06",
+        "frequency": 4,
+        "total_usd_equivalent": 1934.94
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "visa:P000000000002544105": {
+    "card_key": "visa",
+    "account_number": "P000000000002544105",
+    "individual_name": "INCHARA NAGARAJA",
+    "flagged_dates": [
+      "2026-12-06"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-12-06",
+    "daily_history": [
+      {
+        "date": "2026-12-06",
+        "frequency": 5,
+        "total_usd_equivalent": 1878.45
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "visa:P000000000001812485": {
+    "card_key": "visa",
+    "account_number": "P000000000001812485",
+    "individual_name": "SOUMYADIP MAITI",
+    "flagged_dates": [
+      "2026-12-06"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-12-06",
+    "daily_history": [
+      {
+        "date": "2026-12-06",
+        "frequency": 4,
+        "total_usd_equivalent": 1678.84
+      }
+    ],
+    "cumulative_report_generated": false,
+    "cumulative_report_file": null,
+    "last_cumulative_report_date": null
+  },
+  "visa:P000000000001815761": {
+    "card_key": "visa",
+    "account_number": "P000000000001815761",
+    "individual_name": "RAJENDER GANTYALA",
+    "flagged_dates": [
+      "2026-12-09"
+    ],
+    "cumulative_alerts": 1,
+    "consecutive_streak": 1,
+    "max_consecutive_streak": 1,
+    "last_flagged_date": "2026-12-09",
+    "daily_history": [
+      {
+        "date": "2026-12-09",
+        "frequency": 6,
+        "total_usd_equivalent": 1843.8
       }
     ],
     "cumulative_report_generated": false,

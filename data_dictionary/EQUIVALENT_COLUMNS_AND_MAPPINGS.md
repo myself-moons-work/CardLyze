@@ -25,7 +25,7 @@ The following table aligns identical business concepts across all three card pro
 | **Corporate / Company Name** | `spcnam` | `Corporate Name` | `Corporate Name` | Company name for commercial/corporate card programs. Blank for retail users. |
 | **Transaction Amount** | `SPTRN$` | `Transaction Amount` | `Transaction Amount` | Numerical amount in the original currency presented at the terminal. |
 | **Transaction Currency** | `sptrcc` | `Transaction Currency` | `Transaction Currency` | ISO 4217 3-letter currency code (e.g., USD, GBP, EUR, AED, KRW). |
-| **USD Equivalent Amount** | `spmusa` | `Billing Amount` (when USD) | `Billing Amount` (when USD) | **Essential for Task 1 ($1500 USD threshold)**. In VISA, `spmusa` is the exact spend merchant settlement amount in USD across all foreign currencies. In PineLabs and Vegapay, `Billing Amount` is in USD for USD-billed forex cards. |
+| **USD Equivalent Amount** | `spmusa` | `Billing Amount` (`Billing Currency = 'USD'` only) | `Billing Amount` (`Billing Currency = 'USD'` only) | **Essential for Task 1 ($1500 USD threshold)**. In VISA, `spmusa` is the exact spend merchant settlement amount in USD across all foreign currencies. In PineLabs and Vegapay, **non-USD transactions are excluded completely**—only rows where `Billing Currency = 'USD'` are used. |
 | **Billing Amount** | `spptam` | `Billing Amount` | `Billing Amount` | Amount billed to cardholder account/wallet. |
 | **Billing Currency** | `sppucc` | `Billing Currency` | `Billing Currency` | Currency of cardholder account/wallet. |
 | **Settlement Amount** | `spmusa` / `spptam` | `Settlement Amount` | `Settlement Amount` | Amount settled between acquirer and issuer through card network. |

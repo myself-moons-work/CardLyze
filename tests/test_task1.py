@@ -106,22 +106,32 @@ def test_visa_task1_detection_logic():
 
 
 def test_pinelabs_task1_detection_logic():
-    # PineLabs uses "Wallet Number", "mcc" with hyphen prefix, and "Billing Amount"
+    # PineLabs uses "Wallet Number", "mcc" with hyphen prefix, "Billing Amount", and "Billing Currency" == "USD"
     rows = [
-        {"Transaction Date": "28/09/2026 14:30:00", "Wallet Number": "W100", "Device Number": "5417XXXX1111", "mcc": "6011-Member ATM Cash", "Billing Amount": 500.0},
-        {"Transaction Date": "28/09/2026 15:00:00", "Wallet Number": "W100", "Device Number": "5417XXXX1111", "mcc": "6011-Member ATM Cash", "Billing Amount": 500.0},
-        {"Transaction Date": "28/09/2026 16:00:00", "Wallet Number": "W100", "Device Number": "5417XXXX1111", "mcc": "6011-Member ATM Cash", "Billing Amount": 600.0},
-        {"Transaction Date": "28/09/2026 17:00:00", "Wallet Number": "W100", "Device Number": "5417XXXX1111", "mcc": "6010-Manual Cash", "Billing Amount": 100.0},
+        {"Transaction Date": "28/09/2026 14:30:00", "Wallet Number": "W100", "Device Number": "5417XXXX1111", "mcc": "6011-Member ATM Cash", "Billing Currency": "USD", "Billing Amount": 500.0},
+        {"Transaction Date": "28/09/2026 15:00:00", "Wallet Number": "W100", "Device Number": "5417XXXX1111", "mcc": "6011-Member ATM Cash", "Billing Currency": "USD", "Billing Amount": 500.0},
+        {"Transaction Date": "28/09/2026 16:00:00", "Wallet Number": "W100", "Device Number": "5417XXXX1111", "mcc": "6011-Member ATM Cash", "Billing Currency": "USD", "Billing Amount": 600.0},
+        {"Transaction Date": "28/09/2026 17:00:00", "Wallet Number": "W100", "Device Number": "5417XXXX1111", "mcc": "6010-Manual Cash", "Billing Currency": "USD", "Billing Amount": 100.0},
+        # Non-USD transaction for W100 must be ignored completely (not counted in freq or total_usd)
+        {"Transaction Date": "28/09/2026 17:30:00", "Wallet Number": "W100", "Device Number": "5417XXXX1111", "mcc": "6011-Member ATM Cash", "Billing Currency": "GBP", "Billing Amount": 5000.0},
         
         # Another wallet: 4 txns, but only $400 total
-        {"Transaction Date": "28/09/2026 18:00:00", "Wallet Number": "W200", "Device Number": "5417XXXX2222", "mcc": "6011-Member ATM Cash", "Billing Amount": 100.0},
-        {"Transaction Date": "28/09/2026 19:00:00", "Wallet Number": "W200", "Device Number": "5417XXXX2222", "mcc": "6011-Member ATM Cash", "Billing Amount": 100.0},
-        {"Transaction Date": "28/09/2026 20:00:00", "Wallet Number": "W200", "Device Number": "5417XXXX2222", "mcc": "6011-Member ATM Cash", "Billing Amount": 100.0},
-        {"Transaction Date": "28/09/2026 21:00:00", "Wallet Number": "W200", "Device Number": "5417XXXX2222", "mcc": "6011-Member ATM Cash", "Billing Amount": 100.0},
+        {"Transaction Date": "28/09/2026 18:00:00", "Wallet Number": "W200", "Device Number": "5417XXXX2222", "mcc": "6011-Member ATM Cash", "Billing Currency": "USD", "Billing Amount": 100.0},
+        {"Transaction Date": "28/09/2026 19:00:00", "Wallet Number": "W200", "Device Number": "5417XXXX2222", "mcc": "6011-Member ATM Cash", "Billing Currency": "USD", "Billing Amount": 100.0},
+        {"Transaction Date": "28/09/2026 20:00:00", "Wallet Number": "W200", "Device Number": "5417XXXX2222", "mcc": "6011-Member ATM Cash", "Billing Currency": "USD", "Billing Amount": 100.0},
+        {"Transaction Date": "28/09/2026 21:00:00", "Wallet Number": "W200", "Device Number": "5417XXXX2222", "mcc": "6011-Member ATM Cash", "Billing Currency": "USD", "Billing Amount": 100.0},
+
+        # Wallet with 5 GBP txns > 1500 GBP -> must NOT be flagged because non-USD is excluded
+        {"Transaction Date": "28/09/2026 10:00:00", "Wallet Number": "W_GBP", "Device Number": "5417XXXX3333", "mcc": "6011-Member ATM Cash", "Billing Currency": "GBP", "Billing Amount": 900.0},
+        {"Transaction Date": "28/09/2026 10:10:00", "Wallet Number": "W_GBP", "Device Number": "5417XXXX3333", "mcc": "6011-Member ATM Cash", "Billing Currency": "GBP", "Billing Amount": 900.0},
+        {"Transaction Date": "28/09/2026 10:20:00", "Wallet Number": "W_GBP", "Device Number": "5417XXXX3333", "mcc": "6011-Member ATM Cash", "Billing Currency": "GBP", "Billing Amount": 900.0},
+        {"Transaction Date": "28/09/2026 10:30:00", "Wallet Number": "W_GBP", "Device Number": "5417XXXX3333", "mcc": "6011-Member ATM Cash", "Billing Currency": "GBP", "Billing Amount": 900.0},
     ]
     df = pd.DataFrame(rows)
 
     res = run_task1_tms_atm(df, "pinelabs", "2026-09-28")
+    assert res["excluded_non_usd_transactions"] == 5
+    assert res["total_atm_transactions"] == 8  # Only USD ATM rows (4 W100 + 4 W200)
     assert res["flagged_individuals_count"] == 1
     alert = res["alerts"][0]
     assert alert["account_number"] == "W100"
@@ -129,20 +139,29 @@ def test_pinelabs_task1_detection_logic():
     assert alert["transaction_frequency"] == 4
     assert alert["total_usd_equivalent"] == 1700.0
     assert len(res["flagged_transactions"]) == 4
+    assert set(res["flagged_transactions"]["Billing Currency"]) == {"USD"}
     assert list(res["flagged_transactions"].columns) == list(df.columns)
 
 
 def test_vegapay_task1_detection_logic():
-    # Vegapay uses "Account Number", "Card Holder Name", "MCC", "Billing Amount", "Transaction Date"
+    # Vegapay uses "Account Number", "Card Holder Name", "MCC", "Billing Amount", "Billing Currency" == "USD", "Transaction Date"
     rows = [
-        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000999", "Card Holder Name": "John Doe", "MCC": "6011", "Billing Amount": 800.0},
-        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000999", "Card Holder Name": "John Doe", "MCC": "6011", "Billing Amount": 800.0},
-        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000999", "Card Holder Name": "John Doe", "MCC": "6011", "Billing Amount": 500.0},
-        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000999", "Card Holder Name": "John Doe", "MCC": "6011", "Billing Amount": 200.0},
+        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000999", "Card Holder Name": "John Doe", "MCC": "6011", "Billing Currency": "USD", "Billing Amount": 800.0},
+        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000999", "Card Holder Name": "John Doe", "MCC": "6011", "Billing Currency": "USD", "Billing Amount": 800.0},
+        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000999", "Card Holder Name": "John Doe", "MCC": "6011", "Billing Currency": "USD", "Billing Amount": 500.0},
+        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000999", "Card Holder Name": "John Doe", "MCC": "6011", "Billing Currency": "USD", "Billing Amount": 200.0},
+        # Non-USD (GBP) rows must be skipped completely
+        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000999", "Card Holder Name": "John Doe", "MCC": "6011", "Billing Currency": "GBP", "Billing Amount": 4000.0},
+        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000888", "Card Holder Name": "GBP Only", "MCC": "6011", "Billing Currency": "GBP", "Billing Amount": 1000.0},
+        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000888", "Card Holder Name": "GBP Only", "MCC": "6011", "Billing Currency": "GBP", "Billing Amount": 1000.0},
+        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000888", "Card Holder Name": "GBP Only", "MCC": "6011", "Billing Currency": "GBP", "Billing Amount": 1000.0},
+        {"Transaction Date": "15-10-2026", "Account Number": "1000000000000888", "Card Holder Name": "GBP Only", "MCC": "6011", "Billing Currency": "GBP", "Billing Amount": 1000.0},
     ]
     df = pd.DataFrame(rows)
 
     res = run_task1_tms_atm(df, "vegapay", "2026-10-15")
+    assert res["excluded_non_usd_transactions"] == 5
+    assert res["total_atm_transactions"] == 4
     assert res["flagged_individuals_count"] == 1
     alert = res["alerts"][0]
     assert alert["account_number"] == "1000000000000999"
@@ -150,6 +169,7 @@ def test_vegapay_task1_detection_logic():
     assert alert["transaction_frequency"] == 4
     assert alert["total_usd_equivalent"] == 2300.0
     assert len(res["flagged_transactions"]) == 4
+    assert set(res["flagged_transactions"]["Billing Currency"]) == {"USD"}
     assert list(res["flagged_transactions"].columns) == list(df.columns)
 
 

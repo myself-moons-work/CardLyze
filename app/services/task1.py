@@ -2,6 +2,7 @@
 
 Requirements:
 - Extract Spend data for previous 1 day (or user-chosen date).
+- For PineLabs and Vegapay, exclude Non-USD transactions (only process rows where Billing Currency == "USD").
 - Filter by ATM MCCs (6011, 6010, 6050, 6051).
 - Identify unique individuals using Account_Number or equivalent column:
   - VISA: spacct (Cardholder Name: spname)
@@ -179,12 +180,14 @@ def run_task1_tms_atm(
             "target_date": target_date,
             "card_key": card_key,
             "total_atm_transactions": 0,
+            "excluded_non_usd_transactions": 0,
             "flagged_individuals_count": 0,
             "alerts": [],
             "flagged_transactions": pd.DataFrame(columns=df.columns),
         }
 
     # 1. Resolve Columns per Card
+    currency_col: Optional[str] = None
     if card_key == "visa":
         date_col = "spdate" if "spdate" in df.columns else "spbusd"
         mcc_col = "spmcat"
@@ -197,17 +200,22 @@ def run_task1_tms_atm(
         acct_col = "Wallet Number"
         name_col = "Device Number"  # PineLabs does not have cardholder name
         usd_col = "Billing Amount"
+        currency_col = "Billing Currency"
     elif card_key == "vegapay":
         date_col = "Transaction Date" if "Transaction Date" in df.columns else "Business Date"
         mcc_col = "MCC"
         acct_col = "Account Number"
         name_col = "Card Holder Name"
         usd_col = "Billing Amount"
+        currency_col = "Billing Currency"
     else:
         raise ValueError(f"Unknown card key: {card_key}")
 
     # Check necessary columns exist
-    for col in (date_col, mcc_col, acct_col, usd_col):
+    required_cols = [date_col, mcc_col, acct_col, usd_col]
+    if currency_col:
+        required_cols.append(currency_col)
+    for col in required_cols:
         if col not in df.columns:
             raise ValueError(f"Missing required column '{col}' for card '{card_key}'")
 
@@ -221,6 +229,26 @@ def run_task1_tms_atm(
             "target_date": target_date,
             "card_key": card_key,
             "total_atm_transactions": 0,
+            "excluded_non_usd_transactions": 0,
+            "flagged_individuals_count": 0,
+            "alerts": [],
+            "flagged_transactions": pd.DataFrame(columns=df.columns),
+        }
+
+    # 2b. Exclude Non-USD transactions for PineLabs and Vegapay
+    excluded_non_usd_count = 0
+    if currency_col:
+        curr_series = df_date[currency_col].fillna("").astype(str).str.strip().str.upper()
+        usd_curr_mask = curr_series == "USD"
+        excluded_non_usd_count = int((~usd_curr_mask).sum())
+        df_date = df_date[usd_curr_mask]
+
+    if len(df_date) == 0:
+        return {
+            "target_date": target_date,
+            "card_key": card_key,
+            "total_atm_transactions": 0,
+            "excluded_non_usd_transactions": excluded_non_usd_count,
             "flagged_individuals_count": 0,
             "alerts": [],
             "flagged_transactions": pd.DataFrame(columns=df.columns),
@@ -237,6 +265,7 @@ def run_task1_tms_atm(
             "target_date": target_date,
             "card_key": card_key,
             "total_atm_transactions": 0,
+            "excluded_non_usd_transactions": excluded_non_usd_count,
             "flagged_individuals_count": 0,
             "alerts": [],
             "flagged_transactions": pd.DataFrame(columns=df.columns),
@@ -300,6 +329,7 @@ def run_task1_tms_atm(
         "target_date": target_date,
         "card_key": card_key,
         "total_atm_transactions": total_atm_count,
+        "excluded_non_usd_transactions": excluded_non_usd_count,
         "flagged_individuals_count": len(flagged_alerts),
         "alerts": flagged_alerts,
         "flagged_transactions": flagged_df,
