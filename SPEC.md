@@ -80,10 +80,10 @@ Core schemas are defined in [`app/cards.py`](app/cards.py) (single source of tru
 - Pandas automatic date-format guessing (`pd.to_datetime` without `format=`) is prohibited across the codebase and enforced by `tests/test_date_parsing.py`.
 - Known null tokens (`"-"`, `""`, whitespace, `"NaT"`, etc.) are treated as blanks without parse failure warnings.
 
-> **IMPORTANT — Non-USD Currency Handling (PineLabs & Vegapay)**:
+> **Non-USD Currency Handling (PineLabs & Vegapay)**:
 > - **VISA** provides an explicit USD equivalent column (`spmusa`) for all transactions (`SPTRN$` / `sptrcc`).
-> - **PineLabs** (`Transaction Amount`, `Transaction Currency`, `Billing Amount`, `Billing Currency`, `Settlement Amount`, `Settlement Currency`, `Conversion Rate`) and **Vegapay** (`Transaction Amount`, `Transaction Currency`, `Billing Amount`, `Billing Currency`, `Settlement Amount`, `Settlement Currency`, `Posted Transaction Wallet Amount`, `Posted Wallet Currency`) do not have a dedicated always-USD column.
-> - Both `app/services/task1.py` and `task_1/tms_atm_task1_queries.sql` sum `ABS(Billing Amount)` directly without inspecting `Billing Currency`. Foreign ATM withdrawals billed to a USD wallet (`Billing Currency = 'USD'`) are already in USD inside `Billing Amount`; however, transactions on non-USD billing wallets (`GBP`, `EUR`, etc.) are **not FX-converted to USD** in the current logic.
+> - **PineLabs** and **Vegapay** do not have a dedicated always-USD column. Both `app/services/task1.py` and `task_1/tms_atm_task1_queries.sql` **exclude all non-USD transactions** and process only rows where `Billing Currency == 'USD'` (summing `ABS(Billing Amount)` against `1500.00`).
+> - All generated Excel reports (`Currency Notice` sheet / row) and the web UI (`/`, `/task1.html`, `/reports.html`) display a clear notice that non-USD transactions are skipped for PineLabs and Vegapay.
 
 ---
 

@@ -59,7 +59,6 @@ CardLyze's TMS-ATM logic is **complete and verified in offline simulation mode**
 - **Pending Infrastructure Inputs for Production Cutover**:
   - AWS RDS MS SQL Server endpoint, VPN access, and read-only DB credentials (to validate `SQLDatabaseProvider` live).
   - Confirmation of production MS SQL table/column schemas against `[dbo].[visa_spend]`, `[dbo].[pinelabs_spend]`, and `[dbo].[vegapay_spend]`.
-  - Confirmation of PineLabs/Vegapay multi-currency `Billing Amount` handling for non-USD billing wallets.
   - Production AWS S3 bucket name and IAM credentials/role (if cloud archival is enabled).
 
 For the full executive walkthrough, requirement traceability matrix, and integration playbook, see [`docs/TMS_ATM_INTEGRATION_GUIDE.md`](docs/TMS_ATM_INTEGRATION_GUIDE.md).
@@ -165,24 +164,24 @@ An individual cardholder is flagged if, within a single calendar day (grouped by
 - **Total ATM Volume** `> $1,500.00` (configurable via `CARDLYZE_USD_THRESHOLD`).
 
 #### Provider Column Mapping
-| Provider | Transaction Date Column | Unique Individual Key | Display / Name Column | MCC Column | USD Amount Column |
-|---|---|---|---|---|---|
-| **VISA** | `spdate` (fallback `spbusd`) | `spacct` | `spname` | `spmcat` | `spmusa` |
-| **PineLabs** | `Transaction Date` (fallback `Value Date`) | `Wallet Number` | `Device Number` (masked PAN) | `mcc` (prefix extracted) | `Billing Amount` |
-| **Vegapay** | `Transaction Date` (fallback `Business Date`) | `Account Number` | `Card Holder Name` | `MCC` | `Billing Amount` |
+| Provider | Transaction Date Column | Unique Individual Key | Display / Name Column | MCC Column | USD Amount Column | Currency Filter |
+|---|---|---|---|---|---|---|
+| **VISA** | `spdate` (fallback `spbusd`) | `spacct` | `spname` | `spmcat` | `spmusa` | All (`spmusa` is always USD) |
+| **PineLabs** | `Transaction Date` (fallback `Value Date`) | `Wallet Number` | `Device Number` (masked PAN) | `mcc` (prefix extracted) | `Billing Amount` | `Billing Currency = 'USD'` only |
+| **Vegapay** | `Transaction Date` (fallback `Business Date`) | `Account Number` | `Card Holder Name` | `MCC` | `Billing Amount` | `Billing Currency = 'USD'` only |
 
 Flagged transactions are extracted with **zero column modification** (`29` VISA, `68` PineLabs, or `61` Vegapay original columns preserved).
 
-> **IMPORTANT — Non-USD Transactions for PineLabs & Vegapay**:
+> **Non-USD Transactions Excluded for PineLabs & Vegapay**:
 > - **VISA** provides a dedicated always-USD column (`spmusa`), even when `SPTRN$` / `sptrcc` is in a foreign currency.
-> - **PineLabs** and **Vegapay** do **not** have an always-USD column, so both Python (`app/services/task1.py`) and T-SQL (`task_1/tms_atm_task1_queries.sql`) sum `ABS(Billing Amount)` directly against `1500.00`:
->   - **Case 1 (Foreign ATM spend on a USD-billed wallet, `Billing Currency == 'USD'`)**: Already handled accurately—the processor converts `Transaction Amount` (`Transaction Currency`) into USD and stores it in `Billing Amount`.
->   - **Case 2 (Non-USD wallet, e.g. `Billing Currency` is `GBP`, `EUR`, `CAD`)**: **Currently NOT converted to USD.** Neither Python nor T-SQL filters or FX-converts `Billing Currency` (or uses PineLabs `Settlement Amount` / `Settlement Currency` / `Conversion Rate`, or Vegapay `Posted Transaction Wallet Amount` / `Posted Wallet Currency`), so raw `Billing Amount` numbers are compared against `1500.00` as if they were USD. Confirm during production integration whether non-USD `Billing Currency` wallets are in scope and require FX rate conversion.
+> - **PineLabs** and **Vegapay** do **not** have an always-USD column. By business rule, both Python (`app/services/task1.py`) and T-SQL (`task_1/tms_atm_task1_queries.sql`) **exclude all non-USD transactions** and process only rows where `Billing Currency == 'USD'` (summing `ABS(Billing Amount)` against `1500.00`).
+> - A clear warning banner on the web pages (`/`, `/task1.html`, `/reports.html`) and a **`Currency Notice`** sheet/row in all generated Excel reports inform users that non-USD transactions are skipped for PineLabs and Vegapay.
 
 ### 2. Cumulative Watchlist (Threshold: 3+ Consecutive Back-to-Back Days)
 - Every day an individual breaches the daily ATM cash-out rule, `AlertLedger` records that date idempotently in `report_generation/alert_ledger.json` (`+1` alert per distinct flagged date, sorted chronologically) and computes `consecutive_streak` and `max_consecutive_streak` using `datetime.date.fromisoformat` (naturally handling month boundaries like `2026-11-29` -> `2026-11-30` -> `2026-12-01`).
+- Daily Excel reports (`daily_report_<card>_<date>.xlsx`) contain three sheets: `Alerts Summary`, `Flagged Transactions` (unmodified original rows), and `Currency Notice` (non-USD exclusion notice and skipped count).
 - When an individual reaches **3 or more consecutive back-to-back alert days** (`max_consecutive_streak >= CARDLYZE_CUMULATIVE_ALERT_THRESHOLD`, default `3`), they enter the High-Risk Watchlist (3 non-consecutive gap days remain under observation without triggering a dossier).
-- The engine automatically compiles a **Full History Investigation Dossier** (`cumulative_<card>_<acct>_<date>.xlsx`) with three sheets: `Dossier Overview`, `Alert Milestones`, and `Full Transaction History` (all historical transactions aggregated across `report_generation/input_files/{card}_*.xlsx`, with fallback to `data_with_headers/`).
+- The engine automatically compiles a **Full History Investigation Dossier** (`cumulative_<card>_<acct>_<date>.xlsx`) with three sheets: `Dossier Overview` (plain-English summary including `Total Days Flagged`, `Longest Back-to-Back Streak`, `Why This Report Was Created`, `Dates Flagged`, and `Currency Notice`), `Alert Milestones`, and `Full Transaction History` (all historical transactions aggregated across `report_generation/input_files/{card}_*.xlsx`, with fallback to `data_with_headers/`).
 
 ### 3. UI Monthly / Date-Range Batch Upload & Startup Catch-Up
 - In **Reports & Archive (`/reports.html`)**, analysts can upload monthly or multi-day `.xlsx` exports via the **Upload Monthly / Date-Range File (.xlsx)** card (`POST /api/task1/automated/{card_key}/upload-batch`, with optional `from_date` / `to_date` filters).
