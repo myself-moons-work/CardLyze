@@ -52,16 +52,11 @@ CardLyze's TMS-ATM logic is **complete and verified in offline simulation mode**
   - Cross-provider ATM detection rule engine (`app/services/task1.py`) for VISA, PineLabs, and Vegapay.
   - Automated daily report generation (`app/services/report_engine.py`), idempotent multi-day `AlertLedger` (`app/services/alert_ledger.py`), and 3+ day cumulative full-history dossier generation.
   - Background daily scheduler with startup backfill (`app/services/scheduler.py`) and standalone CLI/cron runner (`app/report_runner.py`).
-  - Executive Daily ATM Monitor UI (`app/static/task1.html`), Reports & Archive Hub (`app/static/reports.html`), and REST endpoints (`app/routers/task1.py`).
-  - Production T-SQL scripts (`task_1/tms_atm_task1_queries.sql`) and line-by-line documentation (`task_1/SQL_QUERIES_EXPLAINED.md`).
+  - Interactive & automated TMS-ATM dashboard (`app/static/task1.html`), Reports & Archive Hub (`app/static/reports.html`), and REST endpoints (`app/routers/task1.py`).
   - Repository abstraction (`app/services/data_provider.py`) with `FileSimulationProvider` and `SQLDatabaseProvider`.
-  - Cloud archival adapter (`app/services/s3_storage.py`) tested with `botocore` stubbing, Docker LocalStack profile, and `tools/mock_s3_server.py`.
-- **Pending Infrastructure Inputs for Production Cutover**:
-  - AWS RDS MS SQL Server endpoint, VPN access, and read-only DB credentials (to validate `SQLDatabaseProvider` live).
-  - Confirmation of production MS SQL table/column schemas against `[dbo].[visa_spend]`, `[dbo].[pinelabs_spend]`, and `[dbo].[vegapay_spend]`.
-  - Production AWS S3 bucket name and IAM credentials/role (if cloud archival is enabled).
-
-For the full executive walkthrough, requirement traceability matrix, and integration playbook, see [`docs/TMS_ATM_INTEGRATION_GUIDE.md`](docs/TMS_ATM_INTEGRATION_GUIDE.md).
+  - Cloud archival adapter (`app/services/s3_storage.py`) tested with `botocore` stubbing and Docker LocalStack profile.
+- **Version 2 Architecture & Roadmap**:
+  - See [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md) for the finalized **CardLyze V2** PostgreSQL enriched-view architecture, `Card Pack Id` PineLabs mapping, `USD VALUE` multi-currency coverage, analyst verification workflow, and in-memory export design.
 
 ---
 
@@ -174,7 +169,7 @@ Flagged transactions are extracted with **zero column modification** (`29` VISA,
 
 > **Non-USD Transactions Excluded for PineLabs & Vegapay**:
 > - **VISA** provides a dedicated always-USD column (`spmusa`), even when `SPTRN$` / `sptrcc` is in a foreign currency.
-> - **PineLabs** and **Vegapay** do **not** have an always-USD column. By business rule, both Python (`app/services/task1.py`) and T-SQL (`task_1/tms_atm_task1_queries.sql`) **exclude all non-USD transactions** and process only rows where `Billing Currency == 'USD'` (summing `ABS(Billing Amount)` against `1500.00`).
+> - **PineLabs** and **Vegapay** do **not** have an always-USD column in V1. By V1 business rule, `app/services/task1.py` **excludes non-USD transactions** and processes only rows where `Billing Currency == 'USD'` (summing `ABS(Billing Amount)` against `1500.00`). (For V2 enriched `USD VALUE` handling, see [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md).)
 > - A clear warning banner on the web pages (`/`, `/task1.html`, `/reports.html`) and a **`Currency Notice`** sheet/row in all generated Excel reports inform users that non-USD transactions are skipped for PineLabs and Vegapay.
 
 ### 2. Cumulative Watchlist (Threshold: 3+ Consecutive Back-to-Back Days)
@@ -216,7 +211,7 @@ To switch to direct database queries:
    CARDLYZE_DB_DRIVER=ODBC Driver 17 for SQL Server
    ```
 
-The standalone T-SQL queries and schema walkthrough are located in [`task_1/tms_atm_task1_queries.sql`](task_1/tms_atm_task1_queries.sql) and [`task_1/SQL_QUERIES_EXPLAINED.md`](task_1/SQL_QUERIES_EXPLAINED.md). Cross-card column mappings are documented in [`data_dictionary/EQUIVALENT_COLUMNS_AND_MAPPINGS.md`](data_dictionary/EQUIVALENT_COLUMNS_AND_MAPPINGS.md).
+Cross-card column mappings are documented in [`data_dictionary/EQUIVALENT_COLUMNS_AND_MAPPINGS.md`](data_dictionary/EQUIVALENT_COLUMNS_AND_MAPPINGS.md), and the V2 PostgreSQL SQL blueprint is in [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md).
 
 ---
 
@@ -227,8 +222,7 @@ CardLyze includes an **S3 Cloud Storage Adapter** ([`app/services/s3_storage.py`
 1. **Local Mode (`local`, default)**: Saves `.xlsx` spreadsheets and `alert_ledger.json` strictly to local directories.
 2. **AWS S3 Mode (`s3`)**: Uploads daily reports (`s3://<bucket>/daily_reports/{card}/{date}/{filename}`), cumulative dossiers (`s3://<bucket>/cumulative_reports/{card}/{account}/{filename}`), and backs up `alert_ledger.json` (`s3://<bucket>/metadata/alert_ledger.json`).
 3. **Offline S3 Testing**:
-   - **Option A — LocalStack (Docker)**: Run `docker compose --profile cloud-mock up` (exposes S3 at `http://localhost:4566`).
-   - **Option B — Zero-Dependency Python Mock S3 Server**: Run `python tools/mock_s3_server.py` (stores objects locally in `.s3_mock_storage/`).
+   - **LocalStack (Docker)**: Run `docker compose --profile cloud-mock up` (exposes S3 at `http://localhost:4566`).
 
 Configure in `.env`:
 ```env

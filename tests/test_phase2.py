@@ -150,26 +150,6 @@ def test_apply_card_typing_coercion():
     assert "1 DOB values equal default epoch placeholder" in result["dob_quality_note"]
 
 
-# 10. Single source of truth test (app/cards.py vs cards.py)
-def test_single_source_of_truth_strict():
-    """Fail if root cards.py and app/cards.py differ or if independent configs are created."""
-    import cards as root_cards
-    import app.cards as app_cards
-
-    # Both must refer to the exact same objects in memory
-    assert root_cards.CARDS is app_cards.CARDS
-    assert root_cards.DATE_CONFIGS is app_cards.DATE_CONFIGS
-    assert root_cards.get_card_config is app_cards.get_card_config
-    assert root_cards.derive_country is app_cards.derive_country
-    assert root_cards.derive_mcc is app_cards.derive_mcc
-    assert root_cards.format_mcc_display is app_cards.format_mcc_display
-    assert root_cards.collapse_whitespace is app_cards.collapse_whitespace
-    assert root_cards.search_dataframe is app_cards.search_dataframe
-    assert root_cards.parse_dates is app_cards.parse_dates
-    assert root_cards.apply_column_padding is app_cards.apply_column_padding
-    assert root_cards.NULL_TOKENS is app_cards.NULL_TOKENS
-
-
 # 11. Country code edge cases
 def test_country_code_edge_cases():
     """Verify country derivation across edge cases: valid code, city ending, numeric ending, lowercase, empty, and PineLabs TO/IN words.

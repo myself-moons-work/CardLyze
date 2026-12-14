@@ -1,15 +1,11 @@
 """Unit and local mock-server integration tests for AWS S3 and LocalStack Storage Adapter."""
 
 import os
-import shutil
-import socketserver
 import tempfile
-import threading
 import pytest
 from botocore.stub import Stubber
 
 from app.services.s3_storage import S3StorageManager
-import tools.mock_s3_server as mock_s3_server
 
 
 def test_s3_storage_disabled_by_default():
@@ -113,49 +109,3 @@ def test_s3_storage_cumulative_report_upload():
         finally:
             if os.path.exists(target_path):
                 os.remove(target_path)
-
-
-def test_mock_s3_server_roundtrip(monkeypatch):
-    """Verify S3StorageManager works end-to-end against tools/mock_s3_server.py (LocalStack protocol)."""
-    temp_dir = tempfile.mkdtemp(prefix="cardlyze_mock_s3_")
-    monkeypatch.setattr(mock_s3_server, "STORAGE_DIR", temp_dir)
-
-    class ReusableTCPServer(socketserver.ThreadingMixIn, socketserver.TCPServer):
-        allow_reuse_address = True
-        daemon_threads = True
-
-    srv = ReusableTCPServer(("127.0.0.1", 0), mock_s3_server.MockS3Handler)
-    port = srv.server_address[1]
-    thread = threading.Thread(target=srv.serve_forever, daemon=True)
-    thread.start()
-
-    try:
-        mgr = S3StorageManager(
-            storage_backend="s3",
-            bucket_name="cardlyze-test-localstack",
-            endpoint_url=f"http://127.0.0.1:{port}",
-            region_name="ap-south-1",
-            access_key_id="test",
-            secret_access_key="test",
-        )
-        src_file = os.path.join(temp_dir, "daily_report_visa_2026-12-01.xlsx")
-        payload = b"PK\x03\x04MOCK_XLSX_BINARY_PAYLOAD" * 50
-        with open(src_file, "wb") as f:
-            f.write(payload)
-
-        uri = mgr.upload_daily_report(src_file, "visa", "2026-12-01", is_clean=False)
-        assert uri == "s3://cardlyze-test-localstack/daily_reports/visa/2026-12-01/daily_report_visa_2026-12-01.xlsx"
-
-        conn = mgr.check_connection()
-        assert conn["reachable"] is True
-        assert conn["object_count"] == 1
-
-        dl_file = os.path.join(temp_dir, "downloaded.xlsx")
-        ok = mgr.download_file("daily_reports/visa/2026-12-01/daily_report_visa_2026-12-01.xlsx", dl_file)
-        assert ok is True
-        with open(dl_file, "rb") as f:
-            assert f.read() == payload
-    finally:
-        srv.shutdown()
-        srv.server_close()
-        shutil.rmtree(temp_dir, ignore_errors=True)

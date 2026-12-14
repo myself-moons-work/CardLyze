@@ -30,7 +30,6 @@ COPY app/ /app/app/
 COPY data_with_headers/ /app/data_with_headers/
 COPY report_generation/ /app/report_generation/
 COPY task_1/ /app/task_1/
-COPY cards.py /app/cards.py
 
 # Expose application port
 EXPOSE 8000

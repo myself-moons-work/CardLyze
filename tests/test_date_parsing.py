@@ -2,7 +2,7 @@ import os
 import re
 import pandas as pd
 import pytest
-from cards import (
+from app.cards import (
     parse_dates,
     get_shape,
     get_parse_failures,
@@ -90,19 +90,6 @@ def test_known_placeholders_null_tokens_not_counted_as_failures():
     assert report["failed_count"] == 1
     assert "WARNING Test Col: 1 values could not be parsed" in report["warning_message"]
     assert "INFO Test Col: 5 placeholder blanks" in report["info_message"]
-
-def test_single_source_of_truth_cards_config():
-    """cards.py at repo root and app/cards.py must share the exact same configs and functions."""
-    import cards as root_cards
-    import app.cards as app_cards
-
-    assert root_cards.DATE_CONFIGS == app_cards.DATE_CONFIGS
-    assert root_cards.NULL_TOKENS == app_cards.NULL_TOKENS
-    assert root_cards.DEFAULT_EPOCH_DOB == app_cards.DEFAULT_EPOCH_DOB
-    assert root_cards.parse_dates is app_cards.parse_dates
-    assert root_cards.get_shape is app_cards.get_shape
-    assert root_cards.get_parse_failures is app_cards.get_parse_failures
-    assert root_cards.check_dob_data_quality is app_cards.check_dob_data_quality
 
 def test_dob_data_quality_check():
     """DOB data quality check flags 1970-01-01 epoch placeholder dates."""

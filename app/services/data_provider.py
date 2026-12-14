@@ -232,7 +232,7 @@ class SQLDatabaseProvider(TransactionDataProvider):
         card = card_key.lower().strip()
         engine = self._get_engine()
 
-        # Table names & column mapping aligned with task_1/tms_atm_task1_queries.sql
+        # V1 MS SQL table names & column mapping (V2 targets PostgreSQL enriched views)
         if card == "visa":
             table = "[dbo].[visa_spend]"
             expr = self._visa_date_expr("spdate")

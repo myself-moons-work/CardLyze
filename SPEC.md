@@ -3,6 +3,8 @@
 ## 1. Product Overview
 **CardLyze** is a secure, internal web application and automated reporting engine for processing and monitoring credit and debit card transaction datasets across **VISA**, **PineLabs**, and **Vegapay**.
 
+> **Version 2 Specification**: See [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md) for the upcoming **CardLyze V2** PostgreSQL enriched-view architecture, `Card Pack Id` PineLabs mapping, `USD VALUE` multi-currency coverage, and analyst verification workflow.
+
 The platform provides the following modules sharing a common top navigation bar:
 1. **Daily ATM Monitor (`/task1.html` — TMS-ATM)**: Executive monitoring dashboard for automated daily ATM cash-out detection, plus an interactive in-memory workbench where analysts can upload a headered `.xlsx` file (or load a sample), pick a date, detect high-risk accounts (`frequency > 3` and `total USD > $1,500` across ATM MCCs `6011`, `6010`, `6050`, `6051`), inspect results, and export unmodified records in CSV or Excel.
 2. **Reports & Archive Hub (`/reports.html` — TMS-ATM)**: Monthly/date-range `.xlsx` batch ingestion (`POST /api/task1/automated/{card_key}/upload-batch`), on-demand daily batch execution across all three card providers, cumulative high-risk watchlist tracking (accounts flagged on `>= 3` consecutive back-to-back days), full daily report library with provider/date filters, modal previews, and `.xlsx` downloads for daily reports and full-history investigation dossiers.
@@ -82,7 +84,7 @@ Core schemas are defined in [`app/cards.py`](app/cards.py) (single source of tru
 
 > **Non-USD Currency Handling (PineLabs & Vegapay)**:
 > - **VISA** provides an explicit USD equivalent column (`spmusa`) for all transactions (`SPTRN$` / `sptrcc`).
-> - **PineLabs** and **Vegapay** do not have a dedicated always-USD column. Both `app/services/task1.py` and `task_1/tms_atm_task1_queries.sql` **exclude all non-USD transactions** and process only rows where `Billing Currency == 'USD'` (summing `ABS(Billing Amount)` against `1500.00`).
+> - **PineLabs** and **Vegapay** do not have a dedicated always-USD column in V1. `app/services/task1.py` **excludes all non-USD transactions** and processes only rows where `Billing Currency == 'USD'` (summing `ABS(Billing Amount)` against `1500.00`). (V2 uses the enriched `USD VALUE` column across all currencies.)
 > - All generated Excel reports (`Currency Notice` sheet / row) and the web UI (`/`, `/task1.html`, `/reports.html`) display a clear notice that non-USD transactions are skipped for PineLabs and Vegapay.
 
 ---
