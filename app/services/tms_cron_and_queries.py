@@ -191,6 +191,9 @@ class V2PostgreSQLService:
                 "table_counts": {},
             }
 
+    # -------------------------------------------------------------------------
+    # Daily IST Cron Job (called on-demand via POST /api/v2/cron/run)
+    # -------------------------------------------------------------------------
     def run_daily_tms_cron(self, target_date: Optional[date] = None) -> Dict[str, Any]:
         """Aggregate ATM breaches for target_date (default: yesterday IST) into tms_daily_flags."""
         sql = f"""

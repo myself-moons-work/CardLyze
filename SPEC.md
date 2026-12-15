@@ -5,7 +5,7 @@
 
 > **Architecture & SQL Blueprint**: See [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md) and [`sql/v2_schema.sql`](sql/v2_schema.sql).
 
-Active V2 modules in [`app/static/v2.html`](app/static/v2.html) (backed by [`app/routers/v2.py`](app/routers/v2.py) and [`app/services/v2_tms.py`](app/services/v2_tms.py)):
+Active V2 modules in [`app/static/v2.html`](app/static/v2.html) (backed by [`app/routers/v2.py`](app/routers/v2.py) and [`app/services/tms_cron_and_queries.py`](app/services/tms_cron_and_queries.py)):
 1. **TMS Monitoring**:
    - **Alerts & Verification**: Active unverified flagged cardholder-days (`v_active_daily_flags`), one-click analyst `Yes`/`No` + `Remark` verification modal (`cardholder_verification` + `cardholder_verification_audit`), and Slide-Over History Drawer.
    - **Flagged Transactions**: Individual ATM withdrawals (`6010/6011/6050/6051`) behind active alerts with MCC filtering, `Verify`, and `History` drawer.

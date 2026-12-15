@@ -10,7 +10,7 @@ import openpyxl
 import pytest
 
 from app.main import app
-from app.services.v2_tms import (
+from app.services.tms_cron_and_queries import (
     ACTIVE_DAILY_FLAGS_CTE,
     UNIFIED_TRANSACTIONS_CTE,
     V2PostgreSQLService,

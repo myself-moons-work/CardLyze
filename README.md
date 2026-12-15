@@ -7,6 +7,7 @@
 > - **PostgreSQL & Docker Setup:** [`docs/POSTGRES_DOCKER_SETUP_GUIDE.md`](docs/POSTGRES_DOCKER_SETUP_GUIDE.md)
 > - **Technical & Security Spec:** [`SPEC.md`](SPEC.md)
 > - **DDL & Views (Source of Truth):** [`sql/v2_schema.sql`](sql/v2_schema.sql)
+> - **Daily Cron Job:** Implemented in `V2PostgreSQLService.run_daily_tms_cron` inside [`app/services/tms_cron_and_queries.py`](app/services/tms_cron_and_queries.py) (triggered on-demand via `POST /api/v2/cron/run` in [`app/routers/v2.py`](app/routers/v2.py) or the **Run Daily Scan** button in [`app/static/js/v2.js`](app/static/js/v2.js); no built-in background scheduler).
 
 ---
 
@@ -61,7 +62,7 @@
 |---|---|
 | [`sql/v2_schema.sql`](sql/v2_schema.sql) | PostgreSQL DDL for enriched tables, expression indexes, state/audit tables, and views. |
 | [`app/db/load_enriched.py`](app/db/load_enriched.py) | CLI to apply `v2_schema.sql`, bulk-COPY enriched `.xlsx` files into PostgreSQL, and backfill `tms_daily_flags`. |
-| [`app/services/v2_tms.py`](app/services/v2_tms.py) | `V2PostgreSQLService`: all V2 PostgreSQL queries (daily cron, backfill, summary/freshness, previews, customer search, SQL parity proof, verification upsert, watchlist). |
+| [`app/services/tms_cron_and_queries.py`](app/services/tms_cron_and_queries.py) | `V2PostgreSQLService`: daily IST cron (`run_daily_tms_cron`), backfill, summary/freshness, previews, customer search, SQL parity proof, verification upsert, and watchlist. |
 | [`app/routers/v2.py`](app/routers/v2.py) | FastAPI `/api/v2/*` REST endpoints and in-memory `.xlsx`/`.csv` `StreamingResponse` exports. |
 | [`app/static/v2.html`](app/static/v2.html), [`app/static/css/v2.css`](app/static/css/v2.css), [`app/static/js/v2.js`](app/static/js/v2.js) | V2 Web Portal: Data Freshness Strip, Alerts & Verification, Flagged Transactions, Customer Lookup, Watchlist & Verified, Cron & SQL Proof, **TMS Logic SQL Queries** showcase, **Data Flow & Schema** diagram, and Slide-Over History Drawer. |
 | [`app/static/index.html`](app/static/index.html) | Clean V2 entry page (`/`). |

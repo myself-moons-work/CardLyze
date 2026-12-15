@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from app.config import settings
 from app.services.concurrency import run_export_task, run_parse_task
 from app.services.excel_io import iter_csv_chunks, to_xlsx_buffer
-from app.services.v2_tms import v2_tms_service
+from app.services.tms_cron_and_queries import v2_tms_service
 
 logger = logging.getLogger(__name__)
 
