@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CardLyze V2 — TMS &amp; Enriched SQL Portal</title>
+    <title>CardLyze V2 — ATM Transaction Monitoring</title>
     <link rel="stylesheet" href="/css/v2.css">
 </head>
 
@@ -16,33 +16,33 @@
                 <div class="brand-badge">CL</div>
                 <div>
                     <div class="brand-title">CardLyze V2</div>
-                    <div class="brand-sub">PostgreSQL Enriched TMS</div>
+                    <div class="brand-sub">ATM Monitoring Dashboard</div>
                 </div>
             </div>
 
-            <div class="nav-section-label">TMS Monitoring</div>
-            <nav class="sidebar-nav" aria-label="TMS Monitoring">
-                <button type="button" class="sidebar-btn active" data-section="tms" data-tab="alerts">Alerts &amp; Verification</button>
-                <button type="button" class="sidebar-btn" data-section="tms" data-tab="transactions">Flagged Transactions</button>
+            <div class="nav-section-label">ATM Monitoring</div>
+            <nav class="sidebar-nav" aria-label="ATM Monitoring">
+                <button type="button" class="sidebar-btn active" data-section="tms" data-tab="alerts">Alerts &amp; Review</button>
+                <button type="button" class="sidebar-btn" data-section="tms" data-tab="transactions">Flagged Withdrawals</button>
                 <button type="button" class="sidebar-btn" data-section="tms" data-tab="customer">Customer Lookup</button>
-                <button type="button" class="sidebar-btn" data-section="tms" data-tab="watchlist">Watchlist &amp; Verified</button>
-                <button type="button" class="sidebar-btn" data-section="tms" data-tab="cron">Cron &amp; SQL Proof</button>
+                <button type="button" class="sidebar-btn" data-section="tms" data-tab="watchlist">Repeat Streaks &amp; Safe List</button>
+                <button type="button" class="sidebar-btn" data-section="tms" data-tab="cron">Daily Scan &amp; Data Check</button>
             </nav>
 
-            <div class="nav-section-label">SQL Showcase</div>
-            <nav class="sidebar-nav" aria-label="SQL Showcase">
-                <button type="button" class="sidebar-btn" data-section="sql">TMS Logic SQL Queries</button>
+            <div class="nav-section-label">Database Queries</div>
+            <nav class="sidebar-nav" aria-label="Database Queries">
+                <button type="button" class="sidebar-btn" data-section="sql">SQL Queries (Advanced)</button>
             </nav>
 
-            <div class="nav-section-label">System Architecture</div>
-            <nav class="sidebar-nav" aria-label="System Architecture">
-                <button type="button" class="sidebar-btn" data-section="dataflow">Data Flow &amp; Schema</button>
+            <div class="nav-section-label">How It Works</div>
+            <nav class="sidebar-nav" aria-label="How It Works">
+                <button type="button" class="sidebar-btn" data-section="dataflow">How Data Flows</button>
             </nav>
 
             <div class="sidebar-footer">
                 <div class="db-pill" id="v2-db-pill">
                     <span class="db-dot" id="v2-db-dot"></span>
-                    <span id="v2-db-status">Checking PostgreSQL...</span>
+                    <span id="v2-db-status">Checking database...</span>
                 </div>
             </div>
         </aside>
@@ -51,7 +51,7 @@
         <div class="main-area">
             <!-- Top Freshness Strip -->
             <header class="freshness-bar">
-                <span class="freshness-label">Latest Data in PostgreSQL</span>
+                <span class="freshness-label">Latest Transaction Data Loaded</span>
                 <div class="freshness-cards">
                     <div class="freshness-card">
                         <div class="freshness-provider"><span class="freshness-dot"></span> Euronet (VISA)</div>
@@ -80,40 +80,40 @@
                 <!-- SECTION 1: TMS MONITORING -->
                 <section id="section-tms">
                     <div class="page-header">
-                        <h1 class="page-title">TMS-ATM · Enriched SQL Surveillance</h1>
-                        <p class="page-subtitle">ATM MCCs <code>6010 / 6011 / 6050 / 6051</code> · Frequency &gt; 3 AND Total &gt; $1,500 USD/day · PineLabs keyed by <code>Card Pack Id</code> · All currencies via <code>USD VALUE</code></p>
+                        <h1 class="page-title">ATM Transaction Monitoring</h1>
+                        <p class="page-subtitle">Flags any cardholder who makes <strong>more than 3 ATM withdrawals</strong> totaling <strong>over $1,500 USD in a single day</strong> (ATM codes <code>6010 / 6011 / 6050 / 6051</code> · all currencies converted to USD).</p>
                     </div>
 
                     <!-- Segmented Tabs -->
                     <div class="tab-bar" role="tablist">
-                        <button type="button" class="tab-btn active" data-tab="alerts">Alerts &amp; Verification</button>
-                        <button type="button" class="tab-btn" data-tab="transactions">Flagged Transactions</button>
+                        <button type="button" class="tab-btn active" data-tab="alerts">Alerts &amp; Review</button>
+                        <button type="button" class="tab-btn" data-tab="transactions">Flagged Withdrawals</button>
                         <button type="button" class="tab-btn" data-tab="customer">Customer Lookup</button>
-                        <button type="button" class="tab-btn" data-tab="watchlist">Watchlist &amp; Verified</button>
-                        <button type="button" class="tab-btn" data-tab="cron">Cron &amp; SQL Proof</button>
+                        <button type="button" class="tab-btn" data-tab="watchlist">Repeat Streaks &amp; Safe List</button>
+                        <button type="button" class="tab-btn" data-tab="cron">Daily Scan &amp; Data Check</button>
                     </div>
 
                     <!-- KPI Strip -->
                     <div class="kpi-grid">
                         <div class="kpi-card">
                             <div class="kpi-value accent" id="kpi-total-flags">0</div>
-                            <div class="kpi-label">Flagged Account-Days</div>
+                            <div class="kpi-label">Flagged Days (All Time)</div>
                             <div class="kpi-sub" id="kpi-flag-range">Range: --</div>
                         </div>
                         <div class="kpi-card">
                             <div class="kpi-value" id="kpi-total-usd">$0</div>
-                            <div class="kpi-label">Flagged ATM Volume</div>
-                            <div class="kpi-sub">Across all currencies (USD)</div>
+                            <div class="kpi-label">Total Flagged Amount</div>
+                            <div class="kpi-sub">Combined USD value across all flagged days</div>
                         </div>
                         <div class="kpi-card">
                             <div class="kpi-value danger" id="kpi-watchlist">0</div>
-                            <div class="kpi-label">3+ Day Streak Watchlist</div>
-                            <div class="kpi-sub">Consecutive back-to-back days</div>
+                            <div class="kpi-label">3+ Days in a Row (Watchlist)</div>
+                            <div class="kpi-sub">Unverified customers flagged 3+ consecutive days</div>
                         </div>
                         <div class="kpi-card">
                             <div class="kpi-value" id="kpi-verified">0</div>
-                            <div class="kpi-label">Verified Cardholders</div>
-                            <div class="kpi-sub">Suppressed from active alerts</div>
+                            <div class="kpi-label">Verified Safe Customers</div>
+                            <div class="kpi-sub">Hidden from active alerts</div>
                         </div>
                     </div>
 
@@ -121,7 +121,7 @@
                     <div id="tab-alerts" class="tab-pane">
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title">Active TMS Alerts (Click "Verify" on any row to mark Yes/No + Remark)</span>
+                                <span class="panel-title">Unreviewed Daily Alerts (Click "Verify" to mark a customer safe or keep watching, or "History" to see all transactions)</span>
                                 <div class="filter-row">
                                     <button type="button" class="btn btn-outline" id="btn-export-flags-csv">Export CSV</button>
                                     <button type="button" class="btn btn-dark" id="btn-export-flags-xlsx">Export Excel</button>
@@ -155,7 +155,7 @@
 
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title" id="alerts-table-title">Flagged Cardholders (0)</span>
+                                <span class="panel-title" id="alerts-table-title">Unreviewed Flagged Days (0)</span>
                             </div>
                             <div class="table-wrap" id="alerts-table-wrap"></div>
                         </div>
@@ -166,8 +166,8 @@
                         <div class="panel">
                             <div class="panel-header">
                                 <div>
-                                    <span class="panel-title">Flagged ATM Transactions (Individual Withdrawals Behind Alerts)</span>
-                                    <p class="page-subtitle">Each row is one individual ATM withdrawal (`6010/6011/6050/6051`) belonging to an unverified cardholder-day in Alerts &amp; Verification (1 alert day with 4+ withdrawals = 4+ rows here).</p>
+                                    <span class="panel-title">Individual ATM Withdrawals Behind Alerts</span>
+                                    <p class="page-subtitle">Each row is a single ATM withdrawal from an unreviewed alert day. For example, 1 alert day with 4 withdrawals shows 4 rows here.</p>
                                 </div>
                                 <div class="filter-row">
                                     <button type="button" class="btn btn-outline" id="btn-export-tx-csv">Export CSV</button>
@@ -185,13 +185,13 @@
                                     </select>
                                 </div>
                                 <div class="field">
-                                    <label for="tx-mcc">ATM Risk MCC</label>
+                                    <label for="tx-mcc">ATM Type (MCC)</label>
                                     <select id="tx-mcc" class="select">
-                                        <option value="">All ATM MCCs (6010/6011/6050/6051)</option>
-                                        <option value="6011">6011 (Automated Cash)</option>
-                                        <option value="6010">6010 (Manual Cash)</option>
+                                        <option value="">All ATM Types (6010/6011/6050/6051)</option>
+                                        <option value="6011">6011 (ATM Cash Withdrawal)</option>
+                                        <option value="6010">6010 (Manual Cash Advance)</option>
                                         <option value="6050">6050 (Quasi-Cash)</option>
-                                        <option value="6051">6051 (FX / Money Orders)</option>
+                                        <option value="6051">6051 (Foreign Currency / Money Orders)</option>
                                     </select>
                                 </div>
                                 <div class="field">
@@ -212,7 +212,7 @@
 
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title" id="tx-table-title">Flagged Transactions (0)</span>
+                                <span class="panel-title" id="tx-table-title">Flagged Withdrawals (0)</span>
                             </div>
                             <div class="table-wrap" id="tx-table-wrap"></div>
                         </div>
@@ -222,7 +222,7 @@
                     <div id="tab-customer" class="tab-pane hidden">
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title">Find a Customer (PAN, Account / Card Pack ID, or Name)</span>
+                                <span class="panel-title">Find a Customer (by Name, PAN, or Account / Card Pack ID)</span>
                             </div>
                             <div class="filter-row">
                                 <div class="field input-wide">
@@ -251,7 +251,7 @@
 
                         <div class="panel hidden" id="cust-history-panel">
                             <div class="panel-header">
-                                <span class="panel-title" id="cust-history-title">Full Transaction History (All MCCs)</span>
+                                <span class="panel-title" id="cust-history-title">Full Transaction History (All Purchases &amp; ATM Withdrawals)</span>
                                 <div class="filter-row">
                                     <button type="button" class="btn btn-outline" id="btn-export-cust-csv">Export CSV</button>
                                     <button type="button" class="btn btn-dark" id="btn-export-cust-xlsx">Export Excel</button>
@@ -265,7 +265,10 @@
                     <div id="tab-watchlist" class="tab-pane hidden">
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title" id="watchlist-title">3+ Consecutive Back-to-Back Days Watchlist</span>
+                                <div>
+                                    <span class="panel-title" id="watchlist-title">3+ Days in a Row Watchlist</span>
+                                    <p class="page-subtitle">Cumulative across all scanned dates: shows unverified customers who broke the daily ATM limit on 3 or more consecutive calendar days in a row.</p>
+                                </div>
                                 <button type="button" class="btn btn-dark" id="btn-export-watchlist-xlsx">Export Watchlist Excel</button>
                             </div>
                             <div class="table-wrap" id="watchlist-wrap"></div>
@@ -273,8 +276,8 @@
 
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title" id="verified-title">Verified Cardholders Directory (Suppressed from Active Alerts)</span>
-                                <button type="button" class="btn btn-outline" id="btn-export-verified-xlsx">Export Verified Excel</button>
+                                <span class="panel-title" id="verified-title">Verified Safe Customers (Hidden from Active Alerts)</span>
+                                <button type="button" class="btn btn-outline" id="btn-export-verified-xlsx">Export Safe List Excel</button>
                             </div>
                             <div class="table-wrap" id="verified-wrap"></div>
                         </div>
@@ -284,24 +287,24 @@
                     <div id="tab-cron" class="tab-pane hidden">
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title">1. Live SQL Parity &amp; Rule Proof (Database vs Rule Engine)</span>
-                                <button type="button" class="btn btn-primary" id="btn-refresh-proof">Run Live SQL Proof</button>
+                                <span class="panel-title">1. Data Accuracy Check (Raw Transactions vs. Saved Alerts)</span>
+                                <button type="button" class="btn btn-primary" id="btn-refresh-proof">Run Accuracy Check</button>
                             </div>
                             <div class="kpi-grid">
                                 <div class="kpi-card">
                                     <div class="kpi-value accent" id="proof-live-count">--</div>
-                                    <div class="kpi-label">Live SQL Rule Count</div>
-                                    <div class="kpi-sub">Computed directly from <code>v_unified_transactions</code></div>
+                                    <div class="kpi-label">Live Count from Raw Data</div>
+                                    <div class="kpi-sub">Calculated directly from all loaded transactions</div>
                                 </div>
                                 <div class="kpi-card">
                                     <div class="kpi-value" id="proof-stored-count">--</div>
-                                    <div class="kpi-label">Stored <code>tms_daily_flags</code></div>
-                                    <div class="kpi-sub">Populated by Daily Cron / Backfill</div>
+                                    <div class="kpi-label">Saved Daily Alerts</div>
+                                    <div class="kpi-sub">Stored from daily scans &amp; historical backfill</div>
                                 </div>
                                 <div class="kpi-card">
                                     <div class="kpi-value" id="proof-parity-status">--</div>
-                                    <div class="kpi-label">SQL Parity Status</div>
-                                    <div class="kpi-sub">Expected: 52 VISA + 10 PineLabs + 1 Vegapay = 63</div>
+                                    <div class="kpi-label">Match Status</div>
+                                    <div class="kpi-sub">Verifies saved alerts match raw data (Expected: 63)</div>
                                 </div>
                             </div>
                             <div class="table-wrap" id="proof-provider-wrap"></div>
@@ -310,20 +313,20 @@
                         <div class="panel">
                             <div class="panel-header">
                                 <div>
-                                    <span class="panel-title">2. Daily IST Cron Job Control &amp; Execution Log</span>
-                                    <p class="page-subtitle">Runs the V2 TMS SQL aggregation into <code>tms_daily_flags</code> and refreshes <code>v_active_daily_flags</code> (suppressing verified cardholders).</p>
+                                    <span class="panel-title">2. Daily Scan Control &amp; Run History</span>
+                                    <p class="page-subtitle">Scans a single day's transactions (in India time / IST) and saves anyone who broke the daily ATM limit. Verified safe customers stay hidden from active alerts.</p>
                                 </div>
                             </div>
                             <div class="filter-row">
                                 <div class="field">
-                                    <label for="cron-target-date">Run Cron for Single Date (blank = Yesterday IST)</label>
+                                    <label for="cron-target-date">Scan a Single Date (leave blank for yesterday)</label>
                                     <input type="date" id="cron-target-date" class="input">
                                 </div>
-                                <button type="button" class="btn btn-primary" id="btn-run-single-cron">Run Daily Cron Now</button>
-                                <button type="button" class="btn btn-outline" id="btn-run-full-backfill">Backfill All Historical Dates</button>
+                                <button type="button" class="btn btn-primary" id="btn-run-single-cron">Run Daily Scan</button>
+                                <button type="button" class="btn btn-outline" id="btn-run-full-backfill">Scan All Past Dates (Backfill)</button>
                             </div>
                             <div class="cron-result-box hidden" id="cron-result-box">
-                                <div class="cron-result-title" id="cron-result-title">Latest Cron Execution</div>
+                                <div class="cron-result-title" id="cron-result-title">Latest Scan Result</div>
                                 <div class="cron-result-desc" id="cron-result-desc">--</div>
                                 <div class="table-wrap hidden" id="cron-result-table-wrap"></div>
                             </div>
@@ -550,8 +553,8 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                 <!-- SECTION 2: DATA FLOW & SCHEMA (MENU SECTION 2) -->
                 <section id="section-dataflow" class="hidden">
                     <div class="page-header">
-                        <h1 class="page-title">CardLyze V2 · Data Flow &amp; PostgreSQL Schema</h1>
-                        <p class="page-subtitle">How data enters PostgreSQL, why each table and view exists, and how analyst verifications suppress future alert noise.</p>
+                        <h1 class="page-title">How Data Flows Through CardLyze</h1>
+                        <p class="page-subtitle">A simple overview of how raw card transactions are cleaned, checked for daily ATM limit breaches, and filtered by your review decisions.</p>
                     </div>
 
                     <div class="panel">
@@ -648,13 +651,13 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                     <div class="drawer-sub" id="drawer-sub">--</div>
                 </div>
                 <div class="action-group">
-                    <button type="button" class="btn btn-primary btn-sm" id="drawer-btn-verify">Verify / Remark</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="drawer-btn-verify">Verify / Add Note</button>
                     <button type="button" class="drawer-close" id="drawer-btn-close" aria-label="Close drawer">✕</button>
                 </div>
             </div>
 
             <div class="drawer-why-box" id="drawer-why-box">
-                <div class="drawer-why-label" id="drawer-why-label">TMS Rule Summary</div>
+                <div class="drawer-why-label" id="drawer-why-label">Why This Appeared</div>
                 <div class="drawer-why-main" id="drawer-why-main">--</div>
                 <div class="drawer-why-sub" id="drawer-why-sub">--</div>
             </div>
@@ -674,7 +677,7 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
 
             <div class="panel">
                 <div class="panel-header">
-                    <span class="panel-title" id="drawer-tx-title">Transactions (Query-First PostgreSQL)</span>
+                    <span class="panel-title" id="drawer-tx-title">Transaction History</span>
                     <div class="action-group">
                         <button type="button" class="btn btn-outline btn-sm" id="drawer-btn-export-csv">CSV</button>
                         <button type="button" class="btn btn-dark btn-sm" id="drawer-btn-export-xlsx">Excel</button>
@@ -690,11 +693,11 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                         <input type="date" id="drawer-end-date" class="input">
                     </div>
                     <div class="field">
-                        <label for="drawer-mcc-mode">MCC Scope</label>
+                        <label for="drawer-mcc-mode">Transaction Type</label>
                         <select id="drawer-mcc-mode" class="select">
-                            <option value="all">All Transactions (All MCCs)</option>
-                            <option value="atm_risk">ATM Risk MCCs (6010/6011/6050/6051)</option>
-                            <option value="custom">Specific MCC Code</option>
+                            <option value="all">All Transactions (Purchases &amp; ATM)</option>
+                            <option value="atm_risk">ATM Withdrawals Only (6010/6011/6050/6051)</option>
+                            <option value="custom">Specific Merchant Code (MCC)</option>
                         </select>
                     </div>
                     <div class="field hidden" id="drawer-mcc-custom-wrap">
@@ -708,7 +711,7 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
 
             <div class="drawer-loading hidden" id="drawer-loading">
                 <span class="btn-spinner"></span>
-                <span>Querying PostgreSQL transaction history...</span>
+                <span>Loading transaction history...</span>
             </div>
 
             <div class="table-wrap" id="drawer-table-wrap"></div>
@@ -722,16 +725,16 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
             <div class="modal-meta" id="verify-modal-meta"></div>
 
             <div class="field">
-                <label for="modal-verify-status">Verification Decision</label>
+                <label for="modal-verify-status">Is this customer's activity legitimate?</label>
                 <select id="modal-verify-status" class="select">
-                    <option value="true">Yes — Verified Legitimate (Suppress Future Alerts)</option>
-                    <option value="false">No — Keep Active / Unverified</option>
+                    <option value="true">Yes — Verified Safe (Hide from future alerts)</option>
+                    <option value="false">No — Keep Watching (Leave in active alerts)</option>
                 </select>
             </div>
 
             <div class="field">
-                <label for="modal-verify-remark">Analyst Remark</label>
-                <textarea id="modal-verify-remark" class="textarea" placeholder="Explain why this cardholder is verified or kept active..."></textarea>
+                <label for="modal-verify-remark">Your Note / Reason</label>
+                <textarea id="modal-verify-remark" class="textarea" placeholder="Write a short note explaining why this customer is safe or needs continued monitoring..."></textarea>
             </div>
 
             <div class="field">

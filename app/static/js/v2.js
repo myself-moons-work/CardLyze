@@ -109,7 +109,7 @@
                 } else if (col === 'is_verified') {
                     const b = document.createElement('span');
                     b.className = val ? 'badge badge-verified' : 'badge badge-open';
-                    b.textContent = val ? 'Verified (Yes)' : 'Open (No)';
+                    b.textContent = val ? 'Verified Safe' : 'Needs Review';
                     td.appendChild(b);
                 } else {
                     td.textContent = val === null || val === undefined || val === '' ? '—' : String(val);
@@ -176,7 +176,7 @@
                 return;
             }
             const rows = data.rows || [];
-            el('drawer-tx-title').textContent = `Transactions (${data.total_rows || rows.length} matching in PostgreSQL)`;
+            el('drawer-tx-title').textContent = `Transactions (${data.total_rows || rows.length} found)`;
             renderGenericTable('drawer-table-wrap', rows, 'No transactions match these filters.', null);
         } catch (err) {
             showBanner(`History query failed: ${err.message}`, 'error');
@@ -195,7 +195,7 @@
 
         const sBadge = el('drawer-status-badge');
         sBadge.className = row.is_verified ? 'badge badge-verified' : 'badge badge-open';
-        sBadge.textContent = row.is_verified ? 'Verified (Yes)' : 'Open (No)';
+        sBadge.textContent = row.is_verified ? 'Verified Safe' : 'Needs Review';
 
         el('drawer-title').textContent = row.individual_name || row.account_number;
         el('drawer-sub').textContent = `Account / Pack ID: ${row.account_number}`;
@@ -204,15 +204,15 @@
             const dt = row.flag_date || row.tx_date || '--';
             const freq = row.transaction_frequency || row.daily_flag_frequency || '?';
             const usd = row.total_usd_equivalent || row.daily_flag_usd || '?';
-            el('drawer-why-label').textContent = 'Why It Fired';
+            el('drawer-why-label').textContent = 'Why It Triggered';
             el('drawer-why-main').textContent = `${freq} ATM withdrawals totaling $${Number(usd).toLocaleString()} USD on ${dt}`;
-            el('drawer-why-sub').textContent = 'Rule: ATM MCCs (6010/6011/6050/6051) with Frequency > 3 AND Total > $1,500 USD/day.';
+            el('drawer-why-sub').textContent = 'Triggered because the customer made more than 3 ATM withdrawals totaling over $1,500 USD in one day.';
         } else {
-            el('drawer-why-label').textContent = 'Cardholder Profile';
-            el('drawer-why-main').textContent = `Full PostgreSQL transaction history for ${row.individual_name || row.account_number}`;
+            el('drawer-why-label').textContent = 'Customer Profile';
+            el('drawer-why-main').textContent = `Full transaction history for ${row.individual_name || row.account_number}`;
             el('drawer-why-sub').textContent = row.total_transactions
-                ? `${row.total_transactions} total transactions (${row.atm_transactions || 0} in ATM MCCs)`
-                : 'Use filters below to inspect all transactions or ATM Risk MCCs.';
+                ? `${row.total_transactions} total transactions (${row.atm_transactions || 0} ATM withdrawals)`
+                : 'Use the filters below to view all purchases or only ATM withdrawals.';
         }
 
         el('drawer-cust-name').textContent = row.individual_name || '—';
@@ -300,12 +300,12 @@
             const statusEl = el('v2-db-status');
 
             if (!health.connected) {
-                if (statusEl) statusEl.textContent = 'PostgreSQL Disconnected';
-                showBanner(`PostgreSQL disconnected: ${health.error || 'Check .env or Docker'}`, 'error');
+                if (statusEl) statusEl.textContent = 'Database Disconnected';
+                showBanner(`Database disconnected: ${health.error || 'Check .env or Docker'}`, 'error');
                 return;
             }
             if (dot) dot.classList.add('connected');
-            if (statusEl) statusEl.textContent = 'PostgreSQL Connected';
+            if (statusEl) statusEl.textContent = 'Database Connected';
 
             const sumResp = await fetch('/api/v2/summary');
             if (!sumResp.ok) return;
@@ -361,8 +361,8 @@
             return;
         }
         const rows = data.rows || [];
-        el('alerts-table-title').textContent = `Flagged Cardholders (${rows.length})`;
-        renderGenericTable('alerts-table-wrap', rows, 'No active unverified alerts in this date range.', buildRowActions);
+        el('alerts-table-title').textContent = `Unreviewed Flagged Days (${rows.length})`;
+        renderGenericTable('alerts-table-wrap', rows, 'No unreviewed alerts in this date range.', buildRowActions);
     }
 
     async function loadFlaggedTransactions() {
@@ -387,8 +387,8 @@
             return;
         }
         const rows = data.rows || [];
-        el('tx-table-title').textContent = `Flagged Transactions (${data.total_rows || rows.length})`;
-        renderGenericTable('tx-table-wrap', rows, 'No flagged transactions found.', buildRowActions);
+        el('tx-table-title').textContent = `Flagged Withdrawals (${data.total_rows || rows.length})`;
+        renderGenericTable('tx-table-wrap', rows, 'No flagged ATM withdrawals found.', buildRowActions);
     }
 
     async function searchCustomers() {
@@ -423,12 +423,12 @@
         const verData = await verResp.json();
 
         const wlRows = wlData.rows || [];
-        el('watchlist-title').textContent = `3+ Consecutive Back-to-Back Days Watchlist (${wlRows.length})`;
-        renderGenericTable('watchlist-wrap', wlRows, 'No unverified 3+ day consecutive streaks found.', buildRowActions);
+        el('watchlist-title').textContent = `3+ Days in a Row Watchlist (${wlRows.length})`;
+        renderGenericTable('watchlist-wrap', wlRows, 'No unverified customers with 3+ consecutive flagged days found.', buildRowActions);
 
         const verRows = verData.rows || [];
-        el('verified-title').textContent = `Verified Cardholders Directory (${verRows.length})`;
-        renderGenericTable('verified-wrap', verRows, 'No verified cardholders yet.', buildRowActions);
+        el('verified-title').textContent = `Verified Safe Customers (${verRows.length})`;
+        renderGenericTable('verified-wrap', verRows, 'No verified safe customers yet.', buildRowActions);
     }
 
     async function loadSqlProof() {
@@ -478,7 +478,7 @@
             activeDrawerRow.remark = payload.remark;
             const sBadge = el('drawer-status-badge');
             sBadge.className = payload.is_verified ? 'badge badge-verified' : 'badge badge-open';
-            sBadge.textContent = payload.is_verified ? 'Verified (Yes)' : 'Open (No)';
+            sBadge.textContent = payload.is_verified ? 'Verified Safe' : 'Needs Review';
         }
     }
 
@@ -504,25 +504,25 @@
             box.classList.remove('hidden', 'empty-run');
             const count = Number(data.flags_upserted || 0);
             if (isBackfill) {
-                titleEl.textContent = `Historical Backfill Complete (${data.start_date || '--'} to ${data.end_date || '--'})`;
-                descEl.textContent = `Upserted ${count} flagged cardholder-days into tms_daily_flags. Active alerts in v_active_daily_flags automatically exclude verified cardholders.`;
+                titleEl.textContent = `Historical Scan Complete (${data.start_date || '--'} to ${data.end_date || '--'})`;
+                descEl.textContent = `Saved ${count} flagged customer-days across all past dates. Customers already marked Verified Safe stay hidden from active alerts.`;
                 tableWrap.classList.add('hidden');
             } else {
                 const dt = data.target_date || 'Yesterday IST';
-                titleEl.textContent = `Daily Cron Executed for ${dt}`;
+                titleEl.textContent = `Daily Scan Complete for ${dt}`;
                 if (count === 0) {
                     box.classList.add('empty-run');
-                    descEl.textContent = `Scanned v_unified_transactions for ${dt} (ATM MCCs 6010/6011/6050/6051, Freq > 3 AND Volume > $1,500 USD). 0 threshold breaches found — 0 rows inserted into tms_daily_flags.`;
+                    descEl.textContent = `Checked only ${dt} for customers with > 3 ATM withdrawals totaling > $1,500 USD. No limit breaches found on this date.`;
                     tableWrap.classList.add('hidden');
                 } else {
-                    descEl.textContent = `Upserted ${count} breached cardholder-day(s) totaling $${Number(data.total_usd || 0).toLocaleString()} USD into tms_daily_flags (${data.active_unverified_count} active in v_active_daily_flags, ${data.suppressed_verified_count} suppressed as already verified).`;
+                    descEl.textContent = `Checked only ${dt} and saved ${count} flagged customer-day(s) totaling $${Number(data.total_usd || 0).toLocaleString()} USD (${data.active_unverified_count} need review, ${data.suppressed_verified_count} hidden because already verified safe).`;
                     tableWrap.classList.remove('hidden');
                     renderGenericTable('cron-result-table-wrap', data.upserted_rows || [], 'No rows.', null);
                 }
             }
         }
 
-        showBanner(`Cron run complete: ${data.flags_upserted || 0} flags upserted.`, 'success');
+        showBanner(`Scan complete: ${data.flags_upserted || 0} flagged day(s) saved.`, 'success');
         await loadSummaryAndInitialData();
         await loadSqlProof();
     }
