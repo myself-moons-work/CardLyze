@@ -285,3 +285,84 @@ CREATE TABLE IF NOT EXISTS cardholder_verification_audit (
     changed_by             VARCHAR(100),
     changed_at             TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- =============================================================================
+-- 4. SQL Views (Unified Transactions & Active Surveillance Feed)
+-- =============================================================================
+
+CREATE OR REPLACE VIEW v_unified_transactions AS
+SELECT
+    'visa'::varchar(20) AS card_provider,
+    TRIM(spacct::text) AS account_number,
+    TRIM(spname::text) AS individual_name,
+    NULLIF(TRIM("PAN"::text), '') AS pan_no,
+    TRIM(spcard::text) AS masked_card_number,
+    COALESCE(
+        CASE WHEN TRIM(spdate::text) ~ '^\d{7,8}$' THEN TO_DATE(LPAD(TRIM(spdate::text), 8, '0'), 'DDMMYYYY') END,
+        CASE WHEN TRIM(spbusd::text) ~ '^\d{4}-\d{2}-\d{2}' THEN TO_DATE(LEFT(TRIM(spbusd::text), 10), 'YYYY-MM-DD') END
+    ) AS tx_date,
+    TRIM(spmcat::text) AS mcc_code,
+    ABS(NULLIF(REPLACE(TRIM(spmusa::text), ',', ''), '')::numeric(18,2)) AS usd_amount,
+    "Transaction Type" AS transaction_type,
+    "Merchant" AS merchant_name,
+    "Country" AS merchant_country,
+    spdbcr AS dr_cr,
+    source_file
+FROM visa_spend_view
+UNION ALL
+SELECT
+    'pinelabs'::varchar(20) AS card_provider,
+    TRIM("Card Pack Id"::text) AS account_number,
+    COALESCE(NULLIF(TRIM("PAXNAME"::text), ''), TRIM("Card Pack Id"::text)) AS individual_name,
+    NULLIF(TRIM("PAN NO"::text), '') AS pan_no,
+    TRIM("Device Number"::text) AS masked_card_number,
+    COALESCE(
+        CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN TO_DATE(LEFT(TRIM("Transaction Date"::text), 10), 'DD/MM/YYYY') END,
+        CASE WHEN TRIM("Value Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN TO_DATE(LEFT(TRIM("Value Date"::text), 10), 'DD/MM/YYYY') END
+    ) AS tx_date,
+    TRIM(mcc_codes::text) AS mcc_code,
+    ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount,
+    "Transaction Type" AS transaction_type,
+    "Merchant" AS merchant_name,
+    "Country" AS merchant_country,
+    "DR/CR to Cardholder" AS dr_cr,
+    source_file
+FROM pinelabs_t2l2_view
+UNION ALL
+SELECT
+    'vegapay'::varchar(20) AS card_provider,
+    TRIM("Account Number"::text) AS account_number,
+    TRIM("Card Holder Name"::text) AS individual_name,
+    NULLIF(TRIM("PAN"::text), '') AS pan_no,
+    TRIM("Card Number"::text) AS masked_card_number,
+    COALESCE(
+        CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}-\d{2}-\d{4}$' THEN TO_DATE(TRIM("Transaction Date"::text), 'DD-MM-YYYY') END,
+        CASE WHEN TRIM("Business Date"::text) ~ '^\d{4}-\d{2}-\d{2}' THEN TO_DATE(LEFT(TRIM("Business Date"::text), 10), 'YYYY-MM-DD') END
+    ) AS tx_date,
+    TRIM("MCC"::text) AS mcc_code,
+    ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount,
+    "Transaction Code Narration" AS transaction_type,
+    "Merchant Name" AS merchant_name,
+    "Country" AS merchant_country,
+    "Dr/Cr" AS dr_cr,
+    source_file
+FROM vegapay_spend_view;
+
+CREATE OR REPLACE VIEW v_active_daily_flags AS
+SELECT
+    f.flag_date,
+    f.card_provider,
+    f.account_number,
+    f.individual_name,
+    COALESCE(f.pan_no, v.pan_no) AS pan_no,
+    f.masked_card_number,
+    f.transaction_frequency,
+    f.total_usd_equivalent,
+    COALESCE(v.is_verified, FALSE) AS is_verified,
+    v.remark,
+    v.verified_at
+FROM tms_daily_flags f
+LEFT JOIN cardholder_verification v
+  ON f.card_provider = v.card_provider
+ AND f.account_number = v.account_number
+WHERE COALESCE(v.is_verified, FALSE) = FALSE;
