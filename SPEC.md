@@ -1,14 +1,19 @@
 # CardLyze Specification & Architecture Guide
 
 ## 1. Product Overview
-**CardLyze** is a secure, internal web application and automated reporting engine for processing and monitoring credit and debit card transaction datasets across **VISA**, **PineLabs**, and **Vegapay**.
+**CardLyze V2** is a SQL-first financial surveillance and analyst triage platform for monitoring credit and prepaid card transactions across **VISA**, **PineLabs**, and **Vegapay**.
 
-> **Version 2 Specification**: See [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md) for the upcoming **CardLyze V2** PostgreSQL enriched-view architecture, `Card Pack Id` PineLabs mapping, `USD VALUE` multi-currency coverage, and analyst verification workflow.
+> **Version 2 Architecture & Integration Spec**: See [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md) and [`sql/v2_schema.sql`](sql/v2_schema.sql) for the full PostgreSQL enriched-view design, `Card Pack Id` PineLabs mapping, `USD VALUE` multi-currency coverage, analyst verification workflow, and in-memory export architecture.
 
-The platform provides the following modules sharing a common top navigation bar:
-1. **Daily ATM Monitor (`/task1.html` — TMS-ATM)**: Executive monitoring dashboard for automated daily ATM cash-out detection, plus an interactive in-memory workbench where analysts can upload a headered `.xlsx` file (or load a sample), pick a date, detect high-risk accounts (`frequency > 3` and `total USD > $1,500` across ATM MCCs `6011`, `6010`, `6050`, `6051`), inspect results, and export unmodified records in CSV or Excel.
-2. **Reports & Archive Hub (`/reports.html` — TMS-ATM)**: Monthly/date-range `.xlsx` batch ingestion (`POST /api/task1/automated/{card_key}/upload-batch`), on-demand daily batch execution across all three card providers, cumulative high-risk watchlist tracking (accounts flagged on `>= 3` consecutive back-to-back days), full daily report library with provider/date filters, modal previews, and `.xlsx` downloads for daily reports and full-history investigation dossiers.
-3. **Analysis (`/analysis.html`)**: Currently a placeholder page (*"Module Scheduled for Next Release"*); interactive filtering/exploration routes are not yet exposed in the active router set.
+Active V2 modules in [`app/static/v2.html`](app/static/v2.html) (backed by [`app/routers/v2.py`](app/routers/v2.py) and [`app/services/v2_tms.py`](app/services/v2_tms.py)):
+1. **TMS Monitoring**:
+   - **Alerts & Verification**: Active unverified flagged cardholder-days (`v_active_daily_flags`), one-click analyst `Yes`/`No` + `Remark` verification modal (`cardholder_verification` + `cardholder_verification_audit`), and Slide-Over History Drawer.
+   - **Flagged Transactions**: Individual ATM withdrawals (`6010/6011/6050/6051`) behind active alerts with MCC filtering, `Verify`, and `History` drawer.
+   - **Customer Lookup**: Search across `v_unified_transactions` by Name, PAN, Account, or `Card Pack Id`, opening the query-first Slide-Over History Drawer.
+   - **Watchlist & Verified**: 3+ consecutive back-to-back flagged days watchlist and Verified Cardholders directory.
+   - **Cron & SQL Proof**: Live SQL parity verification (`v_unified_transactions` vs `tms_daily_flags`), single-date/backfill IST cron trigger with execution result summary, and recent run log.
+2. **SQL Showcase (`TMS Logic SQL Queries`)**: Copy-paste-ready standalone PostgreSQL queries for VISA, PineLabs, Vegapay, unified cron upsert, and streak watchlist.
+3. **System Architecture (`Data Flow & Schema`)**: Visual entity-interaction diagram showing all source tables, state/audit tables, and SQL views.
 
 ---
 
@@ -19,6 +24,7 @@ The platform provides the following modules sharing a common top navigation bar:
   - **Uvicorn**: ASGI web server running with a **single worker process (`--workers 1`)**.
     > *Why single worker?* Interactive upload sessions and datasets reside strictly in-memory (`SessionStore`). Running a single worker guarantees all HTTP requests route to the same process memory space without needing Redis or external session stores, and avoids duplicate background scheduler instances.
   - **Pandas**, **openpyxl**, **xlsxwriter**, **python-calamine**: In-memory Excel parsing (`python-calamine` with `openpyxl` fallback) and streaming/buffered export.
+  - **psycopg[binary]**: PostgreSQL 17/19 driver for CardLyze V2 SQL-first queries and bulk `COPY` loading.
   - **tzdata**: Timezone database support (`Asia/Kolkata` default).
   - **boto3**: AWS S3 / LocalStack cloud archival adapter.
   - **sqlalchemy** & **pyodbc** *(optional, `requirements-db.txt`)*: AWS RDS MS SQL Server connectivity (`CARDLYZE_DATA_PROVIDER=sql`).

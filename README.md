@@ -1,291 +1,148 @@
-# CardLyze — High-Risk Transaction Monitoring & Report Platform
+# CardLyze V2 — Enriched PostgreSQL Transaction Monitoring System (TMS-ATM)
 
-CardLyze is a secure, privacy-first financial intelligence web platform, automated reporting engine, and SQL/Cloud integration toolkit for debit and credit card transactions across **VISA**, **PineLabs**, and **Vegapay**.
+**CardLyze V2** is a SQL-first financial compliance and ATM cash-out surveillance platform built with **FastAPI**, **PostgreSQL**, and **vanilla HTML/CSS/JS**. It monitors daily credit/prepaid card transactions across **VISA**, **PineLabs**, and **Vegapay** using enriched database views/tables, surfaces high-risk ATM patterns, lets non-technical analysts verify cardholders (`Yes`/`No` + `Remark`) to suppress future alert noise, and streams audit-ready `.xlsx`/`.csv` exports directly from memory.
 
-It provides the **TMS-ATM Automated Monitoring & Cumulative Watchlist Engine**: automated daily ATM cash-out pattern detection, persistent multi-day alert tracking, full-history investigation dossiers, a report archive hub, an interactive in-memory alert workbench, and verified MS SQL Server (T-SQL) + AWS S3 integration layers.
-
----
-
-## Architecture Overview
-
-```
-                      ┌──────────────────────────────────────────────┐
-                      │              TMS Web Dashboard               │
-                      │  • Daily ATM Monitor (/task1.html)           │
-                      │  • Reports & Archive Hub (/reports.html)     │
-                      └──────────────────────┬───────────────────────┘
-                                             │ REST API
-                                             ▼
-                      ┌──────────────────────────────────────────────┐
-                      │       FastAPI Backend & Async Lifecycle      │
-                      │  • Strict Security Headers & CSP             │
-                      │  • Background Scheduler (12:15 AM + Catchup) │
-                      │  • Ephemeral In-Memory SessionStore          │
-                      └──────────────────────┬───────────────────────┘
-                                             │
-                                             ▼
-                      ┌──────────────────────────────────────────────┐
-                      │         TMS Report & Alert Engine            │
-                      │  • ATM Rules (Freq > 3 & Vol > $1,500 USD)   │
-                      │  • Idempotent Alert Ledger (3+ Day Watchlist)│
-                      │  • Full-History Investigation Dossiers       │
-                      └──────────────────────┬───────────────────────┘
-                                             │
-        ┌────────────────────────────────────┴───────────────────────────────┐
-        ▼                                                                    ▼
-┌───────────────────────────────┐      ┌──────────────────────────────────┐
-│ Data Access Repository Layer  │      │ Storage & Archival Layer         │
-│ • FileSimulationProvider      │      │ • Local Disk (day/ & cumulative/)│
-│   (Local Excel Simulation)    │      │ • S3StorageManager (AWS S3 /     │
-│ • SQLDatabaseProvider         │      │   LocalStack / Mock S3 Server)   │
-│   (AWS RDS MS SQL Server)     │      └──────────────────────────────────┘
-└───────────────────────────────┘
-```
+> **For AI Assistants & Integrators:**
+> - **Architecture & SQL Spec:** [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md)
+> - **PostgreSQL & Docker Setup:** [`docs/POSTGRES_DOCKER_SETUP_GUIDE.md`](docs/POSTGRES_DOCKER_SETUP_GUIDE.md)
+> - **Technical & Security Spec:** [`SPEC.md`](SPEC.md)
+> - **DDL & Views (Source of Truth):** [`sql/v2_schema.sql`](sql/v2_schema.sql)
 
 ---
 
-## Current Status & Integration Readiness (TMS-ATM)
+## What CardLyze V2 Does (Plain English)
 
-CardLyze's TMS-ATM logic is **complete and verified in offline simulation mode**, with production **AWS RDS MS SQL Server** and **AWS S3** integration adapters pre-built and ready for environment cutover.
-
-- **Implemented & Verified**:
-  - Cross-provider ATM detection rule engine (`app/services/task1.py`) for VISA, PineLabs, and Vegapay.
-  - Automated daily report generation (`app/services/report_engine.py`), idempotent multi-day `AlertLedger` (`app/services/alert_ledger.py`), and 3+ day cumulative full-history dossier generation.
-  - Background daily scheduler with startup backfill (`app/services/scheduler.py`) and standalone CLI/cron runner (`app/report_runner.py`).
-  - Interactive & automated TMS-ATM dashboard (`app/static/task1.html`), Reports & Archive Hub (`app/static/reports.html`), and REST endpoints (`app/routers/task1.py`).
-  - Repository abstraction (`app/services/data_provider.py`) with `FileSimulationProvider` and `SQLDatabaseProvider`.
-  - Cloud archival adapter (`app/services/s3_storage.py`) tested with `botocore` stubbing and Docker LocalStack profile.
-- **Version 2 Architecture & Roadmap**:
-  - See [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md) for the finalized **CardLyze V2** PostgreSQL enriched-view architecture, `Card Pack Id` PineLabs mapping, `USD VALUE` multi-currency coverage, analyst verification workflow, and in-memory export design.
+1. **Spots High-Risk ATM Withdrawals Automatically:** Every day (via IST cron or on-demand run), PostgreSQL checks all cardholders across VISA, PineLabs, and Vegapay for ATM cash-out activity (`MCC 6010, 6011, 6050, 6051`). Anyone making **more than 3 ATM transactions** totaling **over $1,500 USD in a single day** is flagged.
+2. **Fixes V1 Blind Spots Using Enriched Data:**
+   - **PineLabs Identity:** Uses `Card Pack Id` (`0%` null, 1-to-1 with `PAXNAME` & `PAN NO`) instead of masked `Wallet Number`, eliminating 308 false-positive alerts.
+   - **All Currencies Included:** Uses the enriched `USD VALUE` column (PineLabs & Vegapay) and `spmusa` (VISA) so non-USD ATM withdrawals are monitored accurately.
+3. **One-Click Analyst Verification & Suppression:** Analysts click **Verify** on any flagged alert or customer, choose **Yes (Verified Legitimate)** or **No (Keep Active)**, and save a remark. Verified cardholders are automatically excluded from active alerts and watchlists while keeping full history in an immutable audit table.
+4. **Slide-Over Customer Investigation:** Clicking **History** opens a right-side detail drawer on the same screen with live query-first PostgreSQL filters (Date Range, All MCCs vs ATM Risk MCCs vs Specific MCC) and instant `.xlsx`/`.csv` export.
+5. **Zero File/S3 Persistence for Exports:** Reports are never saved to disk or S3; FastAPI streams `.xlsx` and `.csv` directly to the browser in memory.
 
 ---
 
-## Quick Start with Docker (Recommended)
+## System Architecture & PostgreSQL Data Flow
 
-Docker provides an isolated, out-of-the-box environment without needing to install Python or configure local environment variables.
-
-### 1. Prerequisites
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows / macOS / Linux)
-
-### 2. Launch the Application
-From the repository root:
-
-```bash
-docker compose up --build
+```text
+[Enriched Source Tables / Views in PostgreSQL]
+  ├── visa_spend_view      (49 cols | key: spacct       | date: spdate/spbusd         | amt: spmusa)
+  ├── pinelabs_t2l2_view   (92 cols | key: Card Pack Id | date: Transaction/Value Date| amt: USD VALUE)
+  └── vegapay_spend_view   (75 cols | key: Account Num  | date: Transaction/Business  | amt: USD VALUE)
+          │
+          ▼  (Normalized by SQL View)
+  v_unified_transactions
+          │
+          ▼  (Daily IST Cron: MCC IN ('6010','6011','6050','6051'), COUNT > 3 AND SUM > $1500)
+  tms_daily_flags ◄──(LEFT JOIN WHERE is_verified = FALSE)── cardholder_verification
+          │                                                         │
+          ▼                                                         ▼
+  v_active_daily_flags                                  cardholder_verification_audit
+          │
+          ▼  (FastAPI /api/v2/* + In-Memory StreamingResponse)
+  CardLyze V2 Web Portal (/v2.html) & .xlsx / .csv Exports
 ```
 
-### 3. Open the Application
-Navigate to the web platform in your browser:
-- **Home**: [http://localhost:8000/](http://localhost:8000/)
-- **Daily ATM Monitor (TMS Dashboard)**: [http://localhost:8000/task1.html](http://localhost:8000/task1.html)
-- **Reports & Archive Hub**: [http://localhost:8000/reports.html](http://localhost:8000/reports.html)
-
-> **Volume Sync**: Generated `.xlsx` reports and `alert_ledger.json` are mirrored to `./report_generation/day_output_files/`, `./report_generation/cumulative_output_files/`, and `./report_generation/alert_ledger.json`.
->
-> **Note for SQL Mode in Docker**: The base `Dockerfile` installs `requirements.txt` for simulation and S3 modes. To run `CARDLYZE_DATA_PROVIDER=sql` inside Docker, install `requirements-db.txt` and the Microsoft ODBC Driver for SQL Server in the container image.
-
-To stop the container:
-```bash
-docker compose down
-```
+### Why Each PostgreSQL Table & View Exists
+| Object | Type | Purpose |
+|---|---|---|
+| `visa_spend_view`, `pinelabs_t2l2_view`, `vegapay_spend_view` | Source Tables / Views | Store/expose the enriched provider feeds directly in PostgreSQL (`49` / `92` / `75` columns). |
+| `v_unified_transactions` | SQL View | Normalizes disparate provider column names, 7/8-digit `spdate`, `DD/MM/YYYY`, malformed `'--2026'` dates, `Card Pack Id`, and `USD VALUE` into one unified schema. |
+| `tms_daily_flags` | Table | Pre-aggregates daily breaches (`PRIMARY KEY (flag_date, card_provider, account_number)`) so dashboard loads do not re-scan 1.2M+ raw rows and historical breach history is preserved. |
+| `cardholder_verification` | Table | Persists analyst `is_verified` (`TRUE`/`FALSE`) and `remark` per `(card_provider, account_number)` (a SQL `VIEW` cannot store mutations). |
+| `cardholder_verification_audit` | Table | Immutable audit log recording every `Yes ↔ No` toggle, remark, actor, and timestamp. |
+| `v_active_daily_flags` | SQL View | Joins `tms_daily_flags` with `cardholder_verification` (`WHERE COALESCE(is_verified, FALSE) = FALSE`) to suppress verified accounts from active alerts, flagged transactions, and the 3+ day watchlist. |
 
 ---
 
-## Local Setup (Python)
+## Repository Map
 
-### 1. Requirements
-- Python 3.11+
-- Windows, macOS, or Linux
+| Path | Role |
+|---|---|
+| [`sql/v2_schema.sql`](sql/v2_schema.sql) | PostgreSQL DDL for enriched tables, expression indexes, state/audit tables, and views. |
+| [`app/db/load_enriched.py`](app/db/load_enriched.py) | CLI to apply `v2_schema.sql`, bulk-COPY enriched `.xlsx` files into PostgreSQL, and backfill `tms_daily_flags`. |
+| [`app/services/v2_tms.py`](app/services/v2_tms.py) | `V2PostgreSQLService`: all V2 PostgreSQL queries (daily cron, backfill, summary/freshness, previews, customer search, SQL parity proof, verification upsert, watchlist). |
+| [`app/routers/v2.py`](app/routers/v2.py) | FastAPI `/api/v2/*` REST endpoints and in-memory `.xlsx`/`.csv` `StreamingResponse` exports. |
+| [`app/static/v2.html`](app/static/v2.html), [`app/static/css/v2.css`](app/static/css/v2.css), [`app/static/js/v2.js`](app/static/js/v2.js) | V2 Web Portal: Data Freshness Strip, Alerts & Verification, Flagged Transactions, Customer Lookup, Watchlist & Verified, Cron & SQL Proof, **TMS Logic SQL Queries** showcase, **Data Flow & Schema** diagram, and Slide-Over History Drawer. |
+| [`app/static/index.html`](app/static/index.html) | Clean V2 entry page (`/`). |
+| [`app/config.py`](app/config.py) | Environment & `.env` configuration loader (`CARDLYZE_PG_*`, thresholds, security). |
+| [`app/main.py`](app/main.py) | FastAPI entrypoint, security headers middleware, and router mounting. |
+| [`tests/test_v2.py`](tests/test_v2.py) | V2 schema, provider validation, CSP/security header hygiene, and API unit tests. |
+| [`docker-compose.yml`](docker-compose.yml), [`Dockerfile`](Dockerfile) | Multi-container setup running `postgres:17-alpine` (host port `5434:5432`) + `cardlyze` (`8000:8000`). |
+| `data/`, `data_with_headers/`, `data_dictionary/` | Enriched & baseline Excel datasets and column data dictionaries. |
 
-### 2. Installation
-```bash
-# Clone the repository
-git clone https://github.com/myself-moons-work/CardLyze.git
-cd CardLyze
+*(Legacy V1 in-memory upload routes and services remain intact in `app/routers/task1.py` and `app/services/` for backward test compatibility.)*
 
-# Create and activate virtual environment
-python -m venv .venv
+---
 
-# On Windows (PowerShell):
+## CardLyze V2 REST API (`/api/v2`)
+
+| Method & Path | Purpose | Key Parameters / Body |
+|---|---|---|
+| `GET /api/v2/health` | Check PostgreSQL connectivity & table row counts | — |
+| `GET /api/v2/summary` | KPIs, active date range, & per-provider freshness | `?target_date=YYYY-MM-DD` (optional) |
+| `GET /api/v2/flags` | Flagged cardholder-days (Preview 1 & 2) | `start_date`, `end_date`, `card_provider`, `account_number`, `include_verified` |
+| `GET /api/v2/flagged-transactions` | Individual ATM transactions breaking TMS rules (Preview 3) | `start_date`, `end_date`, `card_provider`, `account_number`, `mcc_code`, `limit`, `offset` |
+| `GET /api/v2/customers/search` | Search cardholders by Name, PAN, Account, or `Card Pack Id` | `q` (min 2 chars), `card_provider`, `limit` |
+| `GET /api/v2/cardholder-history` | Query-first transaction history for one cardholder (Preview 4) | `card_provider`, `account_number`, `start_date`, `end_date`, `mcc_filter` (`all` \| `atm_risk` \| `<code>`) |
+| `GET /api/v2/verified` | List verified cardholders (Preview 5) | — |
+| `POST /api/v2/verify` | Save `Yes`/`No` verification + remark & log audit row | JSON `{card_provider, account_number, is_verified, remark, verified_by}` |
+| `GET /api/v2/watchlist` | 3+ consecutive back-to-back days watchlist | `min_streak` (default `3`) |
+| `GET /api/v2/sql-proof` | Live parity check (`v_unified_transactions` vs `tms_daily_flags`) & recent cron dates | — |
+| `POST /api/v2/cron/run` | Trigger daily IST cron or full historical backfill | JSON `{target_date, backfill, start_date, end_date}` |
+| `GET /api/v2/export` | Stream `.xlsx` or `.csv` in memory | `preview`, `fmt` (`xlsx` \| `csv`), plus preview filters |
+
+---
+
+## Quick Start
+
+### Option 1: Local Python + PostgreSQL (Windows / Linux / macOS)
+```powershell
+# 1. Activate virtual environment & install dependencies
 .venv\Scripts\Activate.ps1
-# On Linux / macOS:
-source .venv/bin/activate
-
-# Install dependencies
 pip install -r requirements.txt
-```
 
-### 3. Run the Web Server (Single Worker)
-CardLyze must run with `--workers 1` because interactive session datasets (`SessionStore`) are stored strictly in process memory (`io.BytesIO` / DataFrames) with no external Redis/disk cache.
+# 2. Configure PostgreSQL settings in .env (see .env.example)
+#    CARDLYZE_PG_HOST=localhost, CARDLYZE_PG_PORT=5432, CARDLYZE_PG_DB=cardlyze_v2
 
-```bash
+# 3. Initialize schema, load enriched Excel datasets, and backfill tms_daily_flags
+python -m app.db.load_enriched --init-schema --truncate --backfill
+
+# 4. Run the web server (single worker)
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000 --workers 1
 ```
+Open **`http://127.0.0.1:8000/v2.html`**.
 
-Console logs confirm scheduler initialization:
-```text
-INFO:     Started server process [12345]
-INFO:     Waiting for application startup.
-2026-11-09 10:30:00 [INFO] app.services.scheduler: TMS-ATM Automated Report Scheduler started.
-2026-11-09 10:30:00 [INFO] app.services.scheduler: Next scheduled TMS-ATM report run at 2026-11-10 00:15:00 (Asia/Kolkata)...
-INFO:     Application startup complete.
+### Option 2: Docker Compose (PostgreSQL 17 + CardLyze V2)
+`docker-compose.yml` exposes Docker PostgreSQL on host port `5434` (`5434:5432`) so it never collides with a local PostgreSQL on `5432`:
+```powershell
+docker compose up --build -d
+docker compose exec cardlyze python -m app.db.load_enriched --truncate --backfill
 ```
-
-### 4. Standalone CLI / Cron Batch Runner
-You can also trigger daily TMS-ATM runs outside the web UI via [`app/report_runner.py`](app/report_runner.py):
-
-```bash
-# Run automated batch for yesterday (respects CARDLYZE_SIMULATE_CURRENT_DATE or live present day)
-python -m app.report_runner --yesterday
-
-# Simulate a specific "current day" (e.g., 2026-12-02 -> processes 2026-12-01)
-python -m app.report_runner --current-date 2026-12-02
-
-# Run for a specific target date and print JSON summary
-python -m app.report_runner --date 2026-10-26 --json
-
-# Backfill a historical date range
-python -m app.report_runner --backfill-from 2026-10-01 --backfill-to 2026-10-03
-```
+Open **`http://localhost:8000/v2.html`**.
 
 ---
 
-## TMS-ATM Business Logic & Rule Engine
-
-### 1. Daily ATM Cash-Out Detection Rule
-An individual cardholder is flagged if, within a single calendar day (grouped by each provider's cardholder transaction date):
-- **ATM Merchant Category Codes (MCC)**: `6011` (Automated Cash Disbursement), `6010` (Manual Cash Disbursement), `6050` (Quasi-Cash), `6051` (Non-Financial Institutions — Foreign Currency / Money Orders).
-- **ATM Transaction Frequency** `> 3` (configurable via `CARDLYZE_FREQUENCY_THRESHOLD`).
-- **Total ATM Volume** `> $1,500.00` (configurable via `CARDLYZE_USD_THRESHOLD`).
-
-#### Provider Column Mapping
-| Provider | Transaction Date Column | Unique Individual Key | Display / Name Column | MCC Column | USD Amount Column | Currency Filter |
-|---|---|---|---|---|---|---|
-| **VISA** | `spdate` (fallback `spbusd`) | `spacct` | `spname` | `spmcat` | `spmusa` | All (`spmusa` is always USD) |
-| **PineLabs** | `Transaction Date` (fallback `Value Date`) | `Wallet Number` | `Device Number` (masked PAN) | `mcc` (prefix extracted) | `Billing Amount` | `Billing Currency = 'USD'` only |
-| **Vegapay** | `Transaction Date` (fallback `Business Date`) | `Account Number` | `Card Holder Name` | `MCC` | `Billing Amount` | `Billing Currency = 'USD'` only |
-
-Flagged transactions are extracted with **zero column modification** (`29` VISA, `68` PineLabs, or `61` Vegapay original columns preserved).
-
-> **Non-USD Transactions Excluded for PineLabs & Vegapay**:
-> - **VISA** provides a dedicated always-USD column (`spmusa`), even when `SPTRN$` / `sptrcc` is in a foreign currency.
-> - **PineLabs** and **Vegapay** do **not** have an always-USD column in V1. By V1 business rule, `app/services/task1.py` **excludes non-USD transactions** and processes only rows where `Billing Currency == 'USD'` (summing `ABS(Billing Amount)` against `1500.00`). (For V2 enriched `USD VALUE` handling, see [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md).)
-> - A clear warning banner on the web pages (`/`, `/task1.html`, `/reports.html`) and a **`Currency Notice`** sheet/row in all generated Excel reports inform users that non-USD transactions are skipped for PineLabs and Vegapay.
-
-### 2. Cumulative Watchlist (Threshold: 3+ Consecutive Back-to-Back Days)
-- Every day an individual breaches the daily ATM cash-out rule, `AlertLedger` records that date idempotently in `report_generation/alert_ledger.json` (`+1` alert per distinct flagged date, sorted chronologically) and computes `consecutive_streak` and `max_consecutive_streak` using `datetime.date.fromisoformat` (naturally handling month boundaries like `2026-11-29` -> `2026-11-30` -> `2026-12-01`).
-- Daily Excel reports (`daily_report_<card>_<date>.xlsx`) contain three sheets: `Alerts Summary`, `Flagged Transactions` (unmodified original rows), and `Currency Notice` (non-USD exclusion notice and skipped count).
-- When an individual reaches **3 or more consecutive back-to-back alert days** (`max_consecutive_streak >= CARDLYZE_CUMULATIVE_ALERT_THRESHOLD`, default `3`), they enter the High-Risk Watchlist (3 non-consecutive gap days remain under observation without triggering a dossier).
-- The engine automatically compiles a **Full History Investigation Dossier** (`cumulative_<card>_<acct>_<date>.xlsx`) with three sheets: `Dossier Overview` (plain-English summary including `Total Days Flagged`, `Longest Back-to-Back Streak`, `Why This Report Was Created`, `Dates Flagged`, and `Currency Notice`), `Alert Milestones`, and `Full Transaction History` (all historical transactions aggregated across `report_generation/input_files/{card}_*.xlsx`, with fallback to `data_with_headers/`).
-
-### 3. UI Monthly / Date-Range Batch Upload & Startup Catch-Up
-- In **Reports & Archive (`/reports.html`)**, analysts can upload monthly or multi-day `.xlsx` exports via the **Upload Monthly / Date-Range File (.xlsx)** card (`POST /api/task1/automated/{card_key}/upload-batch`, with optional `from_date` / `to_date` filters).
-- Uploaded rows are normalized strictly by each provider's Transaction Date column (`spdate` for VISA; `Transaction Date` for PineLabs and Vegapay), split by `YYYY-MM-DD`, persisted to `report_generation/input_files/{card}_{YYYY-MM-DD}.xlsx`, and executed chronologically across all dates found.
-- The background scheduler (`ReportScheduler`) executes daily at `00:15` in `Asia/Kolkata` (configurable via `CARDLYZE_REPORT_TIMEZONE` and `CARDLYZE_DAILY_RUN_DELAY_MINUTES`).
-- **Startup Catch-Up**: On server boot, in `sql` mode it backfills yesterday's missing reports; in `file` mode it only backfills a card if `report_generation/input_files/{card}_{yesterday}.xlsx` exists so the archive stays strictly tied to uploaded data.
-- **Dashboard Active Date**: `GET /api/task1/automated/overview` uses `?target_date=YYYY-MM-DD` if provided, else `CARDLYZE_SIMULATE_DATE`, else calendar yesterday (falling back to the latest active report date/month when no report exists for yesterday).
-
----
-
-## Database Integration (AWS RDS MS SQL Server)
-
-The application uses the repository abstraction layer in [`app/services/data_provider.py`](app/services/data_provider.py):
-
-1. **Simulation Mode (`file`, default)**: Reads daily Excel files from `report_generation/input_files/` (`{card}_{YYYY-MM-DD}.xlsx`) and monthly history files from `data_with_headers/`.
-2. **Database Mode (`sql`)**: Connects to AWS RDS MS SQL Server via SQLAlchemy and `pyodbc` (`SQLDatabaseProvider`).
-
-To switch to direct database queries:
-1. Connect to your organization VPN (e.g., OpenVPN).
-2. Install optional database drivers:
-   ```bash
-   pip install -r requirements-db.txt
-   ```
-3. Set environment variables in `.env` (copied from `.env.example`) or `docker-compose.yml`:
-   ```env
-   CARDLYZE_DATA_PROVIDER=sql
-   CARDLYZE_DB_HOST=your-rds-endpoint.amazonaws.com
-   CARDLYZE_DB_PORT=1433
-   CARDLYZE_DB_NAME=tms_atm_db
-   CARDLYZE_DB_USER=your_db_user
-   CARDLYZE_DB_PASSWORD=your_db_password
-   CARDLYZE_DB_DRIVER=ODBC Driver 17 for SQL Server
-   ```
-
-Cross-card column mappings are documented in [`data_dictionary/EQUIVALENT_COLUMNS_AND_MAPPINGS.md`](data_dictionary/EQUIVALENT_COLUMNS_AND_MAPPINGS.md), and the V2 PostgreSQL SQL blueprint is in [`docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md`](docs/CARDLYZE_V2_ENRICHED_SQL_ARCHITECTURE.md).
-
----
-
-## Cloud Storage & Local S3 Emulation
-
-CardLyze includes an **S3 Cloud Storage Adapter** ([`app/services/s3_storage.py`](app/services/s3_storage.py)) for cloud report archival and ledger backup:
-
-1. **Local Mode (`local`, default)**: Saves `.xlsx` spreadsheets and `alert_ledger.json` strictly to local directories.
-2. **AWS S3 Mode (`s3`)**: Uploads daily reports (`s3://<bucket>/daily_reports/{card}/{date}/{filename}`), cumulative dossiers (`s3://<bucket>/cumulative_reports/{card}/{account}/{filename}`), and backs up `alert_ledger.json` (`s3://<bucket>/metadata/alert_ledger.json`).
-3. **Offline S3 Testing**:
-   - **LocalStack (Docker)**: Run `docker compose --profile cloud-mock up` (exposes S3 at `http://localhost:4566`).
-
-Configure in `.env`:
-```env
-CARDLYZE_STORAGE_BACKEND=s3
-CARDLYZE_S3_ENDPOINT_URL=http://localhost:4566
-CARDLYZE_S3_BUCKET=cardlyze-reports
-AWS_ACCESS_KEY_ID=test
-AWS_SECRET_ACCESS_KEY=test
-```
-
----
-
-## Configuration Reference
-
-All settings are loaded automatically from `.env` (if present) and environment variables via [`app/config.py`](app/config.py):
-
-| Variable | Default | Description |
-|---|---|---|
-| `CARDLYZE_HOST` | `127.0.0.1` (`0.0.0.0` in Docker) | Host address to bind the server. |
-| `CARDLYZE_PORT` | `8000` | Port to bind the server. |
-| `ALLOW_NON_LOOPBACK` | `0` (`1` in Docker) | Allows non-loopback interface binding. |
-| `CARDLYZE_SESSION_TTL_SECONDS` | `1800` | Idle session expiration (30 minutes). |
-| `MAX_SESSIONS` / `CARDLYZE_MAX_CONCURRENT_SESSIONS` | `2` | Maximum concurrent active upload sessions. |
-| `CARDLYZE_MAX_UPLOAD_SIZE_BYTES` | `52428800` (50 MB) | Maximum raw upload body size before HTTP 413 abort. |
-| `CARDLYZE_REPORT_TIMEZONE` | `Asia/Kolkata` | Timezone for daily midnight calculations. |
-| `CARDLYZE_DAILY_RUN_DELAY_MINUTES` | `15` | Delay in minutes after midnight for automated run (`15` = 12:15 AM). |
-| `CARDLYZE_SIMULATE_CURRENT_DATE` | *Empty* (Present Day) | Optional virtual "current day" (`YYYY-MM-DD`, e.g. `2026-12-02` processes `2026-12-01`). Leave empty or `present` for live wall clock. |
-| `CARDLYZE_SIMULATE_ANCHOR_DATE` | *Empty* | Optional real calendar date (`YYYY-MM-DD`) when simulation started; advances `CARDLYZE_SIMULATE_CURRENT_DATE` by +1 day per real calendar day elapsed. |
-| `CARDLYZE_SIMULATE_DATE` | *Empty* | Legacy optional direct `YYYY-MM-DD` override for yesterday calculations. |
-| `CARDLYZE_AUTO_SCHEDULER_ENABLED` | `1` | Enable/disable background recurring scheduler. |
-| `CARDLYZE_STARTUP_CATCHUP_ENABLED` | `1` | Enable/disable backfill check on server boot. |
-| `CARDLYZE_FREQUENCY_THRESHOLD` | `3` | ATM transactions per day (`> threshold`) required to trigger alert. |
-| `CARDLYZE_USD_THRESHOLD` | `1500.0` | Total USD equivalent volume per day (`> threshold`) required to trigger alert. |
-| `CARDLYZE_CUMULATIVE_ALERT_THRESHOLD` | `3` | Consecutive back-to-back alert days (`max_consecutive_streak >= threshold`) required to trigger full history dossier. |
-| `CARDLYZE_DATA_PROVIDER` | `file` | Data provider: `file` (simulation) or `sql` (AWS RDS MS SQL Server). |
-| `CARDLYZE_STORAGE_BACKEND` | `local` | Report storage destination: `local` (disk) or `s3` (AWS S3 / LocalStack). |
-| `CARDLYZE_S3_BUCKET` | `cardlyze-reports` | Target AWS S3 bucket name. |
-| `CARDLYZE_S3_ENDPOINT_URL` | *None* | Custom S3 endpoint URL (e.g., `http://localhost:4566`). |
-| `CARDLYZE_S3_REGION` | `ap-south-1` | AWS S3 region. |
-| `CARDLYZE_S3_SAVE_CLEAN_REPORTS` | `1` | Set to `0` to skip uploading clean (0-alert) daily reports to S3. |
+## Verified Baseline Results (`20261214` Enriched Datasets)
+- **VISA (`visa_spend_view`)**: `215,634` rows → **`52`** flagged account-days (`40` distinct accounts)
+- **PineLabs (`pinelabs_t2l2_view`)**: `34,988` rows → **`10`** flagged account-days (`6` distinct accounts)
+- **Vegapay (`vegapay_spend_view`)**: `1,002` rows → **`1`** flagged account-day (`1000000000000040`, `JODIN GEORGE`)
+- **Total**: **`63`** flagged account-days, **`283`** individual flagged ATM transactions, and **`2`** cardholders on the 3+ consecutive day watchlist (`ECSC010000023548` / `AYUSH ANAND KHARE` with 4 consecutive days; `P000000000002524505` / `FARAMROZ IRANI` with 3 consecutive days).
 
 ---
 
 ## Testing
+```powershell
+# Run V2 tests
+.venv\Scripts\python.exe -m pytest tests/test_v2.py -v
 
-Run unit, integration, and security hygiene tests (excluding Playwright E2E and local real-data tests by default via `pytest.ini`):
-
-```bash
-# Run TMS-ATM detection & automated reporting tests
-pytest tests/test_task1.py tests/test_automated_reporting.py tests/test_s3_storage.py -v
-
-# Run security, privacy, zero-disk, and CSP hygiene tests
-pytest tests/test_phase1.py tests/test_phase2.py tests/test_phase3.py -v
-
-# Run full test suite in tests/
-pytest tests -v
+# Run full test suite (V1 + V2 + security/CSP hygiene)
+.venv\Scripts\python.exe -m pytest tests -v
 ```
 
 ---
 
 ## Security & Privacy Model
-
-- **Strict Content Security Policy (CSP)**: `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;`. Zero inline event handlers, zero inline CSS `style="..."`, zero `eval()`, and zero external CDNs.
-- **Zero Disk Persistence (Interactive Uploads)**: Raw-body streaming uploads (`X-Filename` + `X-Session-Id`) remain strictly in RAM (`io.BytesIO` + ephemeral `SessionStore`), with no multipart disk spooling and no browser storage (`localStorage` / `cookies` / `IndexedDB`).
-- **Controlled File Output (Automated TMS Engine)**: Scheduled and on-demand TMS batch reports are written strictly to designated output directories (`report_generation/day_output_files/`, `report_generation/cumulative_output_files/`, `report_generation/alert_ledger.json`) or optionally archived to AWS S3.
-- **Deployment Boundary**: CardLyze has no built-in user authentication. For multi-user or shared network deployment, place it behind your organization's authenticated HTTPS reverse proxy and VPN.
+- **Strict Content Security Policy (CSP):** `default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:;`. Zero inline scripts, zero inline CSS `style="..."`, zero `innerHTML`, and zero browser storage (`localStorage` / `cookies` / `IndexedDB`).
+- **In-Memory Exports Only:** V2 exports stream directly via `StreamingResponse` (`io.BytesIO` / chunked CSV) with zero temporary disk files.
+- **Deployment Boundary:** Loopback-only binding (`127.0.0.1`) is enforced unless `ALLOW_NON_LOOPBACK=1` is set. Place CardLyze behind an authenticated enterprise HTTPS reverse proxy / VPN for multi-user deployment.

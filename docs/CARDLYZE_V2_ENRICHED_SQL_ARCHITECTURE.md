@@ -456,3 +456,28 @@ Before moving into implementation with 6 months of mock/live data in Docker Post
 2. **Column Name Standardization:** Decide whether PostgreSQL tables preserve exact Excel headers (`"Card Pack Id"`, `"USD VALUE"`) or lowercase `snake_case` (`card_pack_id`, `usd_value`) and align the view definitions above before running DDL.
 3. **Backfill Historical 6 Months on Setup:** Once the 6-month data is loaded, run the daily flag query grouped across the full 6-month range (`WHERE t.tx_date BETWEEN :hist_start AND :hist_end`) once to seed `tms_daily_flags`, then let the daily cron run for `(NOW() AT TIME ZONE 'Asia/Kolkata')::date - 1` going forward.
 4. **FastAPI Cutover:** Replace `SQLDatabaseProvider` (`mssql+pyodbc`) with a PostgreSQL driver (`psycopg` / `psycopg2`), wire endpoints to the 5 preview queries + verification upsert, and stream exports directly via `StreamingResponse` (zero disk/S3 files).
+
+---
+
+## 8. Implemented V2 Artifacts & Integration Map
+
+All items in Section 7 have been implemented and verified against live PostgreSQL 19 (`cardlyze_v2`) using the `20261214` enriched datasets:
+
+| Layer | File Path | Responsibility |
+|---|---|---|
+| **DDL & Views** | `sql/v2_schema.sql` | Creates `visa_spend_view` (`49` cols), `pinelabs_t2l2_view` (`92` cols), `vegapay_spend_view` (`75` cols), expression indexes, `tms_daily_flags`, `cardholder_verification`, `cardholder_verification_audit`, `v_active_daily_flags`, and `v_unified_transactions`. |
+| **Data Loader CLI** | `app/db/load_enriched.py` | Applies `sql/v2_schema.sql`, bulk-loads enriched `.xlsx` files via `psycopg` `COPY ... FROM STDIN`, and backfills `tms_daily_flags`. |
+| **Configuration** | `app/config.py`, `.env.example` | Adds `PG_DSN` / `CARDLYZE_PG_*` settings (`get_pg_dsn()`). |
+| **Service Layer** | `app/services/v2_tms.py` | `V2PostgreSQLService` implementing health/freshness, daily IST cron (`run_daily_tms_cron`), backfill, Previews 1–5, customer search, SQL parity proof (`get_sql_verification_proof`), verification upsert + audit log, and 3+ day consecutive watchlist. |
+| **API Router** | `app/routers/v2.py` | Exposes `/api/v2/health`, `/summary`, `/flags`, `/flagged-transactions`, `/customers/search`, `/cardholder-history`, `/verified`, `/verify`, `/watchlist`, `/sql-proof`, `/cron/run`, and in-memory `/export` (`.xlsx` / `.csv`). |
+| **Web Portal UI** | `app/static/v2.html`, `app/static/css/v2.css`, `app/static/js/v2.js`, `app/static/index.html` | CSP-compliant FRM-inspired portal with Top Data Freshness Strip, Alerts & Verification, Flagged Transactions, Customer Lookup, Watchlist & Verified, Cron & SQL Proof (with post-cron execution breakdown), **TMS Logic SQL Queries** copy-paste showcase, **Data Flow & Schema** diagram, and Slide-Over History Drawer. |
+| **Containerization** | `docker-compose.yml`, `Dockerfile` | Runs `postgres:17-alpine` (mapped to host `5434:5432`) + `cardlyze` (`8000:8000`). |
+| **Setup & Ops Guide** | `docs/POSTGRES_DOCKER_SETUP_GUIDE.md` | Windows PostgreSQL 19 & Docker Desktop setup, `pgAdmin 4` usage, and troubleshooting. |
+| **Tests** | `tests/test_v2.py` | Schema DDL checks, provider validation, CSP/security header hygiene, and mocked API + export tests. |
+
+### Verified Live PostgreSQL 19 Parity Output
+- `visa_spend_view`: `215,634` rows → `52` flagged account-days (`40` distinct accounts, `$142,639.88`)
+- `pinelabs_t2l2_view`: `34,988` rows → `10` flagged account-days (`6` distinct accounts, `$19,314.78`)
+- `vegapay_spend_view`: `1,002` rows → `1` flagged account-day (`1` distinct account, `$1,548.73`)
+- `tms_daily_flags` vs `v_unified_transactions` parity: **`63` = `63` (`parity_match: True`)**
+- `get_consecutive_watchlist(3)`: **`2`** accounts (`ECSC010000023548` / `AYUSH ANAND KHARE` streak `4`; `P000000000002524505` / `FARAMROZ IRANI` streak `3`).

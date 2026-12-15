@@ -68,7 +68,26 @@ class Settings:
     )
 
     # -------------------------------------------------------------------------
-    # TMS Report Generation & Database Provider Settings
+    # CardLyze V2 PostgreSQL Settings
+    # -------------------------------------------------------------------------
+    PG_DSN: str = os.getenv("CARDLYZE_PG_DSN", os.getenv("DATABASE_URL", "")).strip()
+    PG_HOST: str = os.getenv("CARDLYZE_PG_HOST", "localhost").strip()
+    PG_PORT: int = int(os.getenv("CARDLYZE_PG_PORT", "5432"))
+    PG_DB: str = os.getenv("CARDLYZE_PG_DB", "cardlyze_v2").strip()
+    PG_USER: str = os.getenv("CARDLYZE_PG_USER", "cardlyze").strip()
+    PG_PASSWORD: str = os.getenv("CARDLYZE_PG_PASSWORD", "cardlyze")
+
+    def get_pg_dsn(self) -> str:
+        """Return the PostgreSQL connection DSN for CardLyze V2."""
+        if self.PG_DSN:
+            return self.PG_DSN
+        return (
+            f"postgresql://{self.PG_USER}:{self.PG_PASSWORD}"
+            f"@{self.PG_HOST}:{self.PG_PORT}/{self.PG_DB}"
+        )
+
+    # -------------------------------------------------------------------------
+    # TMS Report Generation & Database Provider Settings (V1)
     # -------------------------------------------------------------------------
     DATA_SOURCE_PROVIDER: str = os.getenv("CARDLYZE_DATA_PROVIDER", "file").strip().lower()
 

@@ -27,6 +27,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application source, configuration, and data assets
 COPY app/ /app/app/
+COPY sql/ /app/sql/
 COPY data_with_headers/ /app/data_with_headers/
 COPY report_generation/ /app/report_generation/
 COPY task_1/ /app/task_1/

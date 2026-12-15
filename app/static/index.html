@@ -4,116 +4,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CardLyze - Card Analytics &amp; Compliance Hub</title>
-    <link rel="stylesheet" href="/css/app.css">
+    <title>CardLyze V2 — PostgreSQL Enriched TMS Portal</title>
+    <link rel="stylesheet" href="/css/v2.css">
 </head>
 
 <body>
-    <header class="navbar">
-        <div class="nav-container">
-            <a href="/" class="brand">
-                <span class="brand-icon">CL</span>
-                <span>CardLyze</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="/" class="nav-link active">Home</a></li>
-                <li><a href="/task1.html" class="nav-link">Daily ATM Monitor</a></li>
-                <li><a href="/reports.html" class="nav-link">Reports &amp; Archive</a></li>
-                <li><a href="/analysis.html" class="nav-link">Analysis</a></li>
-            </ul>
-            <div class="session-indicator" title="Your data is private and processed in temporary memory only">
-                <span class="session-dot"></span>
-                <span class="session-text">Session Ready</span>
+    <main class="workspace-content">
+        <div class="panel">
+            <div class="page-header">
+                <h1 class="page-title">CardLyze V2 — Enriched PostgreSQL TMS Portal</h1>
+                <p class="page-subtitle">SQL-first daily ATM surveillance across VISA, PineLabs
+                    (<code>Card Pack Id</code>), and Vegapay (<code>USD VALUE</code>) with analyst verification and live
+                    SQL parity checks.</p>
+            </div>
+            <div class="filter-row">
+                <a href="/v2.html" class="btn btn-primary">Open CardLyze V2 Portal</a>
             </div>
         </div>
-    </header>
-
-    <main class="main-content">
-        <section class="hero">
-            <h1 class="hero-title">Easy Card Monitoring &amp; Alerts</h1>
-            <p class="hero-subtitle">Check card transactions from VISA, PineLabs, and Vegapay in plain English—privately in your browser session with nothing saved permanently on our servers.</p>
-        </section>
-
-        <div class="banner banner-warning" role="note">
-            <span class="banner-icon">!</span>
-            <div class="banner-content">
-                <div class="banner-title">Important Currency Rule: US Dollars (USD) Only for PineLabs &amp; Vegapay</div>
-                <p class="banner-desc">For <strong>PineLabs</strong> and <strong>Vegapay</strong>, we skip all non-USD transactions and only check transactions billed in <strong>USD</strong>. For <strong>VISA</strong>, all transactions already come with a USD amount, so every VISA cash withdrawal is checked.</p>
-            </div>
-        </div>
-
-        <section class="cards-grid">
-            <div class="card">
-                <div>
-                    <div class="card-header">
-                        <span class="card-badge">Tool 1</span>
-                    </div>
-                    <h2 class="card-title">Daily Cash Withdrawal Monitor</h2>
-                    <p class="card-desc">Spot cardholders making unusually high ATM cash withdrawals. View the latest daily activity overview, provider alerts, and daily Excel reports.</p>
-                    <ul class="card-features">
-                        <li>Flags anyone with more than 3 cash withdrawals totaling over $1,500 USD in a day</li>
-                        <li>Works with VISA, PineLabs, and Vegapay spreadsheets</li>
-                        <li>PineLabs &amp; Vegapay automatically skip non-USD transactions</li>
-                        <li>Download clean Excel or CSV lists without altering your original columns</li>
-                    </ul>
-                </div>
-                <a href="/task1.html" class="btn btn-primary">Open Daily ATM Monitor</a>
-            </div>
-
-            <div class="card">
-                <div>
-                    <div class="card-header">
-                        <span class="card-badge">Tool 2</span>
-                    </div>
-                    <h2 class="card-title">Past Reports &amp; Repeat-Offender Watchlist</h2>
-                    <p class="card-desc">Upload monthly Excel files, run checks for any past date, and download full transaction histories for repeat offenders.</p>
-                    <ul class="card-features">
-                        <li>Repeat-offender watchlist for cardholders flagged 3+ days in a row</li>
-                        <li>Full transaction history files across all dates for compliance review</li>
-                        <li>Browse and download past daily reports by card provider and date</li>
-                        <li>Safe to re-run anytime without creating duplicate alerts</li>
-                    </ul>
-                </div>
-                <a href="/reports.html" class="btn btn-primary">Open Reports &amp; Archive</a>
-            </div>
-        </section>
-
-        <section class="privacy-banner">
-            <h3 class="privacy-banner-title">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                </svg>
-                Your Data Stays Private &amp; Safe
-            </h3>
-            <p class="privacy-item">CardLyze is designed to keep your cardholder records completely private:
-            </p>
-            <div class="privacy-grid">
-                <div class="privacy-item">
-                    <strong>Temporary Session Only</strong>
-                    Files you upload in the quick checker are reviewed temporarily in memory and are never stored on our hard drive.
-                </div>
-                <div class="privacy-item">
-                    <strong>Auto-Clears When You Leave</strong>
-                    Your session clears automatically when you close this tab or after 30 minutes of inactivity.
-                </div>
-                <div class="privacy-item">
-                    <strong>Built-In Protection</strong>
-                    Security safeguards block unauthorized scripts, hidden tracking, and browser caching of sensitive data.
-                </div>
-            </div>
-        </section>
     </main>
-
-    <footer class="footer">
-        <div class="footer-container">
-            <span>CardLyze &bull; Card Monitoring &amp; Compliance Hub</span>
-            <span>Private Session Processing &bull; Uploaded Files Are Never Saved</span>
-        </div>
-    </footer>
-
-    <script src="/js/common.js"></script>
 </body>
 
 </html>

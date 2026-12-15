@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
 from app.routers.task1 import router as task1_router
+from app.routers.v2 import router as v2_router
 from app.security import SecurityHeadersMiddleware
 from app.services.concurrency import run_parse_task
 from app.services.scheduler import report_scheduler
@@ -150,6 +151,7 @@ async def favicon():
 
 # Include Feature Routers
 app.include_router(task1_router)
+app.include_router(v2_router)
 
 
 # Mount static frontend assets
