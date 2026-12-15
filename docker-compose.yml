@@ -29,7 +29,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      # Network & Security
+      # Server Binding
       - CARDLYZE_HOST=0.0.0.0
       - CARDLYZE_PORT=8000
       - ALLOW_NON_LOOPBACK=1
@@ -41,26 +41,13 @@ services:
       - CARDLYZE_PG_USER=cardlyze
       - CARDLYZE_PG_PASSWORD=cardlyze
 
-      # Automated Scheduler & Timezone Settings
-      - CARDLYZE_REPORT_TIMEZONE=Asia/Kolkata
-      - CARDLYZE_DAILY_RUN_DELAY_MINUTES=15
-      - CARDLYZE_AUTO_SCHEDULER_ENABLED=1
-      - CARDLYZE_STARTUP_CATCHUP_ENABLED=1
-
-      # Alert Rules Configuration
+      # TMS-ATM Alert Rules
       - CARDLYZE_FREQUENCY_THRESHOLD=3
       - CARDLYZE_USD_THRESHOLD=1500.0
       - CARDLYZE_CUMULATIVE_ALERT_THRESHOLD=3
 
-      # V1 Legacy Simulation / Storage Settings
-      - CARDLYZE_DATA_PROVIDER=file
-      - CARDLYZE_STORAGE_BACKEND=local
-
     volumes:
       - ./data:/app/data:ro
-      - ./report_generation/day_output_files:/app/report_generation/day_output_files
-      - ./report_generation/cumulative_output_files:/app/report_generation/cumulative_output_files
-      - ./report_generation/alert_ledger.json:/app/report_generation/alert_ledger.json
 
     restart: unless-stopped
 

@@ -58,17 +58,21 @@ def test_v2_provider_validation():
 
 
 def test_v2_static_page_and_js_csp_hygiene():
-    """Verify v2.html and v2.js are served with security headers and zero CSP violations."""
-    resp_html = client.get("/v2.html")
-    assert resp_html.status_code == 200
-    assert resp_html.headers.get("Cache-Control") == "no-store"
-    assert resp_html.headers.get("X-Content-Type-Options") == "nosniff"
-    assert "Content-Security-Policy" in resp_html.headers
+    """Verify /, v2.html, v2.js, and v2.css are served with security headers and zero CSP violations."""
+    for path in ("/", "/v2.html"):
+        resp_html = client.get(path)
+        assert resp_html.status_code == 200
+        assert resp_html.headers.get("Cache-Control") == "no-store"
+        assert resp_html.headers.get("Referrer-Policy") == "no-referrer"
+        assert resp_html.headers.get("X-Content-Type-Options") == "nosniff"
+        assert resp_html.headers.get("Content-Security-Policy") == "default-src 'self'"
 
-    html = resp_html.text
-    assert not re.search(r"\bon[a-z]+\s*=", html, flags=re.IGNORECASE)
-    assert not re.search(r"\bstyle\s*=", html, flags=re.IGNORECASE)
-    assert "<script src=\"/js/v2.js\"></script>" in html
+        html = resp_html.text
+        assert not re.search(r"\bon[a-z]+\s*=", html, flags=re.IGNORECASE)
+        assert not re.search(r"\bstyle\s*=", html, flags=re.IGNORECASE)
+        assert "<style" not in html.lower()
+
+    assert "<script src=\"/js/v2.js\"></script>" in client.get("/v2.html").text
 
     resp_js = client.get("/js/v2.js")
     assert resp_js.status_code == 200
@@ -78,6 +82,21 @@ def test_v2_static_page_and_js_csp_hygiene():
 
     resp_css = client.get("/css/v2.css")
     assert resp_css.status_code == 200
+
+
+def test_health_and_host_binding_guard(monkeypatch):
+    """Verify /api/health and non-loopback host refusal."""
+    import app.main as main_mod
+    from dataclasses import replace
+
+    health = client.get("/api/health")
+    assert health.status_code == 200
+    assert health.json() == {"status": "ok"}
+
+    bad_settings = replace(main_mod.settings, HOST="0.0.0.0", ALLOW_NON_LOOPBACK=False)
+    monkeypatch.setattr(main_mod, "settings", bad_settings)
+    with pytest.raises(RuntimeError, match="Refusing to start on non-loopback host"):
+        main_mod.check_host_binding()
 
 
 def test_v2_api_endpoints_with_mocked_service(monkeypatch):

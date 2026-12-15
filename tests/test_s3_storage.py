@@ -109,3 +109,4 @@ def test_s3_storage_cumulative_report_upload():
         finally:
             if os.path.exists(target_path):
                 os.remove(target_path)
+        shutil.rmtree(temp_dir, ignore_errors=True)

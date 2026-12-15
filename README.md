@@ -71,7 +71,7 @@
 | [`docker-compose.yml`](docker-compose.yml), [`Dockerfile`](Dockerfile) | Multi-container setup running `postgres:17-alpine` (host port `5434:5432`) + `cardlyze` (`8000:8000`). |
 | `data/`, `data_with_headers/`, `data_dictionary/` | Enriched & baseline Excel datasets and column data dictionaries. |
 
-*(Legacy V1 in-memory upload routes and services remain intact in `app/routers/task1.py` and `app/services/` for backward test compatibility.)*
+*(CardLyze V2 is now pure PostgreSQL + FastAPI; all V1 Excel upload, S3, and MS SQL legacy files have been removed.)*
 
 ---
 
@@ -133,10 +133,7 @@ Open **`http://localhost:8000/v2.html`**.
 
 ## Testing
 ```powershell
-# Run V2 tests
-.venv\Scripts\python.exe -m pytest tests/test_v2.py -v
-
-# Run full test suite (V1 + V2 + security/CSP hygiene)
+# Run the full V2 test suite (schema, API, exports, CSP & security headers)
 .venv\Scripts\python.exe -m pytest tests -v
 ```
 
