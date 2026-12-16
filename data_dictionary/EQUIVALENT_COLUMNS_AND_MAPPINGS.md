@@ -16,7 +16,7 @@ The following table aligns identical business concepts across all three card pro
 | **Business / Value Date** | `spbusd` | `Value Date` | `Business Date` | The settlement/ledger business processing date. VISA is ISO `YYYY-MM-DD`, PineLabs is `DD/MM/YYYY HH:MM:SS`, Vegapay is ISO `YYYY-MM-DD`. |
 | **Transaction Time** | `sptime` | *(In `Transaction Date`)* | `Transaction Time` | Time of transaction. VISA is `HHMMSS`, PineLabs is embedded timestamp, Vegapay is `HH:MM:SS`. Vegapay also supplies `Mastercard Time`. |
 | **Settlement Date** | *(Mapped to `spbusd`)* | `Settlement Date` | `Settlement Date` | Network clearing finalization date. In PineLabs, often `'-'`. In Vegapay, ISO `YYYY-MM-DD`. |
-| **Customer / Account ID** | `spacct` | `Wallet Number` | `Account Number` / `Customer ID` | **Primary key identifying a unique individual cardholder**. VISA uses `P`-prefixed account (e.g., `P000000000000866990`). PineLabs uses customer wallet account (e.g., `201202XXXXXX4022`). Vegapay provides 16-digit `Account Number` and `Customer ID`. |
+| **Customer / Account ID** | `spacct` | `Wallet Number` | `Account Number` / `Customer ID` | **Primary key identifying a unique individual cardholder**. VISA uses `P`-prefixed account (e.g., `P000000000000000001`). PineLabs uses customer wallet account (e.g., `200000XXXXXX0001`). Vegapay provides 16-digit `Account Number` and `Customer ID`. |
 | **Internal Account UUID** | `spczid` | `Card Pack Id` / `CBS Transaction ID` | `AccountId` | Internal core-banking identifier or UUID. Vegapay supplies standard UUID `AccountId`. |
 | **Customer / Cardholder Name** | `spname` | *(None / `Agency Name`)* | `Card Holder Name` | Cardholder legal full name. PineLabs does not expose individual cardholder names in the spend feed. |
 | **Card Number (Masked PAN)** | `spcard` | `Device Number` | `Card Number` | Masked card number (e.g., `436733******1552`, `541778XXXXXX5038`, `******0671`). |
@@ -55,14 +55,14 @@ To maintain high data governance, customer privacy (PII), and separation of conc
 Columns in this domain identify the cardholder, customer entity, card instrument, and KYC profile. **Access should be restricted and masked in non-administrative logs.**
 
 * **VISA**:
-  - `spacct`: Unique Customer Account ID (e.g., `P000000000000866990`)
-  - `spname`: Cardholder Full Legal Name (e.g., `SUNDARAM RAJKUMAR`)
+  - `spacct`: Unique Customer Account ID (e.g., `P000000000000000001`)
+  - `spname`: Cardholder Full Legal Name (e.g., `SATYAM`)
   - `spcard`: Masked Primary Account Number (PAN) (e.g., `436733******1552`)
   - `spczid`: Client / Customer Reference ID
   - `spctyp`: Cardholder Type (`Retail`)
   - `spcnam`: Corporate Name (blank if retail)
 * **PineLabs**:
-  - `Wallet Number`: Unique Customer Wallet / Account ID (e.g., `201202XXXXXX4022`)
+  - `Wallet Number`: Unique Customer Wallet / Account ID (e.g., `200000XXXXXX0001`)
   - `Device Number`: Masked Device / Card PAN (e.g., `541778XXXXXX5038`)
   - `Device Number Alias`: Secondary device identifier
   - `Virtual Card Number`: Virtual PAN token
@@ -73,7 +73,7 @@ Columns in this domain identify the cardholder, customer entity, card instrument
   - `Account Number`: 16-digit primary cardholder account number (e.g., `1000000000000304`)
   - `Customer ID`: 16-digit core banking customer identifier (e.g., `3671788600389206`)
   - `AccountId`: Internal customer account UUID
-  - `Card Holder Name`: Legal name of the cardholder (e.g., `VIKRAM GUTTHI`)
+  - `Card Holder Name`: Legal name of the cardholder (e.g., `SAYALI`)
   - `Card Number`: Masked card PAN (e.g., `******0671`)
   - `Card proxy Id`: Physical proxy token identifier
   - `DOB`: Date of Birth (**Critical PII - KYC**)

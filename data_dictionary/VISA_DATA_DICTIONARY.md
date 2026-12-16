@@ -8,12 +8,12 @@
 | 1 | **`spbusd`** | Business / processing date for the record | Business Date (ISO YYYY-MM-DD) | 0.0% | 29 | `2026-09-28`, `2026-09-29`, `2026-09-30` |
 | 2 | **`spbin`** | Bank Identification Number / card product range identifier | Card BIN (Numeric) | 0.0% | 2 | `43673300`, `43673301` |
 | 3 | **`spdesc`** | Card program description | Program Name (Text) | 0.0% | 2 | `EbixCash Globetrotter Travel Card`, `ESAF Program` |
-| 4 | **`spacct`** | Unique account identifier associated with the cardholder | Account Number (P-prefixed string) | 0.0% | 11,640 | `P000000000000866990`, `P000000000000867044`, `P000000000000867108` |
-| 5 | **`spname`** | Cardholder full name | Customer Name (Upper-case text) | 0.0% | 11,409 | `SUNDARAM RAJKUMAR`, `GURUPRASAD TIRUVANAMALAI`, `AGNELLO SEQUEIRA` |
+| 4 | **`spacct`** | Unique account identifier associated with the cardholder | Account Number (P-prefixed string) | 0.0% | 11,640 | `P000000000000000001`, `P000000000000000002`, `P000000000000000003` |
+| 5 | **`spname`** | Cardholder full name | Customer Name (Upper-case text) | 0.0% | 11,409 | `PRETTY`, `SHUBHAM`, `SATYAM` |
 | 6 | **`spctyp`** | Cardholder classification type (e.g. Retail) | Customer Classification (Text) | 0.0% | 2 | `Retail`, `Corporate` |
-| 7 | **`spcnam`** | Corporate / company name (blank if retail) | Corporate Name (Text / blank) | 94.88% | 2 | `TATA COMM TRANSFORMATION`, `AIR INDIA LTD` |
-| 8 | **`spcard`** | Masked card number for transaction security | Masked PAN (e.g. 436733******1552) | 0.0% | 7,006 | `436733******1552`, `436733******5413`, `436733******2733` |
-| 9 | **`spczid`** | Customer / issuer-side citizen/client identifier | Client ID (P-prefixed string) | 0.0% | 11,640 | `P7447628`, `Z4635846`, `Z2678866` |
+| 7 | **`spcnam`** | Corporate / company name (blank if retail) | Corporate Name (Text / blank) | 94.88% | 2 | `SAMPLE CORP A`, `SAMPLE CORP B` |
+| 8 | **`spcard`** | Masked card number for transaction security | Masked PAN (e.g. 400000******0001) | 0.0% | 7,006 | `400000******0001`, `400000******0002`, `400000******0003` |
+| 9 | **`spczid`** | Customer / issuer-side citizen/client identifier | Client ID (P-prefixed string) | 0.0% | 11,640 | `P0000001`, `Z0000002`, `Z0000003` |
 | 10 | **`spmcat`** | Merchant Category Code (MCC) classifying vendor business | MCC Code (4-digit numeric string) | 0.0% | 369 | `5814`, `5499`, `5812` |
 | 11 | **`SPTRN$`** | Original transaction amount in local merchant currency | Transaction Amount (Decimal numeric) | 0.0% | 19,592 | `12.18`, `39.4`, `10.98` |
 | 12 | **`sptrcc`** | ISO currency code of the transaction amount | Transaction Currency (ISO 3-letter alpha) | 0.0% | 92 | `GBP`, `USD`, `AUD` |

@@ -41,7 +41,7 @@ Running the finalized V2 TMS-ATM rule (`MCC IN ('6011','6010','6050','6051')`, `
 |---|---|---|---|---|---|---|
 | **VISA** | `215,634` | `8,618` | All (`spmusa` always USD) | **`52`** | **`40`** | `spdate` parsed 100% (`135,164` 8-digit + `80,470` 7-digit) |
 | **PineLabs** | `34,988` | `3,443` | `201` ATM (`4,568` total) | **`10`** | **`6`** | Up from `4` alerts under USD-only; down from `308` false positives under `Wallet Number` |
-| **Vegapay** | `1,002` | `71` | `27` ATM (`543` total) | **`1`** | **`1`** (`1000000000000040`, `JODIN GEORGE`) | `2026-11-03`: `4` txns, `$1,548.73` |
+| **Vegapay** | `1,002` | `71` | `27` ATM (`543` total) | **`1`** | **`1`** (e.g., `1000000000000001`, `PRETTY`) | `2026-11-03`: `4` txns, `$1,548.73` |
 
 ### 2.2 New & Changed Columns Per Provider
 
@@ -81,20 +81,20 @@ Running the finalized V2 TMS-ATM rule (`MCC IN ('6011','6010','6050','6051')`, `
 **Verdict: `Card Pack Id` is verified safe as the primary PineLabs monitoring key**, with two minor operational nuances to accommodate in SQL and UI display.
 
 ### 3.1 Why `Wallet Number` Was Broken vs. `Card Pack Id`
-1. **Mask Collisions in `Wallet Number`:** `Wallet Number` is masked (`201113XXXXXX0022`), producing only `353` distinct values across `3,945` distinct cardholders (`PAXNAME`). **112 of 353** `Wallet Number`s map to multiple people—up to **218 distinct `PAXNAME`s** and **219 `Card Pack Id`s** sharing one masked wallet string—causing **308 false-positive alerts** instead of **10**.
+1. **Mask Collisions in `Wallet Number`:** `Wallet Number` is masked (e.g., `200000XXXXXX0001`), producing only `353` distinct values across `3,945` distinct cardholders (`PAXNAME`). **112 of 353** `Wallet Number`s map to multiple people—up to **218 distinct `PAXNAME`s** and **219 `Card Pack Id`s** sharing one masked wallet string—causing **308 false-positive alerts** instead of **10**.
 2. **`Card Pack Id` Completeness & Uniqueness:**
-   - **0.00% Null Rate:** `34,988 / 34,988` rows (`3,987` distinct `Card Pack Id`s). By comparison, `PAXNAME`, `PAN NO`, and `PASSPORT NO` are `NULL` on `2` real `6011` ATM withdrawal rows on `07/12/2026` (`Card Pack Id = ECSC010000024927`).
+   - **0.00% Null Rate:** `34,988 / 34,988` rows (`3,987` distinct `Card Pack Id`s). By comparison, `PAXNAME`, `PAN NO`, and `PASSPORT NO` are `NULL` on `2` real `6011` ATM withdrawal rows on `07/12/2026` (e.g., `Card Pack Id = ECSC010000000002`).
    - **Strict 1-to-1 Identity Mapping:**
      - `Card Pack Id → PAXNAME`: max `1` (`0 / 3,986` collisions)
      - `Card Pack Id → PAN NO`: max `1` (`0 / 3,986` collisions)
      - `Card Pack Id → PASSPORT NO`: max `1` (`0 / 3,986` collisions)
      - `Card Pack Id → Device Number`: max `1` (`0 / 3,987` collisions)
      - `Card Pack Id → EMAIL`: max `1` (`0 / 3,986` collisions)
-   - **Alert Parity with `PAN NO`:** Grouping PineLabs ATM activity by `Card Pack Id` produces the exact same **10 alerts** (`6` individuals, including `ECSC010000023548` / `AYUSH ANAND KHARE` with a **4-day consecutive streak** `2026-11-02` through `2026-11-05` plus `2026-11-09`) as grouping by `PAN NO`.
+   - **Alert Parity with `PAN NO`:** Grouping PineLabs ATM activity by `Card Pack Id` produces the exact same **10 alerts** (`6` individuals, e.g., `ECSC010000000001` / `SHUBHAM` with a **4-day consecutive streak** `2026-11-02` through `2026-11-05` plus `2026-11-09`) as grouping by `PAN NO`.
 
 ### 3.2 Two Minor Nuances to Handle Cleanly
 1. **Rare Multi-Pack Cardholders (`~0.15%`):** `6 / 3,980` `PAN NO`s (`5 / 3,981` `PASSPORT NO`s) held **2** `Card Pack Id`s. Store `pan_no` alongside `account_number` (`Card Pack Id`) in `tms_daily_flags` and `cardholder_verification` so analysts can see if a verified `PAN NO` holds another pack.
-2. **2 Null-KYC Rows:** Never `INNER JOIN` or filter `WHERE "PAXNAME" IS NOT NULL`—use `COALESCE(MAX("PAXNAME"), MAX("Card Pack Id"))` for display so `ECSC010000024927` and similar rows are never dropped.
+2. **2 Null-KYC Rows:** Never `INNER JOIN` or filter `WHERE "PAXNAME" IS NOT NULL`—use `COALESCE(MAX("PAXNAME"), MAX("Card Pack Id"))` for display so rows like `ECSC010000000002` and similar rows are never dropped.
 
 ---
 
@@ -480,4 +480,4 @@ All items in Section 7 have been implemented and verified against live PostgreSQ
 - `pinelabs_t2l2_view`: `34,988` rows → `10` flagged account-days (`6` distinct accounts, `$19,314.78`)
 - `vegapay_spend_view`: `1,002` rows → `1` flagged account-day (`1` distinct account, `$1,548.73`)
 - `tms_daily_flags` vs `v_unified_transactions` parity: **`63` = `63` (`parity_match: True`)**
-- `get_consecutive_watchlist(3)`: **`2`** accounts (`ECSC010000023548` / `AYUSH ANAND KHARE` streak `4`; `P000000000002524505` / `FARAMROZ IRANI` streak `3`).
+- `get_consecutive_watchlist(3)`: **`2`** accounts (e.g., `ECSC010000000001` / `SHUBHAM` streak `4`; `P000000000000000001` / `SATYAM` streak `3`).

@@ -13,7 +13,7 @@
 | 6 | **`Transaction Code`** | System transaction code (01=Purchase, 04=Cash Withdrawal, ST=Tax) | Txn Code (2-char code) | 0.0% | 12 | `ST`, `01`, `21` |
 | 7 | **`Transaction Type`** | Descriptive narrative of transaction type | Txn Type (e.g. Cash Withdrawal, Purchase) | 0.0% | 14 | `Service Tax/Tax On Income`, `Purchase/Auth Completion`, `Card fees` |
 | 8 | **`Device Type`** | Device / acceptance channel category | Device Type (Text) | 0.0% | 1 | `4 NFC Device - EMV Paypass` |
-| 9 | **`Device Number`** | Masked card / device number | Masked PAN (e.g. 541778XXXXXX5038) | 0.0% | 3,462 | `541778XXXXXX4275`, `541778XXXXXX8036`, `541778XXXXXX8051` |
+| 9 | **`Device Number`** | Masked card / device number | Masked PAN (e.g. 500000XXXXXX0001) | 0.0% | 3,462 | `500000XXXXXX0001`, `500000XXXXXX0002`, `500000XXXXXX0003` |
 | 10 | **`Authorization Number`** | Approval authorization code from issuer/network | Auth Code (Alphanumeric string) | 0.1% | 28,694 | `7R9C7G`, `X7IYAF`, `GE6WO2` |
 | 11 | **`arn`** | Acquirer Reference Number (ARN) for transaction tracing | ARN (Numeric/alphanumeric string) | 0.0% | 48,740 | `05411296272288074501311/2`, `05334906272367200497764/2`, `55419216273207457087502/2` |
 | 12 | **`Transaction Currency`** | Currency in which transaction was originated | Txn Currency (ISO 3-letter alpha) | 0.0% | 44 | `USD`, `GBP`, `CNY` |
@@ -43,7 +43,7 @@
 | 36 | **`Branch Entity ID`** | Branch identification code | Branch ID (Alphanumeric string / '-') | 100.0% | 0 |  |
 | 37 | **`Branch Entity Name`** | Name of issuing branch | Branch Name (Text / '-') | 100.0% | 0 |  |
 | 38 | **`Agency Name`** | Agency or distributor entity name | Agency Name (Text / '-') | 100.0% | 0 |  |
-| 39 | **`Wallet Number`** | Unique cardholder customer wallet / account identifier | Wallet ID (Masked string e.g. 201202XXXXXX4022) | 0.0% | 330 | `210415XXXXXX3022`, `210415XXXXXX5022`, `210415XXXXXX9022` |
+| 39 | **`Wallet Number`** | Unique cardholder customer wallet / account identifier | Wallet ID (Masked string e.g. 200000XXXXXX0001) | 0.0% | 330 | `200000XXXXXX0001`, `200000XXXXXX0002`, `200000XXXXXX0003` |
 | 40 | **`Trace Audit Number`** | System Trace Audit Number (STAN) | STAN (Numeric string) | 0.74% | 28,127 | `837674`, `776084`, `698015` |
 | 41 | **`Merchant Name & Location`** | Merchant name and geographic location string | Merchant Details (Text) | 0.63% | 9,937 | `GST MARKUP   `, `REV GST MARKUP   `, `DOMINO S PIZZA UK AND MILTON KEYNES  GBR` |
 | 42 | **`Settlement Date`** | Date settlement cleared with network | Settlement Date (DD/MM/YYYY or '-') | 40.51% | 87 | `30/09/2026 00:00:00`, `28/09/2026 00:00:00`, `27/09/2026 00:00:00` |
@@ -62,7 +62,7 @@
 | 55 | **`Cashback Amount`** | Cashback reward amount credited | Cashback (Decimal numeric) | 100.0% | 0 |  |
 | 56 | **`Cashback Currency`** | Currency of cashback reward | Cashback Currency (ISO alpha / '-') | 100.0% | 0 |  |
 | 57 | **`Partial Approval`** | Indicator if partial amount authorization occurred | Partial Approval (Yes / No / '-') | 100.0% | 0 |  |
-| 58 | **`Card Pack Id`** | Fulfillment card pack identifier | Card Pack ID (Alphanumeric / '-') | 0.0% | 3,794 | `ECDC010000015314`, `ECDC010000016002`, `ECDC010000016003` |
+| 58 | **`Card Pack Id`** | Fulfillment card pack identifier | Card Pack ID (Alphanumeric / '-') | 0.0% | 3,794 | `ECDC010000000001`, `ECDC010000000002`, `ECDC010000000003` |
 | 59 | **`Corporate Id`** | Corporate client identifier | Corporate ID (Alphanumeric / '-') | 100.0% | 0 |  |
 | 60 | **`Travel Type`** | Travel classification flag | Travel Type (Text / '-') | 100.0% | 0 |  |
 | 61 | **`Token Transaction Type`** | Tokenization payment classification | Token Type (Text / '-') | 100.0% | 1 | `Token DSRP with UCAF` |

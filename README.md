@@ -127,8 +127,8 @@ Open **`http://localhost:8000/v2.html`**.
 ## Verified Baseline Results (`20261214` Enriched Datasets)
 - **VISA (`visa_spend_view`)**: `215,634` rows → **`52`** flagged account-days (`40` distinct accounts)
 - **PineLabs (`pinelabs_t2l2_view`)**: `34,988` rows → **`10`** flagged account-days (`6` distinct accounts)
-- **Vegapay (`vegapay_spend_view`)**: `1,002` rows → **`1`** flagged account-day (`1000000000000040`, `JODIN GEORGE`)
-- **Total**: **`63`** flagged account-days, **`283`** individual flagged ATM transactions, and **`2`** cardholders on the 3+ consecutive day watchlist (`ECSC010000023548` / `AYUSH ANAND KHARE` with 4 consecutive days; `P000000000002524505` / `FARAMROZ IRANI` with 3 consecutive days).
+- **Vegapay (`vegapay_spend_view`)**: `1,002` rows → **`1`** flagged account-day (e.g., `1000000000000001` / `PRETTY`)
+- **Total**: **`63`** flagged account-days, **`283`** individual flagged ATM transactions, and **`2`** cardholders on the 3+ consecutive day watchlist (e.g., `ECSC010000000001` / `SHUBHAM` with 4 consecutive days; `P000000000000000001` / `SATYAM` with 3 consecutive days).
 
 ---
 

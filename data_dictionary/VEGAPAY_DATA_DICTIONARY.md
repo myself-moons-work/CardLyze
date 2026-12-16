@@ -6,19 +6,19 @@
 | # | Column Name | Business Description | Storage Type & Format | Null Rate | Distinct Values | Sample Non-Null Values |
 |---|---|---|---|---|---|---|
 | 1 | **`Business Date`** | Business / processing date for the transaction batch | Business Date (ISO YYYY-MM-DD) | 0.0% | 29 | `2026-10-12`, `2026-10-02`, `2026-10-01` |
-| 2 | **`Customer ID`** | Unique persistent customer identifier in core system | Customer ID (16-digit numeric string) | 0.0% | 80 | `3671788600389206`, `4431783505714124`, `2771784544162441` |
+| 2 | **`Customer ID`** | Unique persistent customer identifier in core system | Customer ID (16-digit numeric string) | 0.0% | 80 | `1000000000000101`, `1000000000000102`, `1000000000000103` |
 | 3 | **`BIN`** | Bank Identification Number for card product range | BIN (8-digit numeric string) | 0.0% | 1 | `22352632` |
 | 4 | **`Product Description`** | Card program product description | Product Description (Text) | 0.0% | 1 | `Forex Ebix Program` |
-| 5 | **`AccountId`** | Internal UUID account identifier | Account UUID (36-char string) | 0.0% | 80 | `01a070fb-12c5-754b-b0de-46da4c8578ad`, `019f415e-760f-7bd0-a326-3c46171c37a6`, `019f7f3c-a798-7797-bb86-40353d30a2ce` |
-| 6 | **`Account Number`** | Primary cardholder customer account number | Account Number (16-digit numeric string) | 0.0% | 80 | `1000000000000304`, `1000000000000216`, `1000000000000225` |
-| 7 | **`Transaction Number`** | Sequential transaction number in account ledger | Txn Number (16-digit numeric string) | 0.0% | 1,286 | `1000000000009287`, `1000000000008106`, `1000000000008059` |
-| 8 | **`Card Holder Name`** | Full legal name of the cardholder | Cardholder Name (Upper-case text) | 0.0% | 80 | `VIKRAM GUTTHI`, `AAYUSHI PATEL`, `VINITKUMAR KHALASI` |
-| 9 | **`DOB`** | Cardholder date of birth (KYC PII) | Date of Birth (DD-MM-YYYY) | 0.0% | 73 | `31-12-2000`, `20-02-1999`, `13-07-2004` |
-| 10 | **`Passport Number`** | Cardholder passport number (KYC PII) | Passport Number (Alphanumeric string) | 0.0% | 80 | `B6887966`, `R4576029`, `C3408494` |
+| 5 | **`AccountId`** | Internal UUID account identifier | Account UUID (36-char string) | 0.0% | 80 | `00000000-0000-0000-0000-000000000001`, `00000000-0000-0000-0000-000000000002`, `00000000-0000-0000-0000-000000000003` |
+| 6 | **`Account Number`** | Primary cardholder customer account number | Account Number (16-digit numeric string) | 0.0% | 80 | `1000000000000001`, `1000000000000002`, `1000000000000003` |
+| 7 | **`Transaction Number`** | Sequential transaction number in account ledger | Txn Number (16-digit numeric string) | 0.0% | 1,286 | `1000000000001001`, `1000000000001002`, `1000000000001003` |
+| 8 | **`Card Holder Name`** | Full legal name of the cardholder | Cardholder Name (Upper-case text) | 0.0% | 80 | `SAYALI`, `VANSHI`, `PRETTY` |
+| 9 | **`DOB`** | Cardholder date of birth (KYC PII) | Date of Birth (DD-MM-YYYY) | 0.0% | 73 | `01-01-1990`, `02-02-1992`, `03-03-1995` |
+| 10 | **`Passport Number`** | Cardholder passport number (KYC PII) | Passport Number (Alphanumeric string) | 0.0% | 80 | `A0000001`, `A0000002`, `A0000003` |
 | 11 | **`Cardholder Type`** | Classification of cardholder (e.g. RETAIL, CORPORATE) | Cardholder Type (Text) | 0.0% | 1 | `RETAIL` |
 | 12 | **`Corporate Name`** | Name of corporate entity for corporate programs | Corporate Name (Text) | 0.0% | 1 | `EBIX` |
-| 13 | **`Card Number`** | Masked card PAN number | Masked PAN (e.g. ******0671) | 0.0% | 80 | `******0671`, `******1998`, `******3469` |
-| 14 | **`Card proxy Id`** | Proxy identifier mapping to physical card | Card Proxy ID (12-digit numeric string) | 0.0% | 80 | `108910033895`, `108910002588`, `108910003085` |
+| 13 | **`Card Number`** | Masked card PAN number | Masked PAN (e.g. ******0001) | 0.0% | 80 | `******0001`, `******0002`, `******0003` |
+| 14 | **`Card proxy Id`** | Proxy identifier mapping to physical card | Card Proxy ID (12-digit numeric string) | 0.0% | 80 | `100000000001`, `100000000002`, `100000000003` |
 | 15 | **`MCC`** | Merchant Category Code classifying vendor | MCC Code (4-digit numeric string) | 0.0% | 77 | `5462`, `5499`, `4111` |
 | 16 | **`MCC Description`** | Standard description of Merchant Category Code | MCC Description (Text) | 0.62% | 76 | `Bakeries`, `Miscellaneous Food Stores-Convenience Stores, Markets, Specialty Stores, and Vending Machines`, `Transportation?Suburban and Local Commuter Passenger, including Ferries` |
 | 17 | **`Mastercard Date`** | Transaction date recorded by Mastercard network | Mastercard Date (DD-MM-YYYY) | 0.08% | 32 | `10-10-2026`, `30-09-2026`, `29-09-2026` |
