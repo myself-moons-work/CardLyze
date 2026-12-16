@@ -220,6 +220,12 @@
         el('drawer-card-masked').textContent = row.masked_card_number || '—';
         el('drawer-cust-account').textContent = `Account: ${row.account_number}`;
 
+        const drawerSqlBtn = el('drawer-btn-sql');
+        if (drawerSqlBtn) {
+            drawerSqlBtn.dataset.cardProvider = row.card_provider || '';
+            drawerSqlBtn.dataset.accountNumber = row.account_number || '';
+        }
+
         // Default to All Transactions across all dates
         el('drawer-start-date').value = '';
         el('drawer-end-date').value = '';
@@ -502,6 +508,11 @@
         const tableWrap = el('cron-result-table-wrap');
         if (box && titleEl && descEl && tableWrap) {
             box.classList.remove('hidden', 'empty-run');
+            const cronSqlBtn = el('cron-result-sql-btn');
+            if (cronSqlBtn) {
+                cronSqlBtn.dataset.cronMode = isBackfill ? 'backfill' : 'single';
+                cronSqlBtn.dataset.targetDate = targetDate || '';
+            }
             const count = Number(data.flags_upserted || 0);
             if (isBackfill) {
                 titleEl.textContent = `Historical Scan Complete (${data.start_date || '--'} to ${data.end_date || '--'})`;

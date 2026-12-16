@@ -36,7 +36,8 @@ def test_v2_schema_sql_contains_all_core_objects():
     ):
         assert obj in sql_text
 
-    assert "CREATE OR REPLACE VIEW" not in sql_text
+    assert "CREATE OR REPLACE VIEW v_unified_transactions" in sql_text
+    assert "CREATE OR REPLACE VIEW v_active_daily_flags" in sql_text
 
     # Confirm V2 enriched columns & normalization logic live in Python CTEs
     assert '"Card Pack Id"' in UNIFIED_TRANSACTIONS_CTE

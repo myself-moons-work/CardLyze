@@ -891,4 +891,97 @@ body {
     margin-bottom: 8px;
 }
 
+/* Small "View SQL" Preview Buttons & Inspection Modal */
+.kpi-top,
+.freshness-top,
+.sub-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.kpi-top {
+    align-items: flex-start;
+}
+
+.sub-panel-header {
+    margin-bottom: 8px;
+}
+
+.sub-panel-spacer {
+    margin-top: 14px;
+}
+
+.sub-panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.btn-sql-view {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn-sql-view:hover {
+    background-color: #eff6ff;
+    border-color: #93c5fd;
+    color: var(--primary);
+}
+
+.sql-modal-backdrop {
+    z-index: 1100;
+}
+
+.sql-modal-card {
+    max-width: 820px;
+}
+
+.sql-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.sql-modal-sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.sql-source-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: Consolas, "Courier New", monospace;
+    background-color: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+.sql-modal-code {
+    max-height: 55vh;
+    overflow: auto;
+    line-height: 1.45;
+}
+
 

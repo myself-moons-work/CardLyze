@@ -22,11 +22,16 @@
 
             <div class="nav-section-label">ATM Monitoring</div>
             <nav class="sidebar-nav" aria-label="ATM Monitoring">
-                <button type="button" class="sidebar-btn active" data-section="tms" data-tab="alerts">Alerts &amp; Review</button>
-                <button type="button" class="sidebar-btn" data-section="tms" data-tab="transactions">Flagged Withdrawals</button>
-                <button type="button" class="sidebar-btn" data-section="tms" data-tab="customer">Customer Lookup</button>
-                <button type="button" class="sidebar-btn" data-section="tms" data-tab="watchlist">Repeat Streaks &amp; Safe List</button>
-                <button type="button" class="sidebar-btn" data-section="tms" data-tab="cron">Daily Scan &amp; Data Check</button>
+                <button type="button" class="sidebar-btn active" data-section="tms" data-tab="alerts">Alerts &amp;
+                    Review</button>
+                <button type="button" class="sidebar-btn" data-section="tms" data-tab="transactions">Flagged
+                    Withdrawals</button>
+                <button type="button" class="sidebar-btn" data-section="tms" data-tab="customer">Customer
+                    Lookup</button>
+                <button type="button" class="sidebar-btn" data-section="tms" data-tab="watchlist">Repeat Streaks &amp;
+                    Safe List</button>
+                <button type="button" class="sidebar-btn" data-section="tms" data-tab="cron">Daily Scan &amp; Data
+                    Check</button>
             </nav>
 
             <div class="nav-section-label">Database Queries</div>
@@ -54,17 +59,26 @@
                 <span class="freshness-label">Latest Transaction Data Loaded</span>
                 <div class="freshness-cards">
                     <div class="freshness-card">
-                        <div class="freshness-provider"><span class="freshness-dot"></span> Euronet (VISA)</div>
+                        <div class="freshness-top">
+                            <div class="freshness-provider"><span class="freshness-dot"></span> Euronet (VISA)</div>
+                            <button type="button" class="btn-sql-view" data-sql-preview="freshness_visa" title="View SQL query">View SQL</button>
+                        </div>
                         <div class="freshness-date" id="fresh-visa-date">Loading...</div>
                         <div class="freshness-meta" id="fresh-visa-rows">-- rows</div>
                     </div>
                     <div class="freshness-card">
-                        <div class="freshness-provider"><span class="freshness-dot"></span> PineLabs (Mastercard)</div>
+                        <div class="freshness-top">
+                            <div class="freshness-provider"><span class="freshness-dot"></span> PineLabs (Mastercard)</div>
+                            <button type="button" class="btn-sql-view" data-sql-preview="freshness_pinelabs" title="View SQL query">View SQL</button>
+                        </div>
                         <div class="freshness-date" id="fresh-pinelabs-date">Loading...</div>
                         <div class="freshness-meta" id="fresh-pinelabs-rows">-- rows</div>
                     </div>
                     <div class="freshness-card">
-                        <div class="freshness-provider"><span class="freshness-dot"></span> VegaPay (Mastercard)</div>
+                        <div class="freshness-top">
+                            <div class="freshness-provider"><span class="freshness-dot"></span> VegaPay (Mastercard)</div>
+                            <button type="button" class="btn-sql-view" data-sql-preview="freshness_vegapay" title="View SQL query">View SQL</button>
+                        </div>
                         <div class="freshness-date" id="fresh-vegapay-date">Loading...</div>
                         <div class="freshness-meta" id="fresh-vegapay-rows">-- rows</div>
                     </div>
@@ -81,7 +95,9 @@
                 <section id="section-tms">
                     <div class="page-header">
                         <h1 class="page-title">ATM Transaction Monitoring</h1>
-                        <p class="page-subtitle">Flags any cardholder who makes <strong>more than 3 ATM withdrawals</strong> totaling <strong>over $1,500 USD in a single day</strong> (ATM codes <code>6010 / 6011 / 6050 / 6051</code> · all currencies converted to USD).</p>
+                        <p class="page-subtitle">Flags any cardholder who makes <strong>more than 3 ATM
+                                withdrawals</strong> totaling <strong>over $1,500 USD in a single day</strong> (ATM
+                            codes <code>6010 / 6011 / 6050 / 6051</code> · all currencies converted to USD).</p>
                     </div>
 
                     <!-- Segmented Tabs -->
@@ -89,29 +105,42 @@
                         <button type="button" class="tab-btn active" data-tab="alerts">Alerts &amp; Review</button>
                         <button type="button" class="tab-btn" data-tab="transactions">Flagged Withdrawals</button>
                         <button type="button" class="tab-btn" data-tab="customer">Customer Lookup</button>
-                        <button type="button" class="tab-btn" data-tab="watchlist">Repeat Streaks &amp; Safe List</button>
+                        <button type="button" class="tab-btn" data-tab="watchlist">Repeat Streaks &amp; Safe
+                            List</button>
                         <button type="button" class="tab-btn" data-tab="cron">Daily Scan &amp; Data Check</button>
                     </div>
 
                     <!-- KPI Strip -->
                     <div class="kpi-grid">
                         <div class="kpi-card">
-                            <div class="kpi-value accent" id="kpi-total-flags">0</div>
+                            <div class="kpi-top">
+                                <div class="kpi-value accent" id="kpi-total-flags">0</div>
+                                <button type="button" class="btn-sql-view" data-sql-preview="kpi_total_flags" title="View SQL query">View SQL</button>
+                            </div>
                             <div class="kpi-label">Flagged Days (All Time)</div>
                             <div class="kpi-sub" id="kpi-flag-range">Range: --</div>
                         </div>
                         <div class="kpi-card">
-                            <div class="kpi-value" id="kpi-total-usd">$0</div>
+                            <div class="kpi-top">
+                                <div class="kpi-value" id="kpi-total-usd">$0</div>
+                                <button type="button" class="btn-sql-view" data-sql-preview="kpi_total_usd" title="View SQL query">View SQL</button>
+                            </div>
                             <div class="kpi-label">Total Flagged Amount</div>
                             <div class="kpi-sub">Combined USD value across all flagged days</div>
                         </div>
                         <div class="kpi-card">
-                            <div class="kpi-value danger" id="kpi-watchlist">0</div>
+                            <div class="kpi-top">
+                                <div class="kpi-value danger" id="kpi-watchlist">0</div>
+                                <button type="button" class="btn-sql-view" data-sql-preview="kpi_watchlist" title="View SQL query">View SQL</button>
+                            </div>
                             <div class="kpi-label">3+ Days in a Row (Watchlist)</div>
                             <div class="kpi-sub">Unverified customers flagged 3+ consecutive days</div>
                         </div>
                         <div class="kpi-card">
-                            <div class="kpi-value" id="kpi-verified">0</div>
+                            <div class="kpi-top">
+                                <div class="kpi-value" id="kpi-verified">0</div>
+                                <button type="button" class="btn-sql-view" data-sql-preview="kpi_verified" title="View SQL query">View SQL</button>
+                            </div>
                             <div class="kpi-label">Verified Safe Customers</div>
                             <div class="kpi-sub">Hidden from active alerts</div>
                         </div>
@@ -121,10 +150,13 @@
                     <div id="tab-alerts" class="tab-pane">
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title">Unreviewed Daily Alerts (Click "Verify" to mark a customer safe or keep watching, or "History" to see all transactions)</span>
+                                <span class="panel-title">Unreviewed Daily Alerts (Click "Verify" to mark a customer
+                                    safe or keep watching, or "History" to see all transactions)</span>
                                 <div class="filter-row">
-                                    <button type="button" class="btn btn-outline" id="btn-export-flags-csv">Export CSV</button>
-                                    <button type="button" class="btn btn-dark" id="btn-export-flags-xlsx">Export Excel</button>
+                                    <button type="button" class="btn btn-outline" id="btn-export-flags-csv">Export
+                                        CSV</button>
+                                    <button type="button" class="btn btn-dark" id="btn-export-flags-xlsx">Export
+                                        Excel</button>
                                 </div>
                             </div>
                             <div class="filter-row">
@@ -147,15 +179,18 @@
                                 </div>
                                 <div class="field">
                                     <label for="alerts-account">Account / Card Pack ID</label>
-                                    <input type="text" id="alerts-account" class="input" placeholder="Optional filter...">
+                                    <input type="text" id="alerts-account" class="input"
+                                        placeholder="Optional filter...">
                                 </div>
-                                <button type="button" class="btn btn-primary" id="btn-load-alerts">Apply Filters</button>
+                                <button type="button" class="btn btn-primary" id="btn-load-alerts">Apply
+                                    Filters</button>
                             </div>
                         </div>
 
                         <div class="panel">
                             <div class="panel-header">
                                 <span class="panel-title" id="alerts-table-title">Unreviewed Flagged Days (0)</span>
+                                <button type="button" class="btn-sql-view" data-sql-preview="alerts_flags" title="View SQL query">View SQL</button>
                             </div>
                             <div class="table-wrap" id="alerts-table-wrap"></div>
                         </div>
@@ -167,11 +202,14 @@
                             <div class="panel-header">
                                 <div>
                                     <span class="panel-title">Individual ATM Withdrawals Behind Alerts</span>
-                                    <p class="page-subtitle">Each row is a single ATM withdrawal from an unreviewed alert day. For example, 1 alert day with 4 withdrawals shows 4 rows here.</p>
+                                    <p class="page-subtitle">Each row is a single ATM withdrawal from an unreviewed
+                                        alert day. For example, 1 alert day with 4 withdrawals shows 4 rows here.</p>
                                 </div>
                                 <div class="filter-row">
-                                    <button type="button" class="btn btn-outline" id="btn-export-tx-csv">Export CSV</button>
-                                    <button type="button" class="btn btn-dark" id="btn-export-tx-xlsx">Export Excel</button>
+                                    <button type="button" class="btn btn-outline" id="btn-export-tx-csv">Export
+                                        CSV</button>
+                                    <button type="button" class="btn btn-dark" id="btn-export-tx-xlsx">Export
+                                        Excel</button>
                                 </div>
                             </div>
                             <div class="filter-row">
@@ -206,13 +244,15 @@
                                     <label for="tx-account">Account / Card Pack ID</label>
                                     <input type="text" id="tx-account" class="input" placeholder="Optional filter...">
                                 </div>
-                                <button type="button" class="btn btn-primary" id="btn-load-tx">Load Transactions</button>
+                                <button type="button" class="btn btn-primary" id="btn-load-tx">Load
+                                    Transactions</button>
                             </div>
                         </div>
 
                         <div class="panel">
                             <div class="panel-header">
                                 <span class="panel-title" id="tx-table-title">Flagged Withdrawals (0)</span>
+                                <button type="button" class="btn-sql-view" data-sql-preview="flagged_transactions" title="View SQL query">View SQL</button>
                             </div>
                             <div class="table-wrap" id="tx-table-wrap"></div>
                         </div>
@@ -222,12 +262,14 @@
                     <div id="tab-customer" class="tab-pane hidden">
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title">Find a Customer (by Name, PAN, or Account / Card Pack ID)</span>
+                                <span class="panel-title">Find a Customer (by Name, PAN, or Account / Card Pack
+                                    ID)</span>
                             </div>
                             <div class="filter-row">
                                 <div class="field input-wide">
                                     <label for="cust-search-input">Search Cardholder</label>
-                                    <input type="text" id="cust-search-input" class="input" placeholder="e.g. AYUSH, OULPK4773H, ECSC010000023548, P000000000002524505">
+                                    <input type="text" id="cust-search-input" class="input"
+                                        placeholder="e.g. AYUSH, OULPK4773H, ECSC010000023548, P000000000002524505">
                                 </div>
                                 <div class="field">
                                     <label for="cust-provider">Provider</label>
@@ -245,16 +287,21 @@
                         <div class="panel hidden" id="cust-matches-panel">
                             <div class="panel-header">
                                 <span class="panel-title" id="cust-matches-title">Matching Cardholders</span>
+                                <button type="button" class="btn-sql-view" data-sql-preview="customer_search" title="View SQL query">View SQL</button>
                             </div>
                             <div class="table-wrap" id="cust-matches-wrap"></div>
                         </div>
 
                         <div class="panel hidden" id="cust-history-panel">
                             <div class="panel-header">
-                                <span class="panel-title" id="cust-history-title">Full Transaction History (All Purchases &amp; ATM Withdrawals)</span>
+                                <span class="panel-title" id="cust-history-title">Full Transaction History (All
+                                    Purchases &amp; ATM Withdrawals)</span>
                                 <div class="filter-row">
-                                    <button type="button" class="btn btn-outline" id="btn-export-cust-csv">Export CSV</button>
-                                    <button type="button" class="btn btn-dark" id="btn-export-cust-xlsx">Export Excel</button>
+                                    <button type="button" class="btn-sql-view" data-sql-preview="cardholder_history" title="View SQL query">View SQL</button>
+                                    <button type="button" class="btn btn-outline" id="btn-export-cust-csv">Export
+                                        CSV</button>
+                                    <button type="button" class="btn btn-dark" id="btn-export-cust-xlsx">Export
+                                        Excel</button>
                                 </div>
                             </div>
                             <div class="table-wrap" id="cust-history-wrap"></div>
@@ -267,9 +314,14 @@
                             <div class="panel-header">
                                 <div>
                                     <span class="panel-title" id="watchlist-title">3+ Days in a Row Watchlist</span>
-                                    <p class="page-subtitle">Cumulative across all scanned dates: shows unverified customers who broke the daily ATM limit on 3 or more consecutive calendar days in a row.</p>
+                                    <p class="page-subtitle">Cumulative across all scanned dates: shows unverified
+                                        customers who broke the daily ATM limit on 3 or more consecutive calendar days
+                                        in a row.</p>
                                 </div>
-                                <button type="button" class="btn btn-dark" id="btn-export-watchlist-xlsx">Export Watchlist Excel</button>
+                                <div class="action-group">
+                                    <button type="button" class="btn-sql-view" data-sql-preview="watchlist" title="View SQL query">View SQL</button>
+                                    <button type="button" class="btn btn-dark" id="btn-export-watchlist-xlsx">Export Watchlist Excel</button>
+                                </div>
                             </div>
                             <div class="table-wrap" id="watchlist-wrap"></div>
                         </div>
@@ -277,7 +329,10 @@
                         <div class="panel">
                             <div class="panel-header">
                                 <span class="panel-title" id="verified-title">Verified Safe Customers (Hidden from Active Alerts)</span>
-                                <button type="button" class="btn btn-outline" id="btn-export-verified-xlsx">Export Safe List Excel</button>
+                                <div class="action-group">
+                                    <button type="button" class="btn-sql-view" data-sql-preview="verified_list" title="View SQL query">View SQL</button>
+                                    <button type="button" class="btn btn-outline" id="btn-export-verified-xlsx">Export Safe List Excel</button>
+                                </div>
                             </div>
                             <div class="table-wrap" id="verified-wrap"></div>
                         </div>
@@ -287,25 +342,40 @@
                     <div id="tab-cron" class="tab-pane hidden">
                         <div class="panel">
                             <div class="panel-header">
-                                <span class="panel-title">1. Data Accuracy Check (Raw Transactions vs. Saved Alerts)</span>
-                                <button type="button" class="btn btn-primary" id="btn-refresh-proof">Run Accuracy Check</button>
+                                <span class="panel-title">1. Data Accuracy Check (Raw Transactions vs. Saved
+                                    Alerts)</span>
+                                <button type="button" class="btn btn-primary" id="btn-refresh-proof">Run Accuracy
+                                    Check</button>
                             </div>
                             <div class="kpi-grid">
                                 <div class="kpi-card">
-                                    <div class="kpi-value accent" id="proof-live-count">--</div>
+                                    <div class="kpi-top">
+                                        <div class="kpi-value accent" id="proof-live-count">--</div>
+                                        <button type="button" class="btn-sql-view" data-sql-preview="proof_live_count" title="View SQL query">View SQL</button>
+                                    </div>
                                     <div class="kpi-label">Live Count from Raw Data</div>
                                     <div class="kpi-sub">Calculated directly from all loaded transactions</div>
                                 </div>
                                 <div class="kpi-card">
-                                    <div class="kpi-value" id="proof-stored-count">--</div>
+                                    <div class="kpi-top">
+                                        <div class="kpi-value" id="proof-stored-count">--</div>
+                                        <button type="button" class="btn-sql-view" data-sql-preview="proof_stored_count" title="View SQL query">View SQL</button>
+                                    </div>
                                     <div class="kpi-label">Saved Daily Alerts</div>
                                     <div class="kpi-sub">Stored from daily scans &amp; historical backfill</div>
                                 </div>
                                 <div class="kpi-card">
-                                    <div class="kpi-value" id="proof-parity-status">--</div>
+                                    <div class="kpi-top">
+                                        <div class="kpi-value" id="proof-parity-status">--</div>
+                                        <button type="button" class="btn-sql-view" data-sql-preview="proof_parity_status" title="View SQL query">View SQL</button>
+                                    </div>
                                     <div class="kpi-label">Match Status</div>
                                     <div class="kpi-sub">Verifies saved alerts match raw data (Expected: 63)</div>
                                 </div>
+                            </div>
+                            <div class="sub-panel-header">
+                                <span class="sub-panel-title">Stored Flags by Card Provider</span>
+                                <button type="button" class="btn-sql-view" data-sql-preview="proof_by_provider" title="View SQL query">View SQL</button>
                             </div>
                             <div class="table-wrap" id="proof-provider-wrap"></div>
                         </div>
@@ -314,7 +384,9 @@
                             <div class="panel-header">
                                 <div>
                                     <span class="panel-title">2. Daily Scan Control &amp; Run History</span>
-                                    <p class="page-subtitle">Scans a single day's transactions (in India time / IST) and saves anyone who broke the daily ATM limit. Verified safe customers stay hidden from active alerts.</p>
+                                    <p class="page-subtitle">Scans a single day's transactions (in India time / IST) and
+                                        saves anyone who broke the daily ATM limit. Verified safe customers stay hidden
+                                        from active alerts.</p>
                                 </div>
                             </div>
                             <div class="filter-row">
@@ -322,13 +394,22 @@
                                     <label for="cron-target-date">Scan a Single Date (leave blank for yesterday)</label>
                                     <input type="date" id="cron-target-date" class="input">
                                 </div>
-                                <button type="button" class="btn btn-primary" id="btn-run-single-cron">Run Daily Scan</button>
-                                <button type="button" class="btn btn-outline" id="btn-run-full-backfill">Scan All Past Dates (Backfill)</button>
+                                <button type="button" class="btn btn-primary" id="btn-run-single-cron">Run Daily
+                                    Scan</button>
+                                <button type="button" class="btn btn-outline" id="btn-run-full-backfill">Scan All Past
+                                    Dates (Backfill)</button>
                             </div>
                             <div class="cron-result-box hidden" id="cron-result-box">
-                                <div class="cron-result-title" id="cron-result-title">Latest Scan Result</div>
+                                <div class="sub-panel-header">
+                                    <div class="cron-result-title" id="cron-result-title">Latest Scan Result</div>
+                                    <button type="button" class="btn-sql-view" id="cron-result-sql-btn" data-sql-preview="cron_run_result" title="View SQL query">View SQL</button>
+                                </div>
                                 <div class="cron-result-desc" id="cron-result-desc">--</div>
                                 <div class="table-wrap hidden" id="cron-result-table-wrap"></div>
+                            </div>
+                            <div class="sub-panel-header sub-panel-spacer">
+                                <span class="sub-panel-title">Recent Daily Scan Dates</span>
+                                <button type="button" class="btn-sql-view" data-sql-preview="cron_recent_dates" title="View SQL query">View SQL</button>
                             </div>
                             <div class="table-wrap" id="cron-dates-wrap"></div>
                         </div>
@@ -339,310 +420,365 @@
                 <section id="section-sql" class="hidden">
                     <div class="page-header">
                         <h1 class="page-title">SQL Queries (Copy &amp; Run in PostgreSQL)</h1>
-                        <p class="page-subtitle">Ready-to-run PostgreSQL queries for <strong>pgAdmin 4</strong> or <strong>psql</strong> on database <code>cardlyze_v2</code>. Includes all <strong>6 tables</strong> (<code>visa_spend_view</code>, <code>pinelabs_t2l2_view</code>, <code>vegapay_spend_view</code>, <code>tms_daily_flags</code>, <code>cardholder_verification</code>, <code>cardholder_verification_audit</code>) and both <strong>2 SQL views</strong> (<code>v_unified_transactions</code>, <code>v_active_daily_flags</code>).</p>
+                        <p class="page-subtitle">Ready-to-run PostgreSQL queries for <strong>pgAdmin 4</strong> or
+                            <strong>psql</strong> on database <code>cardlyze_v2</code>. Includes all <strong>6
+                                tables</strong> (<code>visa_spend_view</code>, <code>pinelabs_t2l2_view</code>,
+                            <code>vegapay_spend_view</code>, <code>tms_daily_flags</code>,
+                            <code>cardholder_verification</code>, <code>cardholder_verification_audit</code>) and both
+                            <strong>2 SQL views</strong> (<code>v_unified_transactions</code>,
+                            <code>v_active_daily_flags</code>).
+                        </p>
                     </div>
 
                     <div class="panel">
                         <div class="panel-header">
-                            <span class="panel-title">0. SQL Views &amp; Tables Setup (<code>v_unified_transactions</code> &amp; <code>v_active_daily_flags</code>)</span>
-                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn" data-sql-target="sql-views">Copy SQL</button>
+                            <span class="panel-title">0. SQL Views &amp; Tables Setup
+                                (<code>v_unified_transactions</code> &amp; <code>v_active_daily_flags</code>)</span>
+                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn"
+                                data-sql-target="sql-views">Copy SQL</button>
                         </div>
-                        <p class="sql-panel-desc">Creates the two database views (<code>v_unified_transactions</code> and <code>v_active_daily_flags</code>) on top of the 6 tables, plus quick inspection queries for every table and view.</p>
-                        <div class="sql-block" id="sql-views">-- 1) Unified Transactions View (normalizes VISA, PineLabs, and Vegapay)
-CREATE OR REPLACE VIEW v_unified_transactions AS
-SELECT
-    'visa'::varchar(20) AS card_provider,
-    TRIM(spacct::text) AS account_number,
-    TRIM(spname::text) AS individual_name,
-    NULLIF(TRIM("PAN"::text), '') AS pan_no,
-    TRIM(spcard::text) AS masked_card_number,
-    COALESCE(
-        CASE WHEN TRIM(spdate::text) ~ '^\d{7,8}$' THEN TO_DATE(LPAD(TRIM(spdate::text), 8, '0'), 'DDMMYYYY') END,
-        CASE WHEN TRIM(spbusd::text) ~ '^\d{4}-\d{2}-\d{2}' THEN TO_DATE(LEFT(TRIM(spbusd::text), 10), 'YYYY-MM-DD') END
-    ) AS tx_date,
-    TRIM(spmcat::text) AS mcc_code,
-    ABS(NULLIF(REPLACE(TRIM(spmusa::text), ',', ''), '')::numeric(18,2)) AS usd_amount,
-    "Transaction Type" AS transaction_type,
-    "Merchant" AS merchant_name,
-    "Country" AS merchant_country,
-    spdbcr AS dr_cr,
-    source_file
-FROM visa_spend_view
-UNION ALL
-SELECT
-    'pinelabs'::varchar(20) AS card_provider,
-    TRIM("Card Pack Id"::text) AS account_number,
-    COALESCE(NULLIF(TRIM("PAXNAME"::text), ''), TRIM("Card Pack Id"::text)) AS individual_name,
-    NULLIF(TRIM("PAN NO"::text), '') AS pan_no,
-    TRIM("Device Number"::text) AS masked_card_number,
-    COALESCE(
-        CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN TO_DATE(LEFT(TRIM("Transaction Date"::text), 10), 'DD/MM/YYYY') END,
-        CASE WHEN TRIM("Value Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN TO_DATE(LEFT(TRIM("Value Date"::text), 10), 'DD/MM/YYYY') END
-    ) AS tx_date,
-    TRIM(mcc_codes::text) AS mcc_code,
-    ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount,
-    "Transaction Type" AS transaction_type,
-    "Merchant" AS merchant_name,
-    "Country" AS merchant_country,
-    "DR/CR to Cardholder" AS dr_cr,
-    source_file
-FROM pinelabs_t2l2_view
-UNION ALL
-SELECT
-    'vegapay'::varchar(20) AS card_provider,
-    TRIM("Account Number"::text) AS account_number,
-    TRIM("Card Holder Name"::text) AS individual_name,
-    NULLIF(TRIM("PAN"::text), '') AS pan_no,
-    TRIM("Card Number"::text) AS masked_card_number,
-    COALESCE(
-        CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}-\d{2}-\d{4}$' THEN TO_DATE(TRIM("Transaction Date"::text), 'DD-MM-YYYY') END,
-        CASE WHEN TRIM("Business Date"::text) ~ '^\d{4}-\d{2}-\d{2}' THEN TO_DATE(LEFT(TRIM("Business Date"::text), 10), 'YYYY-MM-DD') END
-    ) AS tx_date,
-    TRIM("MCC"::text) AS mcc_code,
-    ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount,
-    "Transaction Code Narration" AS transaction_type,
-    "Merchant Name" AS merchant_name,
-    "Country" AS merchant_country,
-    "Dr/Cr" AS dr_cr,
-    source_file
-FROM vegapay_spend_view;
+                        <p class="sql-panel-desc">Creates the two database views (<code>v_unified_transactions</code>
+                            and <code>v_active_daily_flags</code>) on top of the 6 tables, plus quick inspection queries
+                            for every table and view.</p>
+                        <div class="sql-block" id="sql-views">-- 1) Unified Transactions View (normalizes VISA,
+                            PineLabs, and Vegapay)
+                            CREATE OR REPLACE VIEW v_unified_transactions AS
+                            SELECT
+                            'visa'::varchar(20) AS card_provider,
+                            TRIM(spacct::text) AS account_number,
+                            TRIM(spname::text) AS individual_name,
+                            NULLIF(TRIM("PAN"::text), '') AS pan_no,
+                            TRIM(spcard::text) AS masked_card_number,
+                            COALESCE(
+                            CASE WHEN TRIM(spdate::text) ~ '^\d{7,8}$' THEN TO_DATE(LPAD(TRIM(spdate::text), 8, '0'),
+                            'DDMMYYYY') END,
+                            CASE WHEN TRIM(spbusd::text) ~ '^\d{4}-\d{2}-\d{2}' THEN TO_DATE(LEFT(TRIM(spbusd::text),
+                            10), 'YYYY-MM-DD') END
+                            ) AS tx_date,
+                            TRIM(spmcat::text) AS mcc_code,
+                            ABS(NULLIF(REPLACE(TRIM(spmusa::text), ',', ''), '')::numeric(18,2)) AS usd_amount,
+                            "Transaction Type" AS transaction_type,
+                            "Merchant" AS merchant_name,
+                            "Country" AS merchant_country,
+                            spdbcr AS dr_cr,
+                            source_file
+                            FROM visa_spend_view
+                            UNION ALL
+                            SELECT
+                            'pinelabs'::varchar(20) AS card_provider,
+                            TRIM("Card Pack Id"::text) AS account_number,
+                            COALESCE(NULLIF(TRIM("PAXNAME"::text), ''), TRIM("Card Pack Id"::text)) AS individual_name,
+                            NULLIF(TRIM("PAN NO"::text), '') AS pan_no,
+                            TRIM("Device Number"::text) AS masked_card_number,
+                            COALESCE(
+                            CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN
+                            TO_DATE(LEFT(TRIM("Transaction Date"::text), 10), 'DD/MM/YYYY') END,
+                            CASE WHEN TRIM("Value Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN TO_DATE(LEFT(TRIM("Value
+                            Date"::text), 10), 'DD/MM/YYYY') END
+                            ) AS tx_date,
+                            TRIM(mcc_codes::text) AS mcc_code,
+                            ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount,
+                            "Transaction Type" AS transaction_type,
+                            "Merchant" AS merchant_name,
+                            "Country" AS merchant_country,
+                            "DR/CR to Cardholder" AS dr_cr,
+                            source_file
+                            FROM pinelabs_t2l2_view
+                            UNION ALL
+                            SELECT
+                            'vegapay'::varchar(20) AS card_provider,
+                            TRIM("Account Number"::text) AS account_number,
+                            TRIM("Card Holder Name"::text) AS individual_name,
+                            NULLIF(TRIM("PAN"::text), '') AS pan_no,
+                            TRIM("Card Number"::text) AS masked_card_number,
+                            COALESCE(
+                            CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}-\d{2}-\d{4}$' THEN
+                            TO_DATE(TRIM("Transaction Date"::text), 'DD-MM-YYYY') END,
+                            CASE WHEN TRIM("Business Date"::text) ~ '^\d{4}-\d{2}-\d{2}' THEN
+                            TO_DATE(LEFT(TRIM("Business Date"::text), 10), 'YYYY-MM-DD') END
+                            ) AS tx_date,
+                            TRIM("MCC"::text) AS mcc_code,
+                            ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount,
+                            "Transaction Code Narration" AS transaction_type,
+                            "Merchant Name" AS merchant_name,
+                            "Country" AS merchant_country,
+                            "Dr/Cr" AS dr_cr,
+                            source_file
+                            FROM vegapay_spend_view;
 
--- 2) Active Daily Flags View (hides verified safe cardholders)
-CREATE OR REPLACE VIEW v_active_daily_flags AS
-SELECT
-    f.flag_date,
-    f.card_provider,
-    f.account_number,
-    f.individual_name,
-    COALESCE(f.pan_no, v.pan_no) AS pan_no,
-    f.masked_card_number,
-    f.transaction_frequency,
-    f.total_usd_equivalent,
-    COALESCE(v.is_verified, FALSE) AS is_verified,
-    v.remark,
-    v.verified_at
-FROM tms_daily_flags f
-LEFT JOIN cardholder_verification v
-  ON f.card_provider = v.card_provider
- AND f.account_number = v.account_number
-WHERE COALESCE(v.is_verified, FALSE) = FALSE;
+                            -- 2) Active Daily Flags View (hides verified safe cardholders)
+                            CREATE OR REPLACE VIEW v_active_daily_flags AS
+                            SELECT
+                            f.flag_date,
+                            f.card_provider,
+                            f.account_number,
+                            f.individual_name,
+                            COALESCE(f.pan_no, v.pan_no) AS pan_no,
+                            f.masked_card_number,
+                            f.transaction_frequency,
+                            f.total_usd_equivalent,
+                            COALESCE(v.is_verified, FALSE) AS is_verified,
+                            v.remark,
+                            v.verified_at
+                            FROM tms_daily_flags f
+                            LEFT JOIN cardholder_verification v
+                            ON f.card_provider = v.card_provider
+                            AND f.account_number = v.account_number
+                            WHERE COALESCE(v.is_verified, FALSE) = FALSE;
 
--- 3) Quick Row Counts Across All 6 Tables & 2 Views
-SELECT 'visa_spend_view (table)' AS object_name, COUNT(*) AS row_count FROM visa_spend_view
-UNION ALL SELECT 'pinelabs_t2l2_view (table)', COUNT(*) FROM pinelabs_t2l2_view
-UNION ALL SELECT 'vegapay_spend_view (table)', COUNT(*) FROM vegapay_spend_view
-UNION ALL SELECT 'tms_daily_flags (table)', COUNT(*) FROM tms_daily_flags
-UNION ALL SELECT 'cardholder_verification (table)', COUNT(*) FROM cardholder_verification
-UNION ALL SELECT 'cardholder_verification_audit (table)', COUNT(*) FROM cardholder_verification_audit
-UNION ALL SELECT 'v_unified_transactions (view)', COUNT(*) FROM v_unified_transactions
-UNION ALL SELECT 'v_active_daily_flags (view)', COUNT(*) FROM v_active_daily_flags;</div>
+                            -- 3) Quick Row Counts Across All 6 Tables & 2 Views
+                            SELECT 'visa_spend_view (table)' AS object_name, COUNT(*) AS row_count FROM visa_spend_view
+                            UNION ALL SELECT 'pinelabs_t2l2_view (table)', COUNT(*) FROM pinelabs_t2l2_view
+                            UNION ALL SELECT 'vegapay_spend_view (table)', COUNT(*) FROM vegapay_spend_view
+                            UNION ALL SELECT 'tms_daily_flags (table)', COUNT(*) FROM tms_daily_flags
+                            UNION ALL SELECT 'cardholder_verification (table)', COUNT(*) FROM cardholder_verification
+                            UNION ALL SELECT 'cardholder_verification_audit (table)', COUNT(*) FROM
+                            cardholder_verification_audit
+                            UNION ALL SELECT 'v_unified_transactions (view)', COUNT(*) FROM v_unified_transactions
+                            UNION ALL SELECT 'v_active_daily_flags (view)', COUNT(*) FROM v_active_daily_flags;</div>
                     </div>
 
                     <div class="panel">
                         <div class="panel-header">
-                            <span class="panel-title">1. VISA — Enriched TMS-ATM Logic (<code>visa_spend_view</code> · Expected: 52 flagged account-days)</span>
-                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn" data-sql-target="sql-visa">Copy SQL</button>
+                            <span class="panel-title">1. VISA — Enriched TMS-ATM Logic (<code>visa_spend_view</code> ·
+                                Expected: 52 flagged account-days)</span>
+                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn"
+                                data-sql-target="sql-visa">Copy SQL</button>
                         </div>
-                        <p class="sql-panel-desc">Normalizes 7/8-digit <code>spdate</code> with <code>LPAD(..., 8, '0')</code> and <code>spbusd</code> fallback, filters ATM MCCs (<code>6010/6011/6050/6051</code>), groups by <code>spacct</code> per day, and flags <code>COUNT(*) &gt; 3 AND SUM(ABS(spmusa)) &gt; 1500.00</code>.</p>
+                        <p class="sql-panel-desc">Normalizes 7/8-digit <code>spdate</code> with
+                            <code>LPAD(..., 8, '0')</code> and <code>spbusd</code> fallback, filters ATM MCCs
+                            (<code>6010/6011/6050/6051</code>), groups by <code>spacct</code> per day, and flags
+                            <code>COUNT(*) &gt; 3 AND SUM(ABS(spmusa)) &gt; 1500.00</code>.
+                        </p>
                         <div class="sql-block" id="sql-visa">WITH visa_atm AS (
-    SELECT
-        TRIM(spacct::text) AS account_number,
-        TRIM(spname::text) AS individual_name,
-        NULLIF(TRIM("PAN"::text), '') AS pan_no,
-        TRIM(spcard::text) AS masked_card_number,
-        COALESCE(
-            CASE WHEN TRIM(spdate::text) ~ '^\d{7,8}$' THEN TO_DATE(LPAD(TRIM(spdate::text), 8, '0'), 'DDMMYYYY') END,
-            CASE WHEN TRIM(spbusd::text) ~ '^\d{4}-\d{2}-\d{2}' THEN TO_DATE(LEFT(TRIM(spbusd::text), 10), 'YYYY-MM-DD') END
-        ) AS tx_date,
-        TRIM(spmcat::text) AS mcc_code,
-        ABS(NULLIF(REPLACE(TRIM(spmusa::text), ',', ''), '')::numeric(18,2)) AS usd_amount
-    FROM visa_spend_view
-    WHERE TRIM(spmcat::text) IN ('6011', '6010', '6050', '6051')
-)
-SELECT
-    tx_date AS flag_date,
-    account_number,
-    MAX(individual_name) AS individual_name,
-    MAX(pan_no) AS pan_no,
-    MAX(masked_card_number) AS masked_card_number,
-    COUNT(*) AS transaction_frequency,
-    SUM(usd_amount) AS total_usd_equivalent
-FROM visa_atm
-WHERE tx_date IS NOT NULL
-GROUP BY tx_date, account_number
-HAVING COUNT(*) > 3 AND SUM(usd_amount) > 1500.00
-ORDER BY tx_date DESC, total_usd_equivalent DESC;</div>
+                            SELECT
+                            TRIM(spacct::text) AS account_number,
+                            TRIM(spname::text) AS individual_name,
+                            NULLIF(TRIM("PAN"::text), '') AS pan_no,
+                            TRIM(spcard::text) AS masked_card_number,
+                            COALESCE(
+                            CASE WHEN TRIM(spdate::text) ~ '^\d{7,8}$' THEN TO_DATE(LPAD(TRIM(spdate::text), 8, '0'),
+                            'DDMMYYYY') END,
+                            CASE WHEN TRIM(spbusd::text) ~ '^\d{4}-\d{2}-\d{2}' THEN TO_DATE(LEFT(TRIM(spbusd::text),
+                            10), 'YYYY-MM-DD') END
+                            ) AS tx_date,
+                            TRIM(spmcat::text) AS mcc_code,
+                            ABS(NULLIF(REPLACE(TRIM(spmusa::text), ',', ''), '')::numeric(18,2)) AS usd_amount
+                            FROM visa_spend_view
+                            WHERE TRIM(spmcat::text) IN ('6011', '6010', '6050', '6051')
+                            )
+                            SELECT
+                            tx_date AS flag_date,
+                            account_number,
+                            MAX(individual_name) AS individual_name,
+                            MAX(pan_no) AS pan_no,
+                            MAX(masked_card_number) AS masked_card_number,
+                            COUNT(*) AS transaction_frequency,
+                            SUM(usd_amount) AS total_usd_equivalent
+                            FROM visa_atm
+                            WHERE tx_date IS NOT NULL
+                            GROUP BY tx_date, account_number
+                            HAVING COUNT(*) > 3 AND SUM(usd_amount) > 1500.00
+                            ORDER BY tx_date DESC, total_usd_equivalent DESC;</div>
                     </div>
 
                     <div class="panel">
                         <div class="panel-header">
-                            <span class="panel-title">2. PineLabs — Enriched TMS-ATM Logic (<code>pinelabs_t2l2_view</code> · Expected: 10 flagged account-days)</span>
-                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn" data-sql-target="sql-pinelabs">Copy SQL</button>
+                            <span class="panel-title">2. PineLabs — Enriched TMS-ATM Logic
+                                (<code>pinelabs_t2l2_view</code> · Expected: 10 flagged account-days)</span>
+                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn"
+                                data-sql-target="sql-pinelabs">Copy SQL</button>
                         </div>
-                        <p class="sql-panel-desc">Uses <code>Card Pack Id</code> (eliminating 308 false positives from masked <code>Wallet Number</code>), includes all currencies via <code>USD VALUE</code>, filters clean 4-digit <code>mcc_codes</code>, and coalesces <code>PAXNAME</code> to <code>Card Pack Id</code> for null-KYC rows.</p>
+                        <p class="sql-panel-desc">Uses <code>Card Pack Id</code> (eliminating 308 false positives from
+                            masked <code>Wallet Number</code>), includes all currencies via <code>USD VALUE</code>,
+                            filters clean 4-digit <code>mcc_codes</code>, and coalesces <code>PAXNAME</code> to
+                            <code>Card Pack Id</code> for null-KYC rows.
+                        </p>
                         <div class="sql-block" id="sql-pinelabs">WITH pinelabs_atm AS (
-    SELECT
-        TRIM("Card Pack Id"::text) AS card_pack_id,
-        COALESCE(NULLIF(TRIM("PAXNAME"::text), ''), TRIM("Card Pack Id"::text)) AS individual_name,
-        NULLIF(TRIM("PAN NO"::text), '') AS pan_no,
-        TRIM("Device Number"::text) AS masked_card_number,
-        COALESCE(
-            CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN TO_DATE(LEFT(TRIM("Transaction Date"::text), 10), 'DD/MM/YYYY') END,
-            CASE WHEN TRIM("Value Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN TO_DATE(LEFT(TRIM("Value Date"::text), 10), 'DD/MM/YYYY') END
-        ) AS tx_date,
-        TRIM(mcc_codes::text) AS mcc_code,
-        ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount
-    FROM pinelabs_t2l2_view
-    WHERE TRIM(mcc_codes::text) IN ('6011', '6010', '6050', '6051')
-)
-SELECT
-    tx_date AS flag_date,
-    card_pack_id,
-    MAX(individual_name) AS individual_name,
-    MAX(pan_no) AS pan_no,
-    MAX(masked_card_number) AS masked_card_number,
-    COUNT(*) AS transaction_frequency,
-    SUM(usd_amount) AS total_usd_equivalent
-FROM pinelabs_atm
-WHERE tx_date IS NOT NULL
-GROUP BY tx_date, card_pack_id
-HAVING COUNT(*) > 3 AND SUM(usd_amount) > 1500.00
-ORDER BY tx_date DESC, total_usd_equivalent DESC;</div>
+                            SELECT
+                            TRIM("Card Pack Id"::text) AS card_pack_id,
+                            COALESCE(NULLIF(TRIM("PAXNAME"::text), ''), TRIM("Card Pack Id"::text)) AS individual_name,
+                            NULLIF(TRIM("PAN NO"::text), '') AS pan_no,
+                            TRIM("Device Number"::text) AS masked_card_number,
+                            COALESCE(
+                            CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN
+                            TO_DATE(LEFT(TRIM("Transaction Date"::text), 10), 'DD/MM/YYYY') END,
+                            CASE WHEN TRIM("Value Date"::text) ~ '^\d{2}/\d{2}/\d{4}' THEN TO_DATE(LEFT(TRIM("Value
+                            Date"::text), 10), 'DD/MM/YYYY') END
+                            ) AS tx_date,
+                            TRIM(mcc_codes::text) AS mcc_code,
+                            ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount
+                            FROM pinelabs_t2l2_view
+                            WHERE TRIM(mcc_codes::text) IN ('6011', '6010', '6050', '6051')
+                            )
+                            SELECT
+                            tx_date AS flag_date,
+                            card_pack_id,
+                            MAX(individual_name) AS individual_name,
+                            MAX(pan_no) AS pan_no,
+                            MAX(masked_card_number) AS masked_card_number,
+                            COUNT(*) AS transaction_frequency,
+                            SUM(usd_amount) AS total_usd_equivalent
+                            FROM pinelabs_atm
+                            WHERE tx_date IS NOT NULL
+                            GROUP BY tx_date, card_pack_id
+                            HAVING COUNT(*) > 3 AND SUM(usd_amount) > 1500.00
+                            ORDER BY tx_date DESC, total_usd_equivalent DESC;</div>
                     </div>
 
                     <div class="panel">
                         <div class="panel-header">
-                            <span class="panel-title">3. Vegapay — Enriched TMS-ATM Logic (<code>vegapay_spend_view</code> · Expected: 1 flagged account-day)</span>
-                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn" data-sql-target="sql-vegapay">Copy SQL</button>
+                            <span class="panel-title">3. Vegapay — Enriched TMS-ATM Logic
+                                (<code>vegapay_spend_view</code> · Expected: 1 flagged account-day)</span>
+                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn"
+                                data-sql-target="sql-vegapay">Copy SQL</button>
                         </div>
-                        <p class="sql-panel-desc">Applies regex guard on <code>Transaction Date</code> (handling malformed <code>'--2026'</code> via <code>Business Date</code> fallback), keeps <code>BALANCE_ENQUIRY</code> in frequency count, and sums <code>USD VALUE</code> across all currencies.</p>
+                        <p class="sql-panel-desc">Applies regex guard on <code>Transaction Date</code> (handling
+                            malformed <code>'--2026'</code> via <code>Business Date</code> fallback), keeps
+                            <code>BALANCE_ENQUIRY</code> in frequency count, and sums <code>USD VALUE</code> across all
+                            currencies.
+                        </p>
                         <div class="sql-block" id="sql-vegapay">WITH vegapay_atm AS (
-    SELECT
-        TRIM("Account Number"::text) AS account_number,
-        TRIM("Card Holder Name"::text) AS individual_name,
-        NULLIF(TRIM("PAN"::text), '') AS pan_no,
-        TRIM("Card Number"::text) AS masked_card_number,
-        COALESCE(
-            CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}-\d{2}-\d{4}$' THEN TO_DATE(TRIM("Transaction Date"::text), 'DD-MM-YYYY') END,
-            CASE WHEN TRIM("Business Date"::text) ~ '^\d{4}-\d{2}-\d{2}' THEN TO_DATE(LEFT(TRIM("Business Date"::text), 10), 'YYYY-MM-DD') END
-        ) AS tx_date,
-        TRIM("MCC"::text) AS mcc_code,
-        ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount
-    FROM vegapay_spend_view
-    WHERE TRIM("MCC"::text) IN ('6011', '6010', '6050', '6051')
-)
-SELECT
-    tx_date AS flag_date,
-    account_number,
-    MAX(individual_name) AS individual_name,
-    MAX(pan_no) AS pan_no,
-    MAX(masked_card_number) AS masked_card_number,
-    COUNT(*) AS transaction_frequency,
-    SUM(usd_amount) AS total_usd_equivalent
-FROM vegapay_atm
-WHERE tx_date IS NOT NULL
-GROUP BY tx_date, account_number
-HAVING COUNT(*) > 3 AND SUM(usd_amount) > 1500.00
-ORDER BY tx_date DESC, total_usd_equivalent DESC;</div>
+                            SELECT
+                            TRIM("Account Number"::text) AS account_number,
+                            TRIM("Card Holder Name"::text) AS individual_name,
+                            NULLIF(TRIM("PAN"::text), '') AS pan_no,
+                            TRIM("Card Number"::text) AS masked_card_number,
+                            COALESCE(
+                            CASE WHEN TRIM("Transaction Date"::text) ~ '^\d{2}-\d{2}-\d{4}$' THEN
+                            TO_DATE(TRIM("Transaction Date"::text), 'DD-MM-YYYY') END,
+                            CASE WHEN TRIM("Business Date"::text) ~ '^\d{4}-\d{2}-\d{2}' THEN
+                            TO_DATE(LEFT(TRIM("Business Date"::text), 10), 'YYYY-MM-DD') END
+                            ) AS tx_date,
+                            TRIM("MCC"::text) AS mcc_code,
+                            ABS(NULLIF(REPLACE(TRIM("USD VALUE"::text), ',', ''), '')::numeric(18,2)) AS usd_amount
+                            FROM vegapay_spend_view
+                            WHERE TRIM("MCC"::text) IN ('6011', '6010', '6050', '6051')
+                            )
+                            SELECT
+                            tx_date AS flag_date,
+                            account_number,
+                            MAX(individual_name) AS individual_name,
+                            MAX(pan_no) AS pan_no,
+                            MAX(masked_card_number) AS masked_card_number,
+                            COUNT(*) AS transaction_frequency,
+                            SUM(usd_amount) AS total_usd_equivalent
+                            FROM vegapay_atm
+                            WHERE tx_date IS NOT NULL
+                            GROUP BY tx_date, account_number
+                            HAVING COUNT(*) > 3 AND SUM(usd_amount) > 1500.00
+                            ORDER BY tx_date DESC, total_usd_equivalent DESC;</div>
                     </div>
 
                     <div class="panel">
                         <div class="panel-header">
                             <span class="panel-title">4. Unified Cross-Card Check &amp; Daily IST Cron Upsert</span>
-                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn" data-sql-target="sql-unified">Copy SQL</button>
+                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn"
+                                data-sql-target="sql-unified">Copy SQL</button>
                         </div>
-                        <p class="sql-panel-desc">Combines all 3 providers via <code>v_unified_transactions</code> (Expected: <code>52</code> VISA + <code>10</code> PineLabs + <code>1</code> Vegapay = <code>63</code>) and shows the exact Daily IST Cron upsert query into <code>tms_daily_flags</code>.</p>
-                        <div class="sql-block" id="sql-unified">-- A. Cross-card provider summary directly from v_unified_transactions
-WITH live_flags AS (
-    SELECT
-        tx_date,
-        card_provider,
-        account_number,
-        COUNT(*) AS tx_count,
-        SUM(usd_amount) AS total_usd
-    FROM v_unified_transactions
-    WHERE mcc_code IN ('6011', '6010', '6050', '6051')
-    GROUP BY tx_date, card_provider, account_number
-    HAVING COUNT(*) > 3 AND SUM(usd_amount) > 1500.00
-)
-SELECT card_provider, COUNT(*) AS flagged_account_days, COUNT(DISTINCT account_number) AS distinct_accounts, SUM(total_usd) AS total_usd
-FROM live_flags
-GROUP BY card_provider
-ORDER BY flagged_account_days DESC;
+                        <p class="sql-panel-desc">Combines all 3 providers via <code>v_unified_transactions</code>
+                            (Expected: <code>52</code> VISA + <code>10</code> PineLabs + <code>1</code> Vegapay =
+                            <code>63</code>) and shows the exact Daily IST Cron upsert query into
+                            <code>tms_daily_flags</code>.
+                        </p>
+                        <div class="sql-block" id="sql-unified">-- A. Cross-card provider summary directly from
+                            v_unified_transactions
+                            WITH live_flags AS (
+                            SELECT
+                            tx_date,
+                            card_provider,
+                            account_number,
+                            COUNT(*) AS tx_count,
+                            SUM(usd_amount) AS total_usd
+                            FROM v_unified_transactions
+                            WHERE mcc_code IN ('6011', '6010', '6050', '6051')
+                            GROUP BY tx_date, card_provider, account_number
+                            HAVING COUNT(*) > 3 AND SUM(usd_amount) > 1500.00
+                            )
+                            SELECT card_provider, COUNT(*) AS flagged_account_days, COUNT(DISTINCT account_number) AS
+                            distinct_accounts, SUM(total_usd) AS total_usd
+                            FROM live_flags
+                            GROUP BY card_provider
+                            ORDER BY flagged_account_days DESC;
 
--- B. Daily IST Cron Upsert (run for yesterday IST or replace target date)
-INSERT INTO tms_daily_flags (
-    flag_date, card_provider, account_number, individual_name,
-    pan_no, masked_card_number, transaction_frequency, total_usd_equivalent
-)
-SELECT
-    t.tx_date AS flag_date,
-    t.card_provider,
-    t.account_number,
-    MAX(t.individual_name),
-    MAX(t.pan_no),
-    MAX(t.masked_card_number),
-    COUNT(*)::integer,
-    SUM(t.usd_amount)::numeric(18,2)
-FROM v_unified_transactions t
-WHERE t.tx_date = (NOW() AT TIME ZONE 'Asia/Kolkata')::date - 1
-  AND t.mcc_code IN ('6011', '6010', '6050', '6051')
-GROUP BY t.tx_date, t.card_provider, t.account_number
-HAVING COUNT(*) > 3 AND SUM(t.usd_amount) > 1500.00
-ON CONFLICT (flag_date, card_provider, account_number)
-DO UPDATE SET
-    individual_name       = EXCLUDED.individual_name,
-    pan_no                = EXCLUDED.pan_no,
-    masked_card_number    = EXCLUDED.masked_card_number,
-    transaction_frequency = EXCLUDED.transaction_frequency,
-    total_usd_equivalent  = EXCLUDED.total_usd_equivalent,
-    created_at            = NOW();</div>
+                            -- B. Daily IST Cron Upsert (run for yesterday IST or replace target date)
+                            INSERT INTO tms_daily_flags (
+                            flag_date, card_provider, account_number, individual_name,
+                            pan_no, masked_card_number, transaction_frequency, total_usd_equivalent
+                            )
+                            SELECT
+                            t.tx_date AS flag_date,
+                            t.card_provider,
+                            t.account_number,
+                            MAX(t.individual_name),
+                            MAX(t.pan_no),
+                            MAX(t.masked_card_number),
+                            COUNT(*)::integer,
+                            SUM(t.usd_amount)::numeric(18,2)
+                            FROM v_unified_transactions t
+                            WHERE t.tx_date = (NOW() AT TIME ZONE 'Asia/Kolkata')::date - 1
+                            AND t.mcc_code IN ('6011', '6010', '6050', '6051')
+                            GROUP BY t.tx_date, t.card_provider, t.account_number
+                            HAVING COUNT(*) > 3 AND SUM(t.usd_amount) > 1500.00
+                            ON CONFLICT (flag_date, card_provider, account_number)
+                            DO UPDATE SET
+                            individual_name = EXCLUDED.individual_name,
+                            pan_no = EXCLUDED.pan_no,
+                            masked_card_number = EXCLUDED.masked_card_number,
+                            transaction_frequency = EXCLUDED.transaction_frequency,
+                            total_usd_equivalent = EXCLUDED.total_usd_equivalent,
+                            created_at = NOW();</div>
                     </div>
 
                     <div class="panel">
                         <div class="panel-header">
-                            <span class="panel-title">5. Active Alerts Suppression &amp; 3+ Consecutive Days Watchlist</span>
-                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn" data-sql-target="sql-watchlist">Copy SQL</button>
+                            <span class="panel-title">5. Active Alerts Suppression &amp; 3+ Consecutive Days
+                                Watchlist</span>
+                            <button type="button" class="btn btn-outline btn-sm copy-sql-btn"
+                                data-sql-target="sql-watchlist">Copy SQL</button>
                         </div>
-                        <p class="sql-panel-desc">Demonstrates how <code>v_active_daily_flags</code> excludes verified cardholders and computes consecutive back-to-back alert streaks.</p>
-                        <div class="sql-block" id="sql-watchlist">-- A. Active unverified flags (verified cardholders suppressed automatically)
-SELECT * FROM v_active_daily_flags
-ORDER BY flag_date DESC, total_usd_equivalent DESC;
+                        <p class="sql-panel-desc">Demonstrates how <code>v_active_daily_flags</code> excludes verified
+                            cardholders and computes consecutive back-to-back alert streaks.</p>
+                        <div class="sql-block" id="sql-watchlist">-- A. Active unverified flags (verified cardholders
+                            suppressed automatically)
+                            SELECT * FROM v_active_daily_flags
+                            ORDER BY flag_date DESC, total_usd_equivalent DESC;
 
--- B. Cumulative 3+ consecutive back-to-back days watchlist
-WITH streaks AS (
-    SELECT
-        card_provider,
-        account_number,
-        individual_name,
-        flag_date,
-        flag_date - (ROW_NUMBER() OVER (PARTITION BY card_provider, account_number ORDER BY flag_date))::int AS streak_grp
-    FROM v_active_daily_flags
-),
-grp_counts AS (
-    SELECT card_provider, account_number, streak_grp, COUNT(*) AS streak_len
-    FROM streaks
-    GROUP BY card_provider, account_number, streak_grp
-)
-SELECT
-    s.card_provider,
-    s.account_number,
-    MAX(s.individual_name) AS individual_name,
-    COUNT(DISTINCT s.flag_date) AS cumulative_alert_days,
-    MAX(g.streak_len) AS max_consecutive_streak,
-    MIN(s.flag_date) AS first_flagged_date,
-    MAX(s.flag_date) AS last_flagged_date
-FROM streaks s
-INNER JOIN grp_counts g
-  ON s.card_provider = g.card_provider
- AND s.account_number = g.account_number
- AND s.streak_grp = g.streak_grp
-GROUP BY s.card_provider, s.account_number
-HAVING MAX(g.streak_len) >= 3
-ORDER BY max_consecutive_streak DESC, cumulative_alert_days DESC;
+                            -- B. Cumulative 3+ consecutive back-to-back days watchlist
+                            WITH streaks AS (
+                            SELECT
+                            card_provider,
+                            account_number,
+                            individual_name,
+                            flag_date,
+                            flag_date - (ROW_NUMBER() OVER (PARTITION BY card_provider, account_number ORDER BY
+                            flag_date))::int AS streak_grp
+                            FROM v_active_daily_flags
+                            ),
+                            grp_counts AS (
+                            SELECT card_provider, account_number, streak_grp, COUNT(*) AS streak_len
+                            FROM streaks
+                            GROUP BY card_provider, account_number, streak_grp
+                            )
+                            SELECT
+                            s.card_provider,
+                            s.account_number,
+                            MAX(s.individual_name) AS individual_name,
+                            COUNT(DISTINCT s.flag_date) AS cumulative_alert_days,
+                            MAX(g.streak_len) AS max_consecutive_streak,
+                            MIN(s.flag_date) AS first_flagged_date,
+                            MAX(s.flag_date) AS last_flagged_date
+                            FROM streaks s
+                            INNER JOIN grp_counts g
+                            ON s.card_provider = g.card_provider
+                            AND s.account_number = g.account_number
+                            AND s.streak_grp = g.streak_grp
+                            GROUP BY s.card_provider, s.account_number
+                            HAVING MAX(g.streak_len) >= 3
+                            ORDER BY max_consecutive_streak DESC, cumulative_alert_days DESC;
 
--- C. Verification Audit Trail
-SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
+                            -- C. Verification Audit Trail
+                            SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                     </div>
                 </section>
 
@@ -650,7 +786,8 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                 <section id="section-dataflow" class="hidden">
                     <div class="page-header">
                         <h1 class="page-title">How Data Flows Through CardLyze</h1>
-                        <p class="page-subtitle">A simple overview of how raw card transactions are cleaned, checked for daily ATM limit breaches, and filtered by your review decisions.</p>
+                        <p class="page-subtitle">A simple overview of how raw card transactions are cleaned, checked for
+                            daily ATM limit breaches, and filtered by your review decisions.</p>
                     </div>
 
                     <div class="panel">
@@ -660,17 +797,24 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                                 <div class="flow-node source">
                                     <div class="flow-node-tag">Source Table · 49 Columns</div>
                                     <div class="flow-node-title">visa_spend_view</div>
-                                    <div class="flow-node-desc"><strong>Role:</strong> Raw enriched VISA spend (215,634 rows). Key: <code>spacct</code>, Date: <code>spdate</code> (7/8-digit), Amount: <code>spmusa</code>, MCC: <code>spmcat</code>.</div>
+                                    <div class="flow-node-desc"><strong>Role:</strong> Raw enriched VISA spend (215,634
+                                        rows). Key: <code>spacct</code>, Date: <code>spdate</code> (7/8-digit), Amount:
+                                        <code>spmusa</code>, MCC: <code>spmcat</code>.
+                                    </div>
                                 </div>
                                 <div class="flow-node source">
                                     <div class="flow-node-tag">Source Table · 92 Columns</div>
                                     <div class="flow-node-title">pinelabs_t2l2_view</div>
-                                    <div class="flow-node-desc"><strong>Role:</strong> Enriched PineLabs spend (34,988 rows). Uses <code>Card Pack Id</code> (fixes masked <code>Wallet Number</code> collisions) and <code>USD VALUE</code> (all currencies).</div>
+                                    <div class="flow-node-desc"><strong>Role:</strong> Enriched PineLabs spend (34,988
+                                        rows). Uses <code>Card Pack Id</code> (fixes masked <code>Wallet Number</code>
+                                        collisions) and <code>USD VALUE</code> (all currencies).</div>
                                 </div>
                                 <div class="flow-node source">
                                     <div class="flow-node-tag">Source Table · 75 Columns</div>
                                     <div class="flow-node-title">vegapay_spend_view</div>
-                                    <div class="flow-node-desc"><strong>Role:</strong> Enriched Vegapay spend (1,002 rows). Key: <code>Account Number</code>, Date: <code>Transaction Date</code> (with <code>'--2026'</code> guard), Amount: <code>USD VALUE</code>.</div>
+                                    <div class="flow-node-desc"><strong>Role:</strong> Enriched Vegapay spend (1,002
+                                        rows). Key: <code>Account Number</code>, Date: <code>Transaction Date</code>
+                                        (with <code>'--2026'</code> guard), Amount: <code>USD VALUE</code>.</div>
                                 </div>
                             </div>
 
@@ -681,39 +825,57 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                                 <div class="flow-node view">
                                     <div class="flow-node-tag">SQL View · Read-Only Harmonization</div>
                                     <div class="flow-node-title">v_unified_transactions</div>
-                                    <div class="flow-node-desc"><strong>Why we need it:</strong> Standardizes 3 different provider column layouts, date formats, and currency fields into one unified schema (<code>card_provider, account_number, tx_date, mcc_code, usd_amount</code>) for full-history lookups and daily rule evaluation.</div>
+                                    <div class="flow-node-desc"><strong>Why we need it:</strong> Standardizes 3
+                                        different provider column layouts, date formats, and currency fields into one
+                                        unified schema
+                                        (<code>card_provider, account_number, tx_date, mcc_code, usd_amount</code>) for
+                                        full-history lookups and daily rule evaluation.</div>
                                 </div>
                             </div>
 
-                            <div class="flow-arrow">↓ Daily IST Cron (<code>COUNT &gt; 3 AND SUM &gt; $1,500</code> on ATM MCCs) ↓</div>
+                            <div class="flow-arrow">↓ Daily IST Cron (<code>COUNT &gt; 3 AND SUM &gt; $1,500</code> on
+                                ATM MCCs) ↓</div>
 
                             <!-- Tier 3: State & Audit Tables -->
                             <div class="flow-tier">
                                 <div class="flow-node table">
                                     <div class="flow-node-tag">State Table · Pre-Aggregated Alerts</div>
                                     <div class="flow-node-title">tms_daily_flags</div>
-                                    <div class="flow-node-desc"><strong>Why we need it:</strong> Stores daily TMS breaches (<code>PRIMARY KEY (flag_date, card_provider, account_number)</code>). Prevents re-scanning 1.2M+ rows on every page load and preserves historical breach records even if a cardholder is verified later.</div>
+                                    <div class="flow-node-desc"><strong>Why we need it:</strong> Stores daily TMS
+                                        breaches (<code>PRIMARY KEY (flag_date, card_provider, account_number)</code>).
+                                        Prevents re-scanning 1.2M+ rows on every page load and preserves historical
+                                        breach records even if a cardholder is verified later.</div>
                                 </div>
                                 <div class="flow-node table">
                                     <div class="flow-node-tag">Mutable Table · Analyst Decisions</div>
                                     <div class="flow-node-title">cardholder_verification</div>
-                                    <div class="flow-node-desc"><strong>Why we need it:</strong> A SQL <code>VIEW</code> cannot store <code>UPDATE/INSERT</code> edits. This table persists analyst <code>is_verified</code> (<code>Yes/No</code>) + <code>remark</code> per cardholder.</div>
+                                    <div class="flow-node-desc"><strong>Why we need it:</strong> A SQL <code>VIEW</code>
+                                        cannot store <code>UPDATE/INSERT</code> edits. This table persists analyst
+                                        <code>is_verified</code> (<code>Yes/No</code>) + <code>remark</code> per
+                                        cardholder.
+                                    </div>
                                 </div>
                                 <div class="flow-node table">
                                     <div class="flow-node-tag">Audit Table · Immutable History</div>
                                     <div class="flow-node-title">cardholder_verification_audit</div>
-                                    <div class="flow-node-desc"><strong>Why we need it:</strong> Logs every <code>Yes ↔ No</code> toggle, remark change, analyst name, and timestamp for compliance auditing.</div>
+                                    <div class="flow-node-desc"><strong>Why we need it:</strong> Logs every
+                                        <code>Yes ↔ No</code> toggle, remark change, analyst name, and timestamp for
+                                        compliance auditing.
+                                    </div>
                                 </div>
                             </div>
 
-                            <div class="flow-arrow">↓ Left Join Excluding Verified Accounts (<code>is_verified = FALSE</code>) ↓</div>
+                            <div class="flow-arrow">↓ Left Join Excluding Verified Accounts
+                                (<code>is_verified = FALSE</code>) ↓</div>
 
                             <!-- Tier 4: Active View -->
                             <div class="flow-tier">
                                 <div class="flow-node view">
                                     <div class="flow-node-tag">SQL View · Active Surveillance Feed</div>
                                     <div class="flow-node-title">v_active_daily_flags</div>
-                                    <div class="flow-node-desc"><strong>Why we need it:</strong> Automatically filters out verified cardholders from daily alerts, flagged transactions, and the 3+ consecutive day watchlist without deleting underlying history.</div>
+                                    <div class="flow-node-desc"><strong>Why we need it:</strong> Automatically filters
+                                        out verified cardholders from daily alerts, flagged transactions, and the 3+
+                                        consecutive day watchlist without deleting underlying history.</div>
                                 </div>
                             </div>
 
@@ -724,7 +886,11 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                                 <div class="flow-node app">
                                     <div class="flow-node-tag">Web UI &amp; Streaming Exports</div>
                                     <div class="flow-node-title">FastAPI (/api/v2/*) → v2.html</div>
-                                    <div class="flow-node-desc"><strong>How data leaves:</strong> Analysts inspect alerts, search customers, save <code>Yes/No</code> verifications, and stream <code>.xlsx</code> / <code>.csv</code> reports directly in-memory (zero Excel/S3 disk persistence).</div>
+                                    <div class="flow-node-desc"><strong>How data leaves:</strong> Analysts inspect
+                                        alerts, search customers, save <code>Yes/No</code> verifications, and stream
+                                        <code>.xlsx</code> / <code>.csv</code> reports directly in-memory (zero Excel/S3
+                                        disk persistence).
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -735,7 +901,8 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
     </div>
 
     <!-- Slide-Over Cardholder History Drawer (Stays on Current Section) -->
-    <div class="drawer-backdrop hidden" id="history-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-backdrop hidden" id="history-drawer" role="dialog" aria-modal="true"
+        aria-labelledby="drawer-title">
         <div class="drawer-panel">
             <div class="drawer-header">
                 <div>
@@ -747,8 +914,10 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                     <div class="drawer-sub" id="drawer-sub">--</div>
                 </div>
                 <div class="action-group">
-                    <button type="button" class="btn btn-primary btn-sm" id="drawer-btn-verify">Verify / Add Note</button>
-                    <button type="button" class="drawer-close" id="drawer-btn-close" aria-label="Close drawer">✕</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="drawer-btn-verify">Verify / Add
+                        Note</button>
+                    <button type="button" class="drawer-close" id="drawer-btn-close"
+                        aria-label="Close drawer">✕</button>
                 </div>
             </div>
 
@@ -775,6 +944,7 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
                 <div class="panel-header">
                     <span class="panel-title" id="drawer-tx-title">Transaction History</span>
                     <div class="action-group">
+                        <button type="button" class="btn-sql-view" id="drawer-btn-sql" data-sql-preview="cardholder_history" title="View SQL query">View SQL</button>
                         <button type="button" class="btn btn-outline btn-sm" id="drawer-btn-export-csv">CSV</button>
                         <button type="button" class="btn btn-dark btn-sm" id="drawer-btn-export-xlsx">Excel</button>
                     </div>
@@ -815,7 +985,8 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
     </div>
 
     <!-- Non-Technical Analyst Verification Modal -->
-    <div class="modal-backdrop hidden" id="verify-modal" role="dialog" aria-modal="true" aria-labelledby="verify-modal-title">
+    <div class="modal-backdrop hidden" id="verify-modal" role="dialog" aria-modal="true"
+        aria-labelledby="verify-modal-title">
         <div class="modal-card">
             <h2 class="modal-title" id="verify-modal-title">Verify Cardholder</h2>
             <div class="modal-meta" id="verify-modal-meta"></div>
@@ -830,7 +1001,8 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
 
             <div class="field">
                 <label for="modal-verify-remark">Your Note / Reason</label>
-                <textarea id="modal-verify-remark" class="textarea" placeholder="Write a short note explaining why this customer is safe or needs continued monitoring..."></textarea>
+                <textarea id="modal-verify-remark" class="textarea"
+                    placeholder="Write a short note explaining why this customer is safe or needs continued monitoring..."></textarea>
             </div>
 
             <div class="field">
@@ -845,7 +1017,27 @@ SELECT * FROM cardholder_verification_audit ORDER BY changed_at DESC;</div>
         </div>
     </div>
 
+    <!-- SQL Query Preview Modal -->
+    <div class="modal-backdrop sql-modal-backdrop hidden" id="sql-preview-modal" role="dialog" aria-modal="true" aria-labelledby="sql-modal-title">
+        <div class="modal-card sql-modal-card">
+            <div class="sql-modal-header">
+                <div>
+                    <h2 class="modal-title" id="sql-modal-title">SQL Query Preview</h2>
+                    <p class="page-subtitle" id="sql-modal-desc">--</p>
+                </div>
+                <button type="button" class="drawer-close" id="sql-modal-close" aria-label="Close SQL preview">✕</button>
+            </div>
+            <div class="sql-modal-sources" id="sql-modal-sources"></div>
+            <div class="sql-block sql-modal-code" id="sql-modal-code">--</div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" id="sql-modal-copy">Copy SQL</button>
+                <button type="button" class="btn btn-primary" id="sql-modal-done">Close</button>
+            </div>
+        </div>
+    </div>
+
     <script src="/js/v2.js"></script>
+    <script src="/js/sql_preview.js"></script>
 </body>
 
 </html>

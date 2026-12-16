@@ -8,6 +8,7 @@ from fastapi import FastAPI, Response, status
 from fastapi.staticfiles import StaticFiles
 
 from app.config import settings
+from app.routers.sql_preview import router as sql_preview_router
 from app.routers.v2 import router as v2_router
 from app.security import SecurityHeadersMiddleware
 
@@ -65,6 +66,7 @@ async def favicon():
 
 
 app.include_router(v2_router)
+app.include_router(sql_preview_router)
 
 static_dir = Path(__file__).resolve().parent / "static"
 if static_dir.exists():
