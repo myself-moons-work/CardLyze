@@ -55,7 +55,6 @@ def to_xlsx_buffer(df: pd.DataFrame) -> io.BytesIO:
     )
     worksheet = workbook.add_worksheet("Sheet1")
 
-    # Write headers
     headers = list(df.columns)
     for col_idx, h in enumerate(headers):
         worksheet.write_string(0, col_idx, str(h))

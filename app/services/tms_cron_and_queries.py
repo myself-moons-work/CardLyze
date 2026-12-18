@@ -42,6 +42,28 @@ LEFT JOIN cardholder_verification v
 WHERE COALESCE(v.is_verified, FALSE) = FALSE
 """
 
+VERIFIED_DAILY_FLAGS_CTE = """
+SELECT
+    f.flag_date,
+    f.card_provider,
+    f.account_number,
+    f.individual_name,
+    COALESCE(f.pan_no, v.pan_no) AS pan_no,
+    f.masked_card_number,
+    f.transaction_frequency,
+    f.total_usd_equivalent,
+    v.is_verified,
+    v.remark,
+    v.verified_by,
+    v.verified_at,
+    (f.flag_date > (v.verified_at AT TIME ZONE 'Asia/Kolkata')::date) AS is_post_verification
+FROM tms_daily_flags f
+INNER JOIN cardholder_verification v
+  ON f.card_provider = v.card_provider
+ AND f.account_number = v.account_number
+WHERE v.is_verified = TRUE
+"""
+
 UNIFIED_TRANSACTIONS_CTE = """
 SELECT
     'visa'::varchar(20) AS card_provider,
@@ -787,6 +809,143 @@ class V2PostgreSQLService:
             with conn.cursor() as cur:
                 cur.execute(sql, (min_streak,))
                 return _serialize_rows(cur.fetchall())
+
+    def get_verified_consecutive_watchlist(
+        self,
+        min_streak: int = 3,
+        post_verification_only: bool = False,
+    ) -> List[Dict[str, Any]]:
+        """Return verified cardholders with >= min_streak consecutive flagged days."""
+        sql = f"""
+        WITH verified_daily_flags AS (
+            {VERIFIED_DAILY_FLAGS_CTE}
+        ),
+        scoped_flags AS (
+            SELECT *
+            FROM verified_daily_flags
+            WHERE (%s = FALSE OR is_post_verification = TRUE)
+        ),
+        streaks AS (
+            SELECT
+                card_provider,
+                account_number,
+                individual_name,
+                pan_no,
+                verified_at,
+                remark,
+                is_post_verification,
+                flag_date,
+                flag_date - (ROW_NUMBER() OVER (PARTITION BY card_provider, account_number ORDER BY flag_date))::int AS streak_grp
+            FROM scoped_flags
+        ),
+        grp_counts AS (
+            SELECT card_provider, account_number, streak_grp, COUNT(*) AS streak_len
+            FROM streaks
+            GROUP BY card_provider, account_number, streak_grp
+        )
+        SELECT
+            s.card_provider,
+            s.account_number,
+            MAX(s.individual_name) AS individual_name,
+            MAX(s.pan_no) AS pan_no,
+            TRUE AS is_verified,
+            COUNT(DISTINCT s.flag_date)::integer AS cumulative_alert_days,
+            COUNT(DISTINCT s.flag_date) FILTER (WHERE s.is_post_verification)::integer AS post_verification_days,
+            MAX(g.streak_len)::integer AS max_consecutive_streak,
+            MIN(s.flag_date) AS first_flagged_date,
+            MAX(s.flag_date) AS last_flagged_date,
+            MAX(s.verified_at) AS verified_at,
+            MAX(s.remark) AS remark
+        FROM streaks s
+        INNER JOIN grp_counts g
+          ON s.card_provider = g.card_provider
+         AND s.account_number = g.account_number
+         AND s.streak_grp = g.streak_grp
+        GROUP BY s.card_provider, s.account_number
+        HAVING MAX(g.streak_len) >= %s
+        ORDER BY max_consecutive_streak DESC, post_verification_days DESC, cumulative_alert_days DESC
+        """
+        with self._connection() as conn:
+            with conn.cursor() as cur:
+                cur.execute(sql, (post_verification_only, min_streak))
+                return _serialize_rows(cur.fetchall())
+
+    def get_verified_flagged_transactions(
+        self,
+        start_date: Optional[date] = None,
+        end_date: Optional[date] = None,
+        card_provider: Optional[str] = None,
+        account_number: Optional[str] = None,
+        mcc_code: Optional[str] = None,
+        post_verification_only: bool = False,
+        limit: int = 500,
+        offset: int = 0,
+    ) -> Dict[str, Any]:
+        """Individual ATM transactions on flagged days for verified safe cardholders."""
+        provider = _validate_provider(card_provider)
+        acct = account_number.strip() if account_number and account_number.strip() else None
+        mcc = mcc_code.strip() if mcc_code and mcc_code.strip() else None
+
+        base_cte = f"""
+        WITH unified_transactions AS (
+            {UNIFIED_TRANSACTIONS_CTE}
+        ),
+        verified_daily_flags AS (
+            {VERIFIED_DAILY_FLAGS_CTE}
+        ),
+        matched_tx AS (
+            SELECT
+                t.*,
+                f.transaction_frequency AS daily_flag_frequency,
+                f.total_usd_equivalent AS daily_flag_usd,
+                f.is_verified,
+                f.verified_at,
+                f.is_post_verification,
+                f.remark
+            FROM unified_transactions t
+            INNER JOIN verified_daily_flags f
+               ON t.tx_date = f.flag_date
+              AND t.card_provider = f.card_provider
+              AND t.account_number = f.account_number
+            WHERE t.mcc_code IN ('6011', '6010', '6050', '6051')
+              AND (%s::date IS NULL OR f.flag_date >= %s)
+              AND (%s::date IS NULL OR f.flag_date <= %s)
+              AND (%s::varchar IS NULL OR t.card_provider = %s)
+              AND (%s::varchar IS NULL OR t.account_number = %s)
+              AND (%s::varchar IS NULL OR t.mcc_code = %s)
+              AND (%s = FALSE OR f.is_post_verification = TRUE)
+        )
+        """
+        count_sql = f"{base_cte} SELECT COUNT(*) AS cnt FROM matched_tx"
+        data_sql = f"""
+        {base_cte}
+        SELECT *
+        FROM matched_tx
+        ORDER BY tx_date DESC, card_provider, account_number
+        LIMIT %s OFFSET %s
+        """
+        with self._connection() as conn:
+            with conn.cursor() as cur:
+                params_base = (
+                    start_date,
+                    start_date,
+                    end_date,
+                    end_date,
+                    provider,
+                    provider,
+                    acct,
+                    acct,
+                    mcc,
+                    mcc,
+                    post_verification_only,
+                )
+                cur.execute(count_sql, params_base)
+                total = int(cur.fetchone()["cnt"])
+                cur.execute(data_sql, (*params_base, limit, offset))
+                return {
+                    "total_rows": total,
+                    "rows": _serialize_rows(cur.fetchall()),
+                }
 
     def search_customers(
         self,

@@ -24,6 +24,8 @@ EXPECTED_PREVIEW_KEYS = (
     "cardholder_history",
     "watchlist",
     "verified_list",
+    "verified_watchlist",
+    "verified_flagged_transactions",
     "proof_live_count",
     "proof_stored_count",
     "proof_parity_status",
@@ -106,6 +108,30 @@ def test_sql_preview_reflects_active_filters_and_cron_modes():
     assert backfill_resp.status_code == 200
     assert "Historical Backfill" in backfill_resp.json()["title"]
     assert "INSERT INTO tms_daily_flags" in backfill_resp.json()["sql"]
+
+    ver_wl_resp = client.get(
+        "/api/v2/sql-preview",
+        params={"preview_key": "verified_watchlist", "post_verification_only": True},
+    )
+    assert ver_wl_resp.status_code == 200
+    ver_wl_sql = ver_wl_resp.json()["sql"]
+    assert "v.is_verified = TRUE" in ver_wl_sql
+    assert "TRUE = FALSE OR is_post_verification = TRUE" in ver_wl_sql
+
+    ver_tx_resp = client.get(
+        "/api/v2/sql-preview",
+        params={
+            "preview_key": "verified_flagged_transactions",
+            "card_provider": "visa",
+            "mcc_code": "6011",
+            "post_verification_only": True,
+        },
+    )
+    assert ver_tx_resp.status_code == 200
+    ver_tx_sql = ver_tx_resp.json()["sql"]
+    assert "verified_daily_flags" in ver_tx_sql
+    assert "'visa'" in ver_tx_sql
+    assert "'6011'" in ver_tx_sql
 
 
 def test_sql_preview_rejects_invalid_key_or_provider():

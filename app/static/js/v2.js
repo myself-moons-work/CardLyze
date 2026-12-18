@@ -111,6 +111,11 @@
                     b.className = val ? 'badge badge-verified' : 'badge badge-open';
                     b.textContent = val ? 'Verified Safe' : 'Needs Review';
                     td.appendChild(b);
+                } else if (col === 'is_post_verification') {
+                    const b = document.createElement('span');
+                    b.className = val ? 'badge badge-post-verify' : 'badge badge-pre-verify';
+                    b.textContent = val ? 'After Verification' : 'Before Verification';
+                    td.appendChild(b);
                 } else {
                     td.textContent = val === null || val === undefined || val === '' ? '—' : String(val);
                 }
@@ -295,6 +300,7 @@
             loadSqlProof();
         } else if (tabName === 'transactions') {
             loadFlaggedTransactions();
+            loadVerifiedFlaggedTransactions();
         }
     }
 
@@ -420,6 +426,49 @@
         renderGenericTable('cust-matches-wrap', rows, 'No matching cardholders found.', buildRowActions);
     }
 
+    async function loadVerifiedWatchlist() {
+        const params = new URLSearchParams();
+        if (el('verified-wl-post-only')?.checked) {
+            params.set('post_verification_only', 'true');
+        }
+        const resp = await fetch(`/api/v2/verified-watchlist?${params.toString()}`);
+        const data = await resp.json();
+        if (!resp.ok) {
+            showBanner(data.detail || 'Failed to load verified customers watchlist.', 'error');
+            return;
+        }
+        const rows = data.rows || [];
+        el('verified-watchlist-title').textContent = `Verified Customers — 3+ Days in a Row Watchlist (${rows.length})`;
+        renderGenericTable('verified-watchlist-wrap', rows, 'No verified customers with 3+ consecutive flagged days found.', buildRowActions);
+    }
+
+    async function loadVerifiedFlaggedTransactions() {
+        const params = new URLSearchParams();
+        const provider = el('verified-tx-provider')?.value;
+        const mcc = el('verified-tx-mcc')?.value;
+        const start = el('verified-tx-start')?.value;
+        const end = el('verified-tx-end')?.value;
+        const acct = el('verified-tx-account')?.value.trim();
+        const postOnly = Boolean(el('verified-tx-post-only')?.checked);
+
+        if (provider) params.set('card_provider', provider);
+        if (mcc) params.set('mcc_code', mcc);
+        if (start) params.set('start_date', start);
+        if (end) params.set('end_date', end);
+        if (acct) params.set('account_number', acct);
+        if (postOnly) params.set('post_verification_only', 'true');
+
+        const resp = await fetch(`/api/v2/verified-flagged-transactions?${params.toString()}`);
+        const data = await resp.json();
+        if (!resp.ok) {
+            showBanner(data.detail || 'Failed to load verified customer transaction breaches.', 'error');
+            return;
+        }
+        const rows = data.rows || [];
+        el('verified-tx-title').textContent = `Verified Customers — Individual Transaction Breaches (${data.total_rows ?? rows.length})`;
+        renderGenericTable('verified-tx-wrap', rows, 'No individual transaction breaches found for verified customers.', buildRowActions);
+    }
+
     async function loadWatchlistAndVerified() {
         const [wlResp, verResp] = await Promise.all([
             fetch('/api/v2/watchlist'),
@@ -435,6 +484,8 @@
         const verRows = verData.rows || [];
         el('verified-title').textContent = `Verified Safe Customers (${verRows.length})`;
         renderGenericTable('verified-wrap', verRows, 'No verified safe customers yet.', buildRowActions);
+
+        await loadVerifiedWatchlist();
     }
 
     async function loadSqlProof() {
@@ -477,7 +528,10 @@
             await loadWatchlistAndVerified();
         }
         if (!el('tab-transactions').classList.contains('hidden')) {
-            await loadFlaggedTransactions();
+            await Promise.all([
+                loadFlaggedTransactions(),
+                loadVerifiedFlaggedTransactions(),
+            ]);
         }
         if (activeDrawerRow && activeDrawerRow.account_number === payload.account_number) {
             activeDrawerRow.is_verified = payload.is_verified;
@@ -654,6 +708,28 @@
         }));
         el('btn-export-watchlist-xlsx')?.addEventListener('click', () => exportUrl('watchlist', 'xlsx', {}));
         el('btn-export-verified-xlsx')?.addEventListener('click', () => exportUrl('verified', 'xlsx', {}));
+        el('verified-wl-post-only')?.addEventListener('change', loadVerifiedWatchlist);
+        el('btn-export-verified-watchlist-xlsx')?.addEventListener('click', () => exportUrl('verified_watchlist', 'xlsx', {
+            post_verification_only: el('verified-wl-post-only')?.checked ? 'true' : '',
+        }));
+        el('btn-load-verified-tx')?.addEventListener('click', (e) => withButtonLoading(e.currentTarget, loadVerifiedFlaggedTransactions, 'Querying...'));
+        el('verified-tx-post-only')?.addEventListener('change', loadVerifiedFlaggedTransactions);
+        el('btn-export-verified-tx-csv')?.addEventListener('click', () => exportUrl('verified_flagged_transactions', 'csv', {
+            start_date: el('verified-tx-start')?.value || '',
+            end_date: el('verified-tx-end')?.value || '',
+            card_provider: el('verified-tx-provider')?.value || '',
+            mcc_code: el('verified-tx-mcc')?.value || '',
+            account_number: el('verified-tx-account')?.value.trim() || '',
+            post_verification_only: el('verified-tx-post-only')?.checked ? 'true' : '',
+        }));
+        el('btn-export-verified-tx-xlsx')?.addEventListener('click', () => exportUrl('verified_flagged_transactions', 'xlsx', {
+            start_date: el('verified-tx-start')?.value || '',
+            end_date: el('verified-tx-end')?.value || '',
+            card_provider: el('verified-tx-provider')?.value || '',
+            mcc_code: el('verified-tx-mcc')?.value || '',
+            account_number: el('verified-tx-account')?.value.trim() || '',
+            post_verification_only: el('verified-tx-post-only')?.checked ? 'true' : '',
+        }));
 
         loadSummaryAndInitialData();
     });

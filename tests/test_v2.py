@@ -13,6 +13,7 @@ from app.main import app
 from app.services.tms_cron_and_queries import (
     ACTIVE_DAILY_FLAGS_CTE,
     UNIFIED_TRANSACTIONS_CTE,
+    VERIFIED_DAILY_FLAGS_CTE,
     V2PostgreSQLService,
     _validate_provider,
 )
@@ -22,7 +23,7 @@ client = TestClient(app)
 
 
 def test_v2_schema_sql_contains_all_core_objects():
-    """Verify sql/v2_schema.sql defines enriched and state tables without DB views."""
+    """Verify sql/v2_schema.sql defines enriched tables, state tables, and SQL views."""
     schema_path = Path(__file__).resolve().parents[1] / "sql" / "v2_schema.sql"
     sql_text = schema_path.read_text(encoding="utf-8")
 
@@ -45,6 +46,8 @@ def test_v2_schema_sql_contains_all_core_objects():
     assert "spmusa" in UNIFIED_TRANSACTIONS_CTE
     assert "mcc_codes" in UNIFIED_TRANSACTIONS_CTE
     assert "COALESCE(v.is_verified, FALSE) = FALSE" in ACTIVE_DAILY_FLAGS_CTE
+    assert "v.is_verified = TRUE" in VERIFIED_DAILY_FLAGS_CTE
+    assert "is_post_verification" in VERIFIED_DAILY_FLAGS_CTE
 
 
 def test_v2_provider_validation():
@@ -243,6 +246,52 @@ def test_v2_api_endpoints_with_mocked_service(monkeypatch):
     csv_resp = client.get("/api/v2/export?preview=flags&fmt=csv&start_date=2026-12-01&end_date=2026-12-10")
     assert csv_resp.status_code == 200
     assert "ECSC010000023548" in csv_resp.text
+
+    monkeypatch.setattr(
+        v2_router.v2_tms_service,
+        "get_verified_consecutive_watchlist",
+        lambda min_streak=3, post_verification_only=False: [
+            {
+                "card_provider": "visa",
+                "account_number": "P000000000002524505",
+                "is_verified": True,
+                "cumulative_alert_days": 4,
+                "post_verification_days": 3,
+                "max_consecutive_streak": 3,
+            }
+        ],
+    )
+    ver_wl_resp = client.get("/api/v2/verified-watchlist?post_verification_only=true")
+    assert ver_wl_resp.status_code == 200
+    assert ver_wl_resp.json()["count"] == 1
+    assert ver_wl_resp.json()["rows"][0]["post_verification_days"] == 3
+
+    monkeypatch.setattr(
+        v2_router.v2_tms_service,
+        "get_verified_flagged_transactions",
+        lambda **kwargs: {
+            "total_rows": 1,
+            "rows": [
+                {
+                    "tx_date": "2026-12-19",
+                    "card_provider": "visa",
+                    "account_number": "P000000000002524505",
+                    "mcc_code": "6011",
+                    "usd_amount": 600.0,
+                    "is_verified": True,
+                    "is_post_verification": True,
+                }
+            ],
+        },
+    )
+    ver_tx_resp = client.get("/api/v2/verified-flagged-transactions?post_verification_only=true")
+    assert ver_tx_resp.status_code == 200
+    assert ver_tx_resp.json()["total_rows"] == 1
+    assert ver_tx_resp.json()["rows"][0]["is_post_verification"] is True
+
+    ver_csv_resp = client.get("/api/v2/export?preview=verified_flagged_transactions&fmt=csv&post_verification_only=true")
+    assert ver_csv_resp.status_code == 200
+    assert "P000000000002524505" in ver_csv_resp.text
 
 
 def test_v2_health_graceful_when_postgres_offline():

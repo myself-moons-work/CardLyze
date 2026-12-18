@@ -68,6 +68,24 @@
             const targetDate = btn.dataset.targetDate || el('cron-target-date')?.value;
             params.set('cron_mode', mode);
             if (targetDate) params.set('target_date', targetDate);
+        } else if (key === 'verified_watchlist') {
+            if (el('verified-wl-post-only')?.checked) {
+                params.set('post_verification_only', 'true');
+            }
+        } else if (key === 'verified_flagged_transactions') {
+            const provider = el('verified-tx-provider')?.value;
+            const mcc = el('verified-tx-mcc')?.value;
+            const start = el('verified-tx-start')?.value;
+            const end = el('verified-tx-end')?.value;
+            const acct = el('verified-tx-account')?.value.trim();
+            if (start) params.set('start_date', start);
+            if (end) params.set('end_date', end);
+            if (provider) params.set('card_provider', provider);
+            if (mcc) params.set('mcc_code', mcc);
+            if (acct) params.set('account_number', acct);
+            if (el('verified-tx-post-only')?.checked) {
+                params.set('post_verification_only', 'true');
+            }
         }
 
         return params;

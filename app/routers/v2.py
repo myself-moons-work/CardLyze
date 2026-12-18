@@ -183,6 +183,53 @@ async def v2_watchlist(
         raise _handle_pg_error(exc)
 
 
+@router.get("/verified-watchlist")
+async def v2_verified_watchlist(
+    min_streak: int = Query(settings.CUMULATIVE_ALERT_THRESHOLD, ge=1, le=365),
+    post_verification_only: bool = Query(False),
+):
+    """Consecutive flagged days watchlist for verified safe cardholders."""
+    try:
+        rows = await run_parse_task(
+            lambda: v2_tms_service.get_verified_consecutive_watchlist(
+                min_streak=min_streak,
+                post_verification_only=post_verification_only,
+            )
+        )
+        return {"count": len(rows), "rows": rows}
+    except Exception as exc:
+        raise _handle_pg_error(exc)
+
+
+@router.get("/verified-flagged-transactions")
+async def v2_verified_flagged_transactions(
+    start_date: Optional[date] = Query(None),
+    end_date: Optional[date] = Query(None),
+    card_provider: Optional[str] = Query(None),
+    account_number: Optional[str] = Query(None),
+    mcc_code: Optional[str] = Query(None),
+    post_verification_only: bool = Query(False),
+    limit: int = Query(500, ge=1, le=5000),
+    offset: int = Query(0, ge=0),
+):
+    """Individual ATM transactions on flagged days for verified safe cardholders."""
+    try:
+        return await run_parse_task(
+            lambda: v2_tms_service.get_verified_flagged_transactions(
+                start_date=start_date,
+                end_date=end_date,
+                card_provider=card_provider,
+                account_number=account_number,
+                mcc_code=mcc_code,
+                post_verification_only=post_verification_only,
+                limit=limit,
+                offset=offset,
+            )
+        )
+    except Exception as exc:
+        raise _handle_pg_error(exc)
+
+
 @router.get("/customers/search")
 async def v2_customer_search(
     q: str = Query(..., min_length=2, max_length=100),
@@ -230,7 +277,7 @@ async def v2_run_cron(payload: CronRunRequest):
 
 @router.get("/export")
 async def v2_export(
-    preview: str = Query(..., pattern="^(flags|flagged_transactions|cardholder_history|verified|watchlist)$"),
+    preview: str = Query(..., pattern="^(flags|flagged_transactions|cardholder_history|verified|watchlist|verified_watchlist|verified_flagged_transactions)$"),
     fmt: str = Query("xlsx", pattern="^(xlsx|csv)$"),
     start_date: Optional[date] = Query(None),
     end_date: Optional[date] = Query(None),
@@ -239,6 +286,7 @@ async def v2_export(
     mcc_code: Optional[str] = Query(None),
     mcc_filter: Optional[str] = Query("all"),
     include_verified: bool = Query(False),
+    post_verification_only: bool = Query(False),
 ):
     """Stream any V2 preview directly to the browser as in-memory .xlsx or .csv."""
 
@@ -279,6 +327,22 @@ async def v2_export(
             )["rows"]
         if preview == "verified":
             return v2_tms_service.list_verified_cardholders()
+        if preview == "verified_watchlist":
+            return v2_tms_service.get_verified_consecutive_watchlist(
+                min_streak=settings.CUMULATIVE_ALERT_THRESHOLD,
+                post_verification_only=post_verification_only,
+            )
+        if preview == "verified_flagged_transactions":
+            return v2_tms_service.get_verified_flagged_transactions(
+                start_date=start_date,
+                end_date=end_date,
+                card_provider=card_provider,
+                account_number=account_number,
+                mcc_code=mcc_code,
+                post_verification_only=post_verification_only,
+                limit=50000,
+                offset=0,
+            )["rows"]
         return v2_tms_service.get_consecutive_watchlist(min_streak=settings.CUMULATIVE_ALERT_THRESHOLD)
 
     try:

@@ -1,4 +1,4 @@
-/* CardLyze V2 — Clean Light Portal Theme (Inspired by FRM Reference) */
+/* CardLyze V2 — Light Portal Theme */
 :root {
     --sidebar-bg: #0f172a;
     --sidebar-text: #94a3b8;
@@ -536,7 +536,33 @@ body {
     color: #166534;
 }
 
-/* Modal for Non-Technical Verification */
+.badge-post-verify {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-pre-verify {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.checkbox-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    height: 36px;
+    padding: 0 4px;
+}
+
+.filter-row-spacer {
+    margin-bottom: 12px;
+}
+
+/* Verification Modal */
 .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -603,7 +629,7 @@ body {
     margin-top: 8px;
 }
 
-/* Data Flow Chart (Menu Section 2) */
+/* Data Flow Chart */
 .flow-diagram {
     display: flex;
     flex-direction: column;
@@ -717,7 +743,7 @@ body {
     align-items: center;
 }
 
-/* Slide-Over Detail Drawer (Reference Image 2) */
+/* Slide-Over Detail Drawer */
 .drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -891,7 +917,7 @@ body {
     margin-bottom: 8px;
 }
 
-/* Small "View SQL" Preview Buttons & Inspection Modal */
+/* "View SQL" Preview Buttons & Inspection Modal */
 .kpi-top,
 .freshness-top,
 .sub-panel-header {

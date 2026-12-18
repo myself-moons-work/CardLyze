@@ -1,7 +1,6 @@
 """CardLyze V2 SQL Preview Router.
 
-Exposes read-only SQL inspection endpoints for UI previews without modifying
-`app/services/tms_cron_and_queries.py`.
+Exposes read-only SQL inspection endpoints for UI previews.
 """
 
 from datetime import date
@@ -30,6 +29,7 @@ async def v2_sql_preview(
     offset: int = Query(0, ge=0),
     target_date: Optional[date] = Query(None),
     cron_mode: Optional[str] = Query("single"),
+    post_verification_only: bool = Query(False),
 ):
     """Return the exact PostgreSQL query backing a specific UI preview."""
     try:
@@ -48,6 +48,7 @@ async def v2_sql_preview(
             offset=offset,
             target_date=target_date,
             cron_mode=cron_mode,
+            post_verification_only=post_verification_only,
         )
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
